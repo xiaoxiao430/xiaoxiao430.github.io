@@ -325,13 +325,13 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
 </style>
 </head>
 <body>
+<audio id="bgmAudio" src="./assets/piano.mp3" autoplay loop preload="auto" playsinline></audio>
 <div id="app"></div>
 <script>
 const LOGO_SRC     = "./assets/logo.webp";
 const HERO_SRC     = "./assets/hero.webp";
 const BRAINCO_SRC  = "./assets/brainco.webp";
 const HANDBOOK_SRC = "./assets/handbook.webp";
-const BGM_SRC      = "./assets/piano.mp3";
 
 const IC = {
   spark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>`,
@@ -428,13 +428,8 @@ function avatarHTML(c){
 }
 
 /* Real Copyright-Free Classical Piano & Violin Background Music (<audio> MP3) */
-const bgmEl = new Audio(BGM_SRC);
-bgmEl.id = 'bgmAudio';
-bgmEl.loop = true;
-bgmEl.preload = 'auto';
+const bgmEl = document.getElementById('bgmAudio');
 bgmEl.volume = 0.45;
-bgmEl.setAttribute('playsinline', '');
-document.body.appendChild(bgmEl);
 let userMuted = false;
 
 function duckMusic(low){
