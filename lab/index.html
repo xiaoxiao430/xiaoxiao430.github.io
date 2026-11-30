@@ -171,6 +171,16 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
 
 /* STUDIO */
 .studio-shell{max-width:740px;margin:0 auto}
+.snapshot-form{margin-top:16px;scroll-margin-top:90px}
+.snapshot-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.snapshot-heading h2{font-size:18px;color:var(--ink)}
+.snapshot-heading small{font-size:12px;font-weight:700;color:var(--teal)}
+.snapshot-list{display:grid;gap:0;margin-top:12px}
+.snapshot-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,180px);align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.snapshot-row label{display:block;font-size:13px;color:var(--ink-2)}
+.snapshot-row strong{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.snapshot-row .section-icon{width:24px;height:24px}
+@media(max-width:540px){.snapshot-row{grid-template-columns:1fr;gap:6px}}
 .chapter-rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
 .ch-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
 .ch-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -341,6 +351,28 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
 .obs-note ul{padding-left:1.4em}
 .obs-note li+li{margin-top:.35em}
 @media print{.rep-sec.health-report{break-inside:auto}.health-report h3{break-after:avoid}.health-report .obs-list{grid-template-columns:repeat(3,1fr)}}
+.growth-snapshot{padding:clamp(15px,3vw,25px);border-radius:18px;background:#f3f9f5;border:1px solid #cee2d5;color:var(--ink)}
+.growth-snapshot h2{display:flex;align-items:center;gap:7px;margin:0;color:#315a49;font-size:15px}
+.growth-stage{margin:10px 0 4px;color:#204a39;font-size:clamp(22px,4vw,29px);line-height:1.4;font-weight:850}
+.growth-intro,.growth-action,.growth-guide{font-size:13px;line-height:1.7}
+.growth-intro{color:#456055}
+.growth-counts,.growth-scenes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr));margin:14px 0}
+.growth-counts>div{padding:8px 12px;background:white;border-radius:10px}
+.growth-counts dt,.growth-scenes dd{font-size:12px;color:#44574e}
+.growth-counts dd{margin:0;color:#255540;font-size:12px}
+.growth-counts strong{font-size:22px}
+.growth-scenes{border-block:1px solid #d6e7dc;padding-block:10px}
+.growth-scenes dt{font-size:13px;font-weight:700}
+.growth-scenes dd{margin-top:2px}
+.growth-scenes .section-icon{width:23px;height:23px}
+.growth-action{margin:9px 0}
+.growth-action strong{display:block;color:#315a49}
+.growth-guide{border-top:1px solid #d6e7dc;margin-top:15px;padding-top:9px;color:#405b4f}
+.growth-guide summary{cursor:pointer;font-weight:700}
+.growth-guide p,.growth-guide ul{margin-top:6px}
+.growth-guide ul{padding-inline-start:20px}
+.growth-snapshot .pill-btn{margin-top:12px}
+@media print{.growth-snapshot{break-inside:avoid}.growth-scenes{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -558,10 +590,11 @@ const ANXIETY_LIST = [
 
 let MEM_STATE = {
   view: 'landing',
+  snapshot: {},
   editing: false,
   child: { name:'', age:'6岁', sex:'女', school:'', phone:'', avatarId:'tech_kid', photoData:'', enableBrainCo:true, anxieties:['focus','health'], anxietyNote:'' },
   step: 0,
-  scores: { brain:0, cognitive:0, literacy:0, sensory:0, physical:null, social:0, habit:0 },
+  scores: {}, scoreCoverage: {},
   ans: {
     // Module 1: Focus & Executive Function (6 items)
     f_vis: null, f_stroop: null, f_cancel: null, f_digit: null, f_cpt: null, f_match: null,
@@ -575,10 +608,10 @@ let MEM_STATE = {
     vision: '', posture: '', weight: '', sleep: '',
     // Module 5: Social (3) + Observation (2) + Habit & Family (4)
     sc1:null, sc2:null, sc3:null,
-    obs_sep: 85, obs_emo: 82,
-    hab_sleep: 80, hab_tidy: 76, fam_accompany: 78, fam_rule: 74
+    obs_sep: null, obs_emo: null,
+    hab_sleep: null, hab_tidy: null, fam_accompany: null, fam_rule: null
   },
-  brainco: { measured:false, focusIndex:76, sustainMin:14, stability:78, scanning:false },
+  brainco: { source:null, focusIndex:null },
   edits: {}
 };
 
@@ -773,7 +806,7 @@ function viewLanding(){
           <img loading="lazy" decoding="async" class="bento-img" src="${BRAINCO_SRC}" alt="强脑科技非侵入式脑电专注力测评">
           <span class="bento-tag tag-cyan">${sectionIcon('brainco')} 选配专项 · 家长高度关注</span>
           <h2 class="bento-h">BrainCo 强脑科技 · 头戴式非侵入脑电专注力测评</h2>
-          <p class="bento-p">源自哈佛大学创新实验室背景的非侵入式轻便头环，安全无创采集前额叶 α/β 脑电信号，直观输出专注度指数与 40 分钟课堂续航力评估，用客观数据回应家长最关心的专注力问题。</p>
+          <p class="bento-p">如现场使用头环，可由老师将设备显示的专注度指数录入报告。未使用设备时可以跳过，也可查看单独标注的模拟示例。</p>
         </div>
       </div>
       <div class="bento-card">
@@ -904,7 +937,7 @@ function viewSetup(){
               </div>
               <div class="switch-track"><div class="switch-thumb"></div></div>
             </div>
-            <p style="font-size:12.5px;color:#CBD5E1;line-height:1.65">开启后将在测评流程中增加【强脑非侵入式脑电实验室】，现场佩戴轻便头环记录前额叶专注度指数与续航稳定性，并在报告中生成独立脑电诊断板块。</p>
+            <p style="font-size:12.5px;color:#CBD5E1;line-height:1.65">开启后可手动录入现场头环显示的专注度指数，报告会单列该读数及其来源。未取得设备读数可留空。</p>
           </div>
         </div>
 
@@ -916,7 +949,7 @@ function viewSetup(){
             <div>${sectionIcon('literacy')} 03 · 识字认字、数感与五感手眼协调（9 项：识字/拼音/英语/视听/控笔）</div>
             <div>${sectionIcon('fitness')} 04 · 体适能和生活习惯（7 项现场动作观察、4 项家庭生活记录）</div>
             <div>${sectionIcon('social')} 05 · 心理社交、分离焦虑与家庭相处模式（9 项：情景/观察/家庭生态）</div>
-            ${c.enableBrainCo?`<div style="color:var(--cobalt);font-weight:800">${sectionIcon('brainco')} 06 · [已选配] BrainCo 强脑科技头戴式脑电专注力实测</div>`:''}
+            ${c.enableBrainCo?`<div style="color:var(--cobalt);font-weight:800">${sectionIcon('brainco')} 06 · [已选配] BrainCo 强脑科技头环读数记录</div>`:''}
           </div>
           <button class="btn btn-primary btn-full" onclick="enterStudio()">开始系统测评 ${IC.arrow}</button>
         </div>
@@ -982,11 +1015,11 @@ function fitnessChoice(key, label, options, tip = ''){
   const current = MEM_STATE.ans[key] || '';
   const buttons = options.map(option => `<button type="button" class="${current===option?'sel':''}" aria-pressed="${current===option}" onclick="MEM_STATE.ans.${key}=this.getAttribute('aria-pressed')==='true'?'':this.textContent;render()">${esc(option)}</button>`).join('');
   const previous = current && !options.includes(current) ? `<p class="panel-s">原记录：${esc(current)} <button type="button" class="pill-btn" onclick="MEM_STATE.ans.${key}='';render()">清除记录</button></p>` : '';
-  return `<div class="field" role="group" aria-labelledby="label-${key}"><div id="label-${key}" class="label">${esc(label)}</div>${tip?`<p class="panel-s">${esc(tip)}</p>`:''}<div class="seg">${buttons}</div>${previous}</div>`;
+  return `<div class="field" role="group" aria-labelledby="label-${key}"><div id="label-${key}" class="label">${sectionIcon(key)} ${esc(label)}</div>${tip?`<p class="panel-s">${esc(tip)}</p>`:''}<div class="seg">${buttons}</div>${previous}</div>`;
 }
 
 function fitnessCount(key, label){
-  return `<div class="field"><label class="label" for="fitness-${key}">${label}</label><input class="input" id="fitness-${key}" data-key="${key}" type="number" inputmode="numeric" min="0" step="1" placeholder="未测可留空" value="${esc(MEM_STATE.ans[key] ?? '')}" aria-describedby="error-${key}" oninput="recordFitnessCount(this)"><small id="error-${key}" hidden>请输入 0 或正整数。</small></div>`;
+  return `<div class="field"><label class="label" for="fitness-${key}">${sectionIcon(key)} ${label}</label><input class="input" id="fitness-${key}" data-key="${key}" type="number" inputmode="numeric" min="0" step="1" placeholder="未测可留空" value="${esc(MEM_STATE.ans[key] ?? '')}" aria-describedby="error-${key}" oninput="recordFitnessCount(this)"><small id="error-${key}" hidden>请输入 0 或正整数。</small></div>`;
 }
 
 function recordFitnessCount(input){
@@ -995,6 +1028,58 @@ function recordFitnessCount(input){
   MEM_STATE.ans[key] = valid && input.value !== '' ? input.valueAsNumber : null;
   input.setAttribute('aria-invalid', String(!valid));
   document.getElementById('error-' + key).hidden = valid;
+}
+
+const SNAPSHOT_TASKS = [
+  {key:'instruction', icon:'learning', domain:'听懂与执行', task:'听完两个连续指令并依次完成', next:'摆好杯子和书，一次说完“先拿杯子，再把书给我”，等孩子试过再提示。'},
+  {key:'movement', icon:'fitness', domain:'身体协调', task:'绕过标记后把球送回篮子', next:'在空地上放一个软垫当标记，先陪孩子抱球绕一圈，再让孩子自己把球送回篮子。'},
+  {key:'turns', icon:'social', domain:'同伴轮流', task:'轮到自己时接过玩具再递给同伴', next:'和孩子围坐着传一个玩偶，每人说“轮到你了”再递给下一位。'},
+  {key:'packing', icon:'family', domain:'生活自理', task:'把用完的水杯和画笔收回各自的位置', next:'为水杯和画笔各选一个固定位置，活动结束时请孩子把两样东西送回家。'}
+];
+const SNAPSHOT_LEVELS = [
+  {key:'independent', label:'自己完成'},
+  {key:'cue', label:'一句提醒后完成'},
+  {key:'together', label:'跟着大人一起做'},
+  {key:'trying', label:'已尝试，暂未完成'}
+];
+
+function snapshotProgress(){
+  const saved = MEM_STATE.snapshot || {};
+  const done = SNAPSHOT_TASKS.filter(task => SNAPSHOT_LEVELS.some(level => level.key === saved[task.key])).length;
+  return `已观察 ${done} / ${SNAPSHOT_TASKS.length} 项`;
+}
+
+function snapshotForm(){
+  const saved = MEM_STATE.snapshot || {};
+  return `<section id="snapshot-form" class="task-card snapshot-form" aria-labelledby="snapshot-heading">
+    <div class="snapshot-heading">
+      <h2 id="snapshot-heading" tabindex="-1">${sectionIcon('report')} 四个生活场景 · 教师观察</h2>
+      <small id="snapshot-progress" aria-live="polite">${snapshotProgress()}</small>
+    </div>
+    <p class="panel-s">请按这一次看到的表现记录。没有做过的场景可以留作“未观察”。</p>
+    <div class="snapshot-list">${SNAPSHOT_TASKS.map(task => `<div class="snapshot-row">
+      <label for="snapshot-${task.key}"><strong>${sectionIcon(task.icon)} ${task.domain}</strong>${task.task}</label>
+      <select class="input" id="snapshot-${task.key}" onchange="recordSnapshot('${task.key}',this.value)">
+        <option value="">未观察</option>
+        ${SNAPSHOT_LEVELS.map(level => `<option value="${level.key}"${saved[task.key]===level.key?' selected':''}>${level.label}</option>`).join('')}
+      </select>
+    </div>`).join('')}</div>
+  </section>`;
+}
+
+function recordSnapshot(key,value){
+  const saved = MEM_STATE.snapshot || (MEM_STATE.snapshot = {});
+  if(value) saved[key] = value;
+  else delete saved[key];
+  document.getElementById('snapshot-progress').textContent = snapshotProgress();
+}
+
+function goToSnapshotForm(){
+  if(MEM_STATE.editing) toggleEdit();
+  MEM_STATE.step = CHAPTERS.length - (MEM_STATE.child.enableBrainCo ? 1 : 2);
+  go('studio');
+  document.getElementById('snapshot-heading').focus({preventScroll:true});
+  document.getElementById('snapshot-form').scrollIntoView({block:'start'});
 }
 
 function viewStudio(){
@@ -1088,43 +1173,35 @@ function viewStudio(){
       <div class="task-head"><span class="task-badge">${sectionIcon('social')} 模块 05 · 心理社交、习惯养成与家庭生态（9 项）</span></div>
       ${SOC_QS.map(q=>renderChoiceQ(q, q.id, true)).join('')}
       <div class="q-block">
-        <div style="font-size:13px;font-weight:900;color:var(--crimson);margin-bottom:10px">现场老师微场景自然观察（合作搭积木 / 新同学到来）</div>
-        <div class="field"><label class="label">4. 分离焦虑与陌生环境适应度</label><div class="seg">${[['无明显焦虑主动问好',96],['略显害羞很快适应',78],['持续紧张紧粘家长',55]].map(([l,v])=>`<button class="${a.obs_sep===v?'sel':''}" onclick="MEM_STATE.ans.obs_sep=${v};render()">${l}</button>`).join('')}</div></div>
-        <div class="field" style="margin-bottom:0"><label class="label">5. 同伴合作冲突时的情绪调节能力</label><div class="seg">${[['语言商量情绪平稳',95],['提示后能轮流等待',76],['易急躁哭闹或放弃',54]].map(([l,v])=>`<button class="${a.obs_emo===v?'sel':''}" onclick="MEM_STATE.ans.obs_emo=${v};render()">${l}</button>`).join('')}</div></div>
+        <div style="font-size:13px;font-weight:900;color:var(--crimson);margin-bottom:10px">现场老师观察（合作搭积木 / 新同学到来，选填）</div>
+        <div class="field"><label class="label">4. 分离焦虑与陌生环境适应度</label><div class="seg">${[['无明显焦虑主动问好',96],['略显害羞很快适应',78],['持续紧张紧粘家长',55]].map(([l,v])=>`<button class="${a.obs_sep===v?'sel':''}" aria-pressed="${a.obs_sep===v}" onclick="MEM_STATE.ans.obs_sep=MEM_STATE.ans.obs_sep===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
+        <div class="field" style="margin-bottom:0"><label class="label">5. 同伴合作冲突时的情绪调节能力</label><div class="seg">${[['语言商量情绪平稳',95],['提示后能轮流等待',76],['易急躁哭闹或放弃',54]].map(([l,v])=>`<button class="${a.obs_emo===v?'sel':''}" aria-pressed="${a.obs_emo===v}" onclick="MEM_STATE.ans.obs_emo=MEM_STATE.ans.obs_emo===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
       </div>
       <div class="q-block">
-        <div style="font-size:13px;font-weight:900;color:var(--violet);margin-bottom:10px">习惯养成与家庭相处模式洞察（家长填写，用于定制家庭沟通建议）</div>
-        <div class="field"><label class="label">6. 日常作息与任务启动习惯</label><div class="seg">${[['按时作息主动执行',94],['需要温和提醒',76],['经常拖延磨蹭',54]].map(([l,v])=>`<button class="${a.hab_sleep===v?'sel':''}" onclick="MEM_STATE.ans.hab_sleep=${v};render()">${l}</button>`).join('')}</div></div>
-        <div class="field"><label class="label">7. 玩具绘本整理与物品归位习惯</label><div class="seg">${[['主动分类归位',94],['督促下完成大半',75],['随手乱扔依赖大人',52]].map(([l,v])=>`<button class="${a.hab_tidy===v?'sel':''}" onclick="MEM_STATE.ans.hab_tidy=${v};render()">${l}</button>`).join('')}</div></div>
-        <div class="field"><label class="label">8. 每日无电子屏幕的高质量亲子陪伴</label><div class="seg">${[['每天≥20分钟',94],['每天约10-15分钟',76],['工作忙陪伴较少',56]].map(([l,v])=>`<button class="${a.fam_accompany===v?'sel':''}" onclick="MEM_STATE.ans.fam_accompany=${v};render()">${l}</button>`).join('')}</div></div>
-        <div class="field" style="margin-bottom:0"><label class="label">9. 家庭成员（父母与祖辈）育儿规则一致性</label><div class="seg">${[['标准统一温和坚定',94],['偶有分歧或催促',74],['隔代分歧较大常焦虑',54]].map(([l,v])=>`<button class="${a.fam_rule===v?'sel':''}" onclick="MEM_STATE.ans.fam_rule=${v};render()">${l}</button>`).join('')}</div></div>
+        <div style="font-size:13px;font-weight:900;color:var(--violet);margin-bottom:10px">日常习惯与家庭情况（家长选填；陪伴与家庭规则仅供沟通）</div>
+        <div class="field"><label class="label">6. 日常作息与任务启动习惯</label><div class="seg">${[['按时作息主动执行',94],['需要温和提醒',76],['经常拖延磨蹭',54]].map(([l,v])=>`<button class="${a.hab_sleep===v?'sel':''}" aria-pressed="${a.hab_sleep===v}" onclick="MEM_STATE.ans.hab_sleep=MEM_STATE.ans.hab_sleep===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
+        <div class="field"><label class="label">7. 玩具绘本整理与物品归位习惯</label><div class="seg">${[['主动分类归位',94],['督促下完成大半',75],['随手乱扔依赖大人',52]].map(([l,v])=>`<button class="${a.hab_tidy===v?'sel':''}" aria-pressed="${a.hab_tidy===v}" onclick="MEM_STATE.ans.hab_tidy=MEM_STATE.ans.hab_tidy===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
+        <div class="field"><label class="label">8. 每日无电子屏幕的高质量亲子陪伴</label><div class="seg">${[['每天≥20分钟',94],['每天约10-15分钟',76],['工作忙陪伴较少',56]].map(([l,v])=>`<button class="${a.fam_accompany===v?'sel':''}" aria-pressed="${a.fam_accompany===v}" onclick="MEM_STATE.ans.fam_accompany=MEM_STATE.ans.fam_accompany===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
+        <div class="field" style="margin-bottom:0"><label class="label">9. 家庭成员（父母与祖辈）育儿规则一致性</label><div class="seg">${[['标准统一温和坚定',94],['偶有分歧或催促',74],['隔代分歧较大常焦虑',54]].map(([l,v])=>`<button class="${a.fam_rule===v?'sel':''}" aria-pressed="${a.fam_rule===v}" onclick="MEM_STATE.ans.fam_rule=MEM_STATE.ans.fam_rule===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
       </div>
     </div>`;
   } else if(st===5){
-    const bc=MEM_STATE.brainco;
+    const bc = MEM_STATE.brainco;
+    const source = braincoSource(bc);
     card=`<div class="eeg-lab">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <div>
-          <span class="bento-tag tag-cyan">${sectionIcon('brainco')} BrainCo 强脑科技 · 选配专项模块</span>
-          <h2 style="font-size:20px;font-weight:900">头戴式非侵入脑电专注力实验室</h2>
-        </div>
-        <button class="btn btn-primary btn-sm" onclick="simulateBrainCo()">${bc.scanning?'脑电信号采集中…':'启动实时采样演示'}</button>
+      <span class="bento-tag tag-cyan">${sectionIcon('brainco')} BrainCo 强脑科技 · 选配专项模块</span>
+      <h2 style="font-size:20px;font-weight:900">头环专注度指数记录</h2>
+      <p style="font-size:13px;color:#CBD5E1;margin:8px 0 14px">老师可录入现场设备显示的数值，未取得读数可以留空。</p>
+      <div class="field">
+        <label class="label" style="color:#CBD5E1" for="device-focus">现场设备读数（0–100）</label>
+        <input class="input" id="device-focus" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="未记录" value="${source==='manual'?bc.focusIndex:''}" oninput="recordBrainCo(this)" aria-describedby="device-focus-status">
+        <p id="device-focus-status" aria-live="polite" style="font-size:12.5px;color:#CBD5E1;margin:7px 0">${braincoReading(bc)}</p>
       </div>
-      <div class="eeg-canvas-wrap">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;margin-bottom:6px">
-          <span>前额叶非侵入式 EEG 通道（青色：β 专注波 ｜ 紫色：α 放松波）</span>
-          <span style="color:#38BDF8;font-weight:800">${bc.measured?'采样数据已锁定':'等待设备连接/演示'}</span>
-        </div>
-        <canvas id="eegCanvas" width="600" height="140"></canvas>
-      </div>
-      <div class="eeg-metrics">
-        <div class="eeg-m"><div class="em-v">${bc.focusIndex}</div><div class="em-l">脑电专注度指数 (0-100)</div></div>
-        <div class="eeg-m"><div class="em-v">${bc.sustainMin} min</div><div class="em-l">有效专注续航预估</div></div>
-        <div class="eeg-m"><div class="em-v">${bc.stability}%</div><div class="em-l">抗干扰稳定性</div></div>
-      </div>
-      <div class="field" style="margin-bottom:8px">
-        <label class="label" style="color:#CBD5E1">现场老师实测数据校准（直接录入强脑头环输出专注度指数）：</label>
-        <div class="range-row"><input type="range" min="30" max="99" value="${bc.focusIndex}" oninput="MEM_STATE.brainco.focusIndex=Number(this.value);MEM_STATE.brainco.sustainMin=Math.max(6,Math.round(this.value/5));MEM_STATE.brainco.stability=Math.min(98,Number(this.value)+3);MEM_STATE.brainco.measured=true;render()"><span class="range-val" style="color:#38BDF8">${bc.focusIndex} 分</span></div>
+      <button type="button" id="device-demo" class="btn btn-soft btn-sm" onclick="simulateBrainCo()" ${source==='manual'?'disabled':''}>查看模拟示例</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="MEM_STATE.brainco={source:null,focusIndex:null};render()">清除读数</button>
+      <div class="eeg-canvas-wrap" id="device-example" ${source==='demo'?'':'hidden'}>
+        <p style="font-size:12px;color:#CBD5E1">模拟波形 · 仅用于说明界面</p>
+        <canvas id="eegCanvas" width="600" height="140" aria-hidden="true"></canvas>
       </div>
     </div>`;
   }
@@ -1133,6 +1210,7 @@ function viewStudio(){
   return `<div class="page"><div class="studio-shell">
     <div class="chapter-rail">${chList.map(ch=>`<div class="ch-pill ${st===ch.id?'active':(st>ch.id?'done':'')}" onclick="MEM_STATE.step=${ch.id};render()">${sectionIcon(CHAPTER_ICON_KEYS[ch.id])} ${ch.name}${st>ch.id?IC.check:''}</div>`).join('')}</div>
     ${card}
+    ${isLast ? snapshotForm() : ''}
     <div style="display:flex;justify-content:space-between;gap:12px;margin-top:16px">
       <button class="btn btn-soft" onclick="${st===0?"go('setup')":'MEM_STATE.step--;render()'}">← 上一步</button>
       <button class="btn btn-primary" onclick="${isLast?'finalizeAndReport()':'MEM_STATE.step++;render()'}">${isLast?'生成私人定制可视化报告':'下一步'} ${IC.arrow}</button>
@@ -1141,7 +1219,7 @@ function viewStudio(){
 }
 
 function startEEGCanvas(){
-  const cv=document.getElementById('eegCanvas'); if(!cv)return;
+  const cv=document.getElementById('eegCanvas'); if(!cv || braincoSource(MEM_STATE.brainco)!=='demo')return;
   const ctx=cv.getContext('2d'); let t=0;
   function draw(){
     const w=cv.width, h=cv.height; ctx.clearRect(0,0,w,h);
@@ -1158,28 +1236,66 @@ function startEEGCanvas(){
   draw();
 }
 
+function braincoSource(record){
+  if(!record || !Number.isFinite(record.focusIndex) || record.focusIndex<0 || record.focusIndex>100) return null;
+  return record.source === 'manual' || record.source === 'demo' ? record.source : null;
+}
+
+function braincoReading(record){
+  const source = braincoSource(record);
+  if(source === 'manual') return '老师手动录入 · 设备专注度指数 ' + record.focusIndex;
+  if(source === 'demo') return '模拟示例 · 专注度指数 ' + record.focusIndex + '（示例数值）';
+  return '本次未记录现场设备读数';
+}
+
+function recordBrainCo(input){
+  const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
+  MEM_STATE.brainco = valid ? {source:'manual', focusIndex:input.valueAsNumber} : {source:null, focusIndex:null};
+  const invalid = !input.validity.valid;
+  input.setAttribute('aria-invalid', String(invalid));
+  document.getElementById('device-focus-status').textContent = invalid ? '请输入 0 至 100 之间的设备读数。' : braincoReading(MEM_STATE.brainco);
+  document.getElementById('device-demo').disabled = valid;
+  document.getElementById('device-example').hidden = true;
+  stopEEGAnim();
+}
+
 function simulateBrainCo(){
-  if(MEM_STATE.brainco.scanning)return;
-  MEM_STATE.brainco.scanning=true; render();
-  setTimeout(()=>{
-    MEM_STATE.brainco.scanning=false; MEM_STATE.brainco.measured=true;
-    MEM_STATE.brainco.focusIndex=68; MEM_STATE.brainco.sustainMin=12; MEM_STATE.brainco.stability=71;
-    toast('强脑科技脑电专注度采样已完成并锁定'); render();
-  },1400);
+  if(braincoSource(MEM_STATE.brainco) === 'manual') return;
+  MEM_STATE.brainco = {source:'demo', focusIndex:68};
+  render();
+}
+
+const FOCUS_ANSWERS = {f_vis:5, f_stroop:1, f_cancel:2, f_digit:1, f_cpt:2, f_match:0};
+
+function calculateScores(a){
+  function questionPoints(questions){
+    return questions.map(q => {
+      const choice = a[q.id];
+      if(!Number.isInteger(choice) || choice < 0 || choice >= q.opts.length) return null;
+      return q.scale ? q.scale[choice] : (choice === q.ans ? 100 : 0);
+    });
+  }
+  const focus = Object.entries(FOCUS_ANSWERS).map(([key, correct]) => {
+    const choice = a[key];
+    if(!Number.isInteger(choice) || choice < 0 || choice >= (key === 'f_vis' ? 8 : 4)) return null;
+    return choice === correct ? 100 : 0;
+  });
+  const items = {
+    brain:focus, cognitive:questionPoints(WPPSI_QS), literacy:questionPoints(LIT_QS),
+    sensory:questionPoints(SENS_QS), social:[...questionPoints(SOC_QS), a.obs_sep, a.obs_emo],
+    habit:[a.hab_sleep, a.hab_tidy]
+  };
+  const scores = {}, scoreCoverage = {};
+  for(const [key, values] of Object.entries(items)){
+    const recorded = values.filter(Number.isFinite);
+    scores[key] = recorded.length ? Math.round(recorded.reduce((sum, value) => sum + value, 0) / recorded.length) : null;
+    scoreCoverage[key] = {count:recorded.length, total:values.length};
+  }
+  return {scores, scoreCoverage};
 }
 
 function finalizeAndReport(){
-  const a=MEM_STATE.ans, bc=MEM_STATE.brainco;
-  const fPts=[(a.f_vis===5?100:60),(a.f_stroop===1?100:60),(a.f_cancel===2?100:62),(a.f_digit===1?100:62),(a.f_cpt===2?100:62),(a.f_match===0?100:62)];
-  const focusAvg=fPts.reduce((x,y)=>x+y,0)/fPts.length;
-  const brainScore=(MEM_STATE.child.enableBrainCo&&bc.measured)?Math.round(focusAvg*0.45+bc.focusIndex*0.55):Math.round(focusAvg);
-  const cogScore=Math.round(WPPSI_QS.reduce((s,q)=>s+(a[q.id]===q.ans?100:60),0)/WPPSI_QS.length);
-  const litScore=Math.round(LIT_QS.reduce((s,q)=>s+(a[q.id]===q.ans?100:62),0)/LIT_QS.length);
-  const sensScore=Math.round(SENS_QS.reduce((s,q)=>s+(q.scale?q.scale[a[q.id]==null?1:a[q.id]]:(a[q.id]===q.ans?100:62)),0)/SENS_QS.length);
-  const socArr=SOC_QS.map(q=>q.scale[a[q.id]==null?1:a[q.id]]);
-  const socScore=Math.round((socArr.reduce((x,y)=>x+y,0)/socArr.length + a.obs_sep + a.obs_emo)/3);
-  const habScore=Math.round((a.hab_sleep+a.hab_tidy+a.fam_accompany+a.fam_rule)/4);
-  MEM_STATE.scores={brain:brainScore, cognitive:cogScore, literacy:litScore, sensory:sensScore, social:socScore, habit:habScore};
+  Object.assign(MEM_STATE, calculateScores(MEM_STATE.ans));
   go('report');
 }
 
@@ -1187,6 +1303,7 @@ function loadFlagshipDemo(){
   startMusic();
   if(!stateBeforeDemo) stateBeforeDemo = MEM_STATE;
   MEM_STATE = {...MEM_STATE, editing:false};
+  MEM_STATE.snapshot = {instruction:'cue', movement:'independent', turns:'independent', packing:'together'};
   MEM_STATE.child={name:'林知夏 (Diana)', age:'6岁', sex:'女', school:'金字塔幼儿园大一班', phone:'138****6688', avatarId:'tech_kid', photoData:'', enableBrainCo:true, anxieties:['focus','health'], anxietyNote:''};
   MEM_STATE.ans={f_vis:5,f_stroop:1,f_cancel:2,f_digit:0,f_cpt:2,f_match:0, w1:0,w2:0,w3:2,w4:0,w5:0,w6:0, l1:0,l2:0,l3:0,l4:1,l5:1, s1:0,s2:1,s3:0,s4:1, rope:64,ball:31,balance:'平稳走完不摇晃', vision:'轻度揉眼疲劳',posture:'写画偶有含胸趴桌',weight:'标准匀称',sleep:'21:00-21:30', sc1:0,sc2:1,sc3:0, obs_sep:96,obs_emo:76, hab_sleep:76,hab_tidy:75,fam_accompany:76,fam_rule:74};
   MEM_STATE.child.familyHealth = {sleep:'通常容易入睡',energy:'大部分时间有精神',meals:'大多能按时进餐',outdoor:'有 3–4 天',comfort:'没有听孩子提起'};
@@ -1195,8 +1312,8 @@ function loadFlagshipDemo(){
     balance:'独立保持至计时结束', vision:'近距离活动后偶尔揉眼',posture:'提醒后会调整坐姿',weight:'经常吃到多种食物',
     coordination:'跟着口令能交替',jumpLanding:'双脚起跳后站稳',agility:'能连续绕标折返',pacing:'能自主调节快慢'
   });
-  MEM_STATE.brainco={measured:true, focusIndex:66, sustainMin:11, stability:69, scanning:false};
-  MEM_STATE.scores={brain:69, cognitive:94, literacy:92, sensory:84, physical:null, social:87, habit:75};
+  MEM_STATE.brainco={source:'demo', focusIndex:66};
+  Object.assign(MEM_STATE, calculateScores(MEM_STATE.ans));
   MEM_STATE.edits={};
   toast('已打开样例报告');
   go('report');
@@ -1266,29 +1383,93 @@ function radarSVG(dims){
   </svg>`;
 }
 
+function growthSnapshot(saved = {}){
+  const groups = Object.fromEntries(SNAPSHOT_LEVELS.map(level => [level.key, []]));
+  const missing = [];
+  for(const task of SNAPSHOT_TASKS){
+    const key = saved?.[task.key];
+    if(Object.hasOwn(groups,key)) groups[key].push(task);
+    else missing.push(task);
+  }
+  const complete = missing.length === 0;
+  const observed = SNAPSHOT_TASKS.length - missing.length;
+  let stage = '整体表现待补充观察';
+  if(complete){
+    const supported = groups.together.length + groups.trying.length;
+    if(groups.independent.length >= 3 && supported === 0) stage = '多项表现突出';
+    else if(supported >= 2) stage = '适合分步陪练';
+    else stage = '正在稳步巩固';
+  }
+  return {groups,missing,observed,complete,stage};
+}
+
+function growthSnapshotCard(snap){
+  const {groups,missing,observed,complete,stage} = snap;
+  const firstIndependent = groups.independent[0];
+  const firstCue = groups.cue[0];
+  const firstTogether = groups.together[0];
+  const firstTrying = groups.trying[0];
+  let highlight;
+  if(firstIndependent) highlight = `在“${firstIndependent.task}”这个活动里，孩子自己完成了所有步骤。`;
+  else if(firstCue) highlight = `在“${firstCue.task}”这个活动里，大人提醒一句，孩子就完成了。`;
+  else if(firstTogether) highlight = `在“${firstTogether.task}”这个活动里，孩子已经尝试跟大人一起做。下次可以观察，哪一步孩子愿意自己接着做。`;
+  else if(firstTrying) highlight = `老师记录到孩子尝试了“${firstTrying.task}”。可以从其中一个小动作开始，让孩子有机会把这一步做熟。`;
+  const practice = firstTrying || firstTogether || firstCue;
+  const next = practice ? practice.next : complete
+    ? '找一个自然发生的机会再做同样的事，例如第二天收画笔时，先等一等，看孩子会不会自己开始整理。'
+    : `下一次可以观察“${missing[0].task}”。记录孩子是怎样做的，以及哪一步用到了帮助。`;
+  return `<section class="rep-sec growth-snapshot" aria-labelledby="growth-title">
+    <h2 id="growth-title">${sectionIcon('report')} 本次整体成长表现</h2>
+    <p class="growth-stage">${stage}</p>
+    <p class="growth-intro">${complete?'老师观察了四个日常活动。下面一起看看，这一次孩子是怎么尝试的，在哪一步用到了帮助。':
+      observed?`已记录 ${observed} 个场景。等${missing.map(task=>task.domain).join('、')}也有记录，再一起看整体表现。`:
+      '老师可以在听指令、送球、轮流传玩具和收拾物品时各观察一次。四项都有记录后，这里会生成整体描述。'}</p>
+    ${observed ? `<dl class="growth-counts">${SNAPSHOT_LEVELS.filter(level=>groups[level.key].length).map(level=>`<div><dt>${level.label}</dt><dd><strong>${groups[level.key].length}</strong> 项</dd></div>`).join('')}</dl>` : ''}
+    <dl class="growth-scenes">${SNAPSHOT_TASKS.map(task=>{
+      const level=SNAPSHOT_LEVELS.find(item=>groups[item.key].includes(task));
+      return `<div><dt>${sectionIcon(task.icon)} ${task.domain}</dt><dd>${level?level.label:'尚未观察'}</dd></div>`;
+    }).join('')}</dl>
+    ${highlight?`<p class="growth-action"><strong>这次看见了什么</strong>${esc(highlight)}</p>`:''}
+    <p class="growth-action"><strong>下一次可以这样陪</strong>${esc(next)}</p>
+    <details class="growth-guide"><summary>整体描述是怎么得出的？</summary>
+      <p>四个场景都观察后，按本次活动所用的帮助给出描述。</p>
+      <ul>
+        <li><strong>多项表现突出</strong>　至少三项自己完成，其余至多需要一句提醒。</li>
+        <li><strong>适合分步陪练</strong>　至少两项是跟大人一起做，或尝试后暂未完成。</li>
+        <li><strong>正在稳步巩固</strong>　其余组合，逐项看哪些已能自己做，哪些可以继续练。</li>
+      </ul>
+      <p>这些描述用于选择下一步的练习。同龄儿童排名和医学发育评估需要另外的测评依据。</p>
+    </details>
+    <button type="button" class="pill-btn no-print" onclick="goToSnapshotForm()">${observed?'查看或补充教师观察':'补充教师观察'}</button>
+  </section>`;
+}
+
 function viewReport(){
+  const snapshot = growthSnapshot(MEM_STATE.snapshot);
   const c=MEM_STATE.child, sc=MEM_STATE.scores, a=MEM_STATE.ans, bc=MEM_STATE.brainco;
   const fitnessValues = [a.rope, a.ball, a.balance, ...FITNESS_ITEMS.map(item => a[item.key])];
   const fitnessCount = fitnessValues.filter(value => value != null && value !== '').length;
   const fitnessStatus = fitnessCount ? `已观察 ${fitnessCount}/${fitnessValues.length} 项` : '待观察';
   const dims=[
-    {k:'brain',name:'脑科学与专注力',short:'脑科学专注',color:'#6D28D9',score:sc.brain},
-    {k:'cognitive',name:'智力与学习力',short:'学习力WPPSI',color:'#2563EB',score:sc.cognitive},
+    {k:'brain',name:'注意与指令任务',short:'注意与指令',color:'#6D28D9',score:sc.brain},
+    {k:'cognitive',name:'生活常识与推理',short:'常识与推理',color:'#2563EB',score:sc.cognitive},
     {k:'literacy',name:'识字与知识储备',short:'识字与知识',color:'#F59E0B',score:sc.literacy},
     {k:'sensory',name:'五感与手眼协调',short:'五感手眼',color:'#EC4899',score:sc.sensory},
     {k:'physical',name:'身体与体能观察',color:'#0D9488'},
     {k:'social',name:'心理社交与适应',short:'心理社交',color:'#FF5A36',score:sc.social},
-    {k:'habit',name:'习惯与家庭生态',short:'习惯与家庭',color:'#C81D25',score:sc.habit}
+    {k:'habit',name:'生活与整理习惯',short:'生活习惯',color:'#C81D25',score:sc.habit}
   ];
   const scoredDims = dims.filter(d => Number.isFinite(d.score));
-  const avg=Math.round(scoredDims.reduce((s,d)=>s+d.score,0)/scoredDims.length);
-  const top2=scoredDims.slice().sort((x,y)=>y.score-x.score).slice(0,2);
-  const low2=scoredDims.slice().sort((x,y)=>x.score-y.score).slice(0,2);
+  const coverage = MEM_STATE.scoreCoverage || {};
+  const complete = scoredDims.filter(d => coverage[d.k] && coverage[d.k].count === coverage[d.k].total);
+  const highest = Math.max(...complete.map(d => d.score)), lowest = Math.min(...complete.map(d => d.score));
+  const top2 = highest > lowest ? complete.filter(d => d.score === highest).slice(0,2) : [];
+  const low2 = highest > lowest ? complete.filter(d => d.score === lowest).slice(0,2) : [];
   const dateStr=new Date().toLocaleDateString('zh-CN');
 
   const def={
-    good:`${top2.map(d=>`${d.name}（${d.score}分）`).join('与')}在本次六项评分中相对较高。可以回顾孩子完成这些任务时用过的方法，把熟悉的做法带到新的学习情境中。`,
-    risk:`${low2.map(d=>`${d.name}（${d.score}分）`).join('与')}在本次六项评分中相对较低。可以选一项孩子愿意再试的任务，观察换个时间或由大人示范后有什么变化。`,
+    good:top2.length ? `${top2.map(d=>`${d.name}（${d.score}分）`).join('与')}在已完整记录的活动中得分较高。可以请孩子讲讲，完成任务时用到了什么办法。` : '可以写下一件孩子顺利完成的小事，以及当时用了什么方法。',
+    risk:low2.length ? `${low2.map(d=>`${d.name}（${d.score}分）`).join('与')}可以作为下次练习的方向。请孩子挑一个愿意再试的游戏，先让孩子试，再一起看看哪一句提示有帮助。` : '下次一起观察孩子遇到困难时会怎样做，也记下哪种提示最有帮助。',
     fam:`厚德外国语学校始终秉持“服务整个家庭，而不只是孩子”的育人理念。建议家长在未来半年统一家庭作息与教养规则，每日安排 15—20 分钟无电子屏幕的高质量亲子游戏，多用具体正向反馈替代催促比较。`,
     m12:`选一种孩子喜欢的互动游戏，例如听指令画图。和孩子约定固定的睡前小习惯，第二天一起留意醒来后的精神状态。`,
     m34:`每日亲子指读绘本 15 分钟并引导复述故事情节；和孩子轮流玩跳绳或拍球游戏，记录喜欢的玩法；利用超市购物算术与生活物品分类巩固逻辑推理。`,
@@ -1325,48 +1506,39 @@ function viewReport(){
             <div>
               <div style="font-size:22px;font-weight:900;line-height:1.25">${esc(c.name)} · 私人定制成长档案</div>
               <div style="font-size:12.5px;opacity:.88;margin-top:4px">${esc(c.age)} ｜ ${esc(c.sex)} ${c.school?'｜ '+esc(c.school):''}</div>
-              <div style="display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;background:#FDE047;color:#7C2D12;font-size:11px;font-weight:900">本次学能活动：${avg>=85?'领航之星':avg>=75?'潜力成长星':'重点护航星'}</div>
             </div>
           </div>
           <div class="rep-score-pill">
-            <div><div style="font-size:32px;font-weight:900;color:#FDE047;line-height:1">${avg}</div><div style="font-size:10.5px;opacity:.85;margin-top:2px">六项平均分 / 100</div></div>
-            <div style="width:1px;height:36px;background:rgba(255,255,255,.2)"></div>
-            <div style="font-size:11px;line-height:1.55;opacity:.92">六项活动评分<br>另附健康与体能观察</div>
+            <div><div style="font-size:26px;font-weight:900;color:#FDE047;line-height:1">${snapshot.observed} / ${SNAPSHOT_TASKS.length}</div><div style="font-size:11px;margin-top:6px">生活场景已观察</div></div>
           </div>
         </div>
       </div>
 
       <div class="rep-content">
+        ${growthSnapshotCard(snapshot)}
         <section class="rep-sec">
           <div class="rep-h">${sectionIcon('report')}一、学能表现与体能观察总览</div>
           <div class="rep-bento-2">
             <div class="rep-card" style="text-align:center">
-              ${radarSVG(scoredDims)}
-              <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px">雷达图展示${esc(c.name)}本次六项活动评分。健康与体能记录详见下方。</div>
+              ${scoredDims.length >= 3 ? radarSVG(scoredDims) : '<p>至少记录三个维度后可查看雷达图。</p>'}
+              <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px">每项仅平均已记录的题目。选择题按答对比例计分，行为观察按所选表现计分。</div>
             </div>
             <div class="rep-card">
               ${dims.map(d=>`<div class="dim-bar-item">
-                <div class="dim-bar-top"><span>${sectionIcon(d.k)}${d.name}</span><span style="color:${d.color}">${d.k === 'physical' ? fitnessStatus : d.score + ' 分'}</span></div>
-                ${d.k === 'physical' ? '' : `<div class="dim-track"><div class="dim-fill" style="width:${d.score}%;background:${d.color}"></div></div>`}
+                <div class="dim-bar-top"><span>${sectionIcon(d.k)}${d.name}</span><span style="color:${d.color}">${d.k === 'physical' ? fitnessStatus : Number.isFinite(d.score) ? d.score + ' 分' : '待记录'}</span></div>
+                ${!Number.isFinite(d.score) ? '' : `<div style="font-size:11px;color:var(--muted)">已记录 ${coverage[d.k].count}/${coverage[d.k].total} 项</div><div class="dim-track"><div class="dim-fill" style="width:${d.score}%;background:${d.color}"></div></div>`}
               </div>`).join('')}
             </div>
           </div>
         </section>
 
         ${c.enableBrainCo?`<section class="rep-sec">
-          <div class="rep-h">${sectionIcon('brainco')}二、BrainCo 强脑科技 · 非侵入式脑电专注力专项诊断（选配）</div>
-          <div class="brainco-rep-card">
+          <div class="rep-h">${sectionIcon('brainco')}二、BrainCo 强脑科技 · 头环专注度指数记录（选配）</div>
+          <div class="brainco-rep-card" style="grid-template-columns:1fr">
             <div>
-              <span class="bento-tag tag-cyan">${IC.brain} 前额叶非侵入式 EEG 客观量化</span>
-              <h3 style="font-size:16px;font-weight:900;margin-bottom:6px">脑电专注度指数：${bc.focusIndex} 分（持续专注续航约 ${bc.sustainMin} 分钟）</h3>
-              <p style="font-size:12.5px;color:#CBD5E1;line-height:1.7">经非侵入式轻便头环采集 β 专注波与 α 放松波动态比值，孩子进入任务状态较快，但在 ${bc.sustainMin} 分钟后易出现轻度分神（抗干扰稳定性 ${bc.stability}%）。建议在入学前通过循序渐进的静心任务与专注训练，将稳定续航逐步提升至 25 分钟以上。</p>
-            </div>
-            <div style="background:rgba(2,6,23,.65);border:1px solid rgba(56,189,248,.28);border-radius:14px;padding:12px">
-              <div style="font-size:10.5px;color:#94A3B8;margin-bottom:6px">采样时段 β/α 脑波稳定性示意</div>
-              <svg viewBox="0 0 260 90" style="width:100%;height:auto;display:block">
-                <path d="M0,55 Q20,25 40,48 T80,38 T120,52 T160,30 T200,46 T240,35 L260,42" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
-                <path d="M0,68 Q30,52 60,64 T120,60 T180,66 T240,58 L260,62" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="4 3"/>
-              </svg>
+              <span class="bento-tag tag-cyan">${IC.brain} 设备读数来源</span>
+              <h3 style="font-size:16px;font-weight:900;margin-bottom:6px">${braincoReading(bc)}</h3>
+              <p style="font-size:12.5px;color:#CBD5E1;line-height:1.7">${braincoSource(bc)==='manual'?'本栏保留老师从设备抄录的单次读数，供现场记录核对。':braincoSource(bc)==='demo'?'此数值用于展示报告格式。本次没有记录孩子的现场设备读数。':'如后续使用设备，可请老师记录当次显示的指数。'}</p>
             </div>
           </div>
         </section>`:''}
@@ -1385,8 +1557,8 @@ function viewReport(){
             </div>
           </div>` : ''}
           <div class="diag-grid">
-            <div class="diag-card good"><h4>核心优势支点</h4><div ${ea('good')}>${esc(E.good)}</div></div>
-            <div class="diag-card risk"><h4>一年级适应前置提醒</h4><div ${ea('risk')}>${esc(E.risk)}</div></div>
+            <div class="diag-card good"><h4>这次活动中的长处</h4><div ${ea('good')}>${esc(E.good)}</div></div>
+            <div class="diag-card risk"><h4>下一步可以陪着练</h4><div ${ea('risk')}>${esc(E.risk)}</div></div>
             <div class="diag-card fam"><h4>厚德家庭相处与亲子沟通建议</h4><div ${ea('fam')}>${esc(E.fam)}</div></div>
           </div>
         </section>
