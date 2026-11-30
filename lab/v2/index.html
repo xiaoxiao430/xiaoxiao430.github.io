@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>厚外幼小衔接全维度体适能学科测评系统</title>
+<meta property="og:title" content="厚外幼小衔接全维度体适能学科测评系统">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiaoxiao430.github.io/lab/v2/">
+<meta name="description" content="从课堂游戏、运动和家庭生活中，看见孩子的长处，一起找到入学前的下一步。">
+<meta property="og:image" content="https://xiaoxiao430.github.io/lab/v2/assets/share-cover.jpg">
+<link rel="icon" href="../assets/logo.webp" type="image/webp">
+<link rel="preload" as="image" href="../assets/hero.webp" fetchpriority="high">
+<style>
+:root{
+  --crimson:#C81D25;
+  --crimson-deep:#991B1B;
+  --crimson-soft:#FFF1F2;
+  --coral:#FF5A36;
+  --amber:#F59E0B;
+  --amber-soft:#FFFBEB;
+  --cobalt:#2563EB;
+  --cobalt-soft:#EFF6FF;
+  --teal:#0D9488;
+  --teal-soft:#F0FDFA;
+  --violet:#6D28D9;
+  --violet-soft:#F5F3FF;
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#64748B;
+  --line:#E2E8F0;
+  --warm-line:#EFE5DA;
+  --bg:#FAF7F2;
+  --card:#FFFFFF;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(15,23,42,.06);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;background:radial-gradient(circle at 8% 0%,#FFE6D5 0%,transparent 32%),radial-gradient(circle at 92% 6%,#DBEAFE 0%,transparent 34%),var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+#app{max-width:960px;margin:0 auto;min-height:100vh;padding-bottom:64px}
+
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(226,232,240,.8)}
+@media(min-width:960px){.topbar{margin:16px 20px 0;border-radius:18px;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(15,23,42,.05)}}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;min-width:0}
+.brand img{width:40px;height:40px;object-fit:contain;flex-shrink:0}
+.brand-cn{font-size:14.5px;font-weight:900;color:var(--crimson);letter-spacing:.4px;white-space:nowrap}
+.brand-en{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+.nav-steps{display:none;align-items:center;gap:6px;background:#F1F5F9;padding:4px;border-radius:999px}
+@media(min-width:760px){.nav-steps{display:flex}}
+.nav-step{padding:5px 13px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--muted);transition:.2s}
+.nav-step.active{background:#fff;color:var(--crimson);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.top-ctrl{display:flex;align-items:center;gap:8px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer;transition:.18s}
+.pill-btn:hover{border-color:var(--crimson);color:var(--crimson)}
+.pill-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.eq-bars i{display:block;width:2.5px;background:currentColor;border-radius:2px;height:4px}
+.pill-btn.active .eq-bars i:nth-child(1){animation:eq .7s infinite alternate}
+.pill-btn.active .eq-bars i:nth-child(2){animation:eq .5s .2s infinite alternate}
+.pill-btn.active .eq-bars i:nth-child(3){animation:eq .8s .1s infinite alternate}
+@keyframes eq{from{height:3px}to{height:12px}}
+
+.page{padding:20px}
+@media(max-width:600px){.page{padding:14px}}
+
+/* LANDING */
+.hero-card{display:grid;grid-template-columns:1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.9);margin-bottom:18px}
+@media(min-width:780px){.hero-card{grid-template-columns:1.05fr .95fr}}
+.hero-copy{padding:30px 28px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:600px){.hero-copy{padding:22px 18px}}
+.section-icon-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.section-icon{display:inline-block;width:30px;height:30px;vertical-align:middle;flex:none;color:#55404D;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.section-icon + span{vertical-align:middle}
+.bento-tag .section-icon,.eyebrow .section-icon,.task-badge .section-icon,.ch-pill .section-icon,.dim-bar-top .section-icon,.module-list .section-icon,.label .section-icon{width:24px;height:24px}
+.panel-h .section-icon,.module-list .section-icon,.dim-bar-top .section-icon{margin-right:5px}
+.eyebrow:has(.section-icon),.bento-tag:has(.section-icon){padding-block:2px;padding-inline-start:4px}
+.ch-pill:has(.section-icon){padding:4px 10px 4px 5px}
+@media print{.section-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--crimson-soft);color:var(--crimson);font-size:11.5px;font-weight:800;letter-spacing:.3px;margin-bottom:14px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--crimson)}
+.hero-h1{font-size:30px;font-weight:900;line-height:1.25;color:var(--ink);letter-spacing:-.4px;margin-bottom:12px}
+@media(max-width:600px){.hero-h1{font-size:24px}}
+.hero-h1 .grad{background:linear-gradient(90deg,#C81D25,#FF5A36,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:14px;color:var(--ink-2);line-height:1.8;margin-bottom:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-media{position:relative;min-height:240px;background:#0F172A}
+.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-float-tag{position:absolute;left:16px;bottom:16px;right:16px;padding:12px 14px;border-radius:16px;background:rgba(15,23,42,.74);backdrop-filter:blur(12px);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-float-tag .ft-l{font-size:12px;font-weight:800}
+.hero-float-tag .ft-s{font-size:10.5px;opacity:.82}
+.hero-float-tag .ft-badge{padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#FF5A36,#F59E0B);font-size:11px;font-weight:800;white-space:nowrap}
+
+.bento{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px}
+@media(min-width:760px){.bento{grid-template-columns:1.15fr .85fr}}
+.bento-card{background:#fff;border-radius:var(--radius);padding:20px;border:1px solid var(--warm-line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+.bento-dark{background:linear-gradient(145deg,#0F172A 0%,#1E293B 100%);color:#fff;border:1px solid rgba(255,255,255,.08)}
+.bento-img{width:100%;height:168px;object-fit:cover;border-radius:14px;margin-bottom:14px;display:block}
+.bento-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:9px;align-self:flex-start}
+.tag-cyan{background:rgba(6,182,212,.18);color:#67E8F9}
+.tag-amber{background:var(--amber-soft);color:#B45309}
+.tag-blue{background:var(--cobalt-soft);color:var(--cobalt)}
+.bento-h{font-size:17px;font-weight:900;margin-bottom:6px;line-height:1.35}
+.bento-p{font-size:12.5px;line-height:1.7;opacity:.86}
+
+.auth-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:760px){.auth-grid{grid-template-columns:repeat(4,1fr)}}
+.auth-pill{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:12px}
+.auth-pill .ap-k{font-size:12px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.auth-pill .ap-v{font-size:11px;color:var(--muted);line-height:1.45}
+
+.qr-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#FFFFFF,#FFF7ED);border:1.5px solid #FED7AA;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.qr-left{display:flex;align-items:center;gap:16px;flex:1;min-width:240px}
+.qr-box{width:96px;height:96px;flex:0 0 96px;padding:7px;background:#fff;border-radius:14px;border:2px solid var(--crimson);box-shadow:0 6px 16px rgba(200,29,37,.12)}
+.qr-box svg,.qr-box img{width:100%;height:100%;display:block}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;border:0;font-size:14.5px;font-weight:800;cursor:pointer;transition:.18s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,#C81D25,#FF5A36);color:#fff;box-shadow:0 10px 24px rgba(200,29,37,.28)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(200,29,37,.34)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(15,23,42,.20)}
+.btn-soft{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-soft:hover{border-color:var(--crimson);color:var(--crimson)}
+.btn-full{width:100%}
+.btn-sm{padding:9px 15px;font-size:12.5px;border-radius:11px}
+
+/* SETUP */
+.split-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.split-2{grid-template-columns:1.05fr .95fr}}
+.panel{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid var(--warm-line);box-shadow:var(--shadow)}
+.panel-h{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.panel-s{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.field{margin-bottom:14px}
+.label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;color:var(--ink);background:#FAFAFA;outline:none}
+.input:focus{border-color:var(--crimson);background:#fff;box-shadow:0 0 0 3px rgba(200,29,37,.10)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;padding:10px 8px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;font-family:inherit}
+.seg button.sel{border-color:var(--crimson);background:var(--crimson-soft);color:var(--crimson)}
+
+.portrait-bar{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#F8FAFC;border:1.5px dashed #CBD5E1;margin-bottom:12px}
+.portrait-circle{width:68px;height:68px;flex:0 0 68px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 16px rgba(15,23,42,.12);background:#fff}
+.portrait-circle img,.portrait-circle svg{width:100%;height:100%;object-fit:cover;display:block}
+.av-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.av-item{border-radius:12px;padding:5px;border:2px solid transparent;background:#F8FAFC;cursor:pointer;text-align:center}
+.av-item.sel{border-color:var(--crimson);background:var(--crimson-soft)}
+.av-item svg{width:38px;height:38px;display:block;margin:0 auto}
+
+.anx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+@media(max-width:520px){.anx-grid{grid-template-columns:1fr}}
+.anx-chip{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#FAFAFA;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;text-align:left;transition:.15s;font-family:inherit}
+.anx-chip:hover{border-color:var(--coral);background:#FFFDFB}
+.anx-chip.sel{border-color:var(--crimson);background:var(--crimson-soft);color:var(--crimson)}
+.anx-dot{width:16px;height:16px;flex:0 0 16px;border-radius:5px;border:1.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-size:10px;background:#fff}
+.anx-chip.sel .anx-dot{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.anx-rep-list{display:grid;gap:9px;margin-top:8px}
+.anx-rep-item{background:#FFFBF4;border:1px solid #FDE68A;border-left:4px solid var(--amber);border-radius:12px;padding:11px 14px}
+.anx-rep-q{font-size:13px;font-weight:900;color:#92400E;margin-bottom:3px}
+.anx-rep-a{font-size:12.5px;color:var(--ink-2);line-height:1.68}
+
+.av-item span{display:block;font-size:10px;font-weight:700;color:var(--ink-2);margin-top:2px}
+
+.brainco-opt{border-radius:20px;overflow:hidden;border:2px solid var(--line);background:#0F172A;color:#fff;transition:.2s;cursor:pointer}
+.brainco-opt.on{border-color:#06B6D4;box-shadow:0 12px 32px rgba(6,182,212,.22)}
+.brainco-opt img{width:100%;height:155px;object-fit:cover;display:block;opacity:.92}
+.brainco-opt-bd{padding:16px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.switch-track{width:48px;height:26px;border-radius:999px;background:#334155;padding:3px;transition:.2s;flex-shrink:0}
+.brainco-opt.on .switch-track{background:#06B6D4}
+.switch-thumb{width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.brainco-opt.on .switch-thumb{transform:translateX(22px)}
+
+/* STUDIO */
+.studio-shell{max-width:740px;margin:0 auto}
+.snapshot-form{margin-top:16px;scroll-margin-top:90px}
+.snapshot-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.snapshot-heading h2{font-size:18px;color:var(--ink)}
+.snapshot-heading small{font-size:12px;font-weight:700;color:var(--teal)}
+.snapshot-list{display:grid;gap:0;margin-top:12px}
+.snapshot-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,180px);align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.snapshot-row label{display:block;font-size:13px;color:var(--ink-2)}
+.snapshot-row strong{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.snapshot-row .section-icon{width:24px;height:24px}
+@media(max-width:540px){.snapshot-row{grid-template-columns:1fr;gap:6px}}
+.chapter-rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.ch-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
+.ch-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ch-pill.done{background:var(--teal-soft);color:var(--teal);border-color:#99F6E4}
+
+.task-card{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow-lg);border:1px solid var(--warm-line)}
+.task-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.task-badge{font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--cobalt-soft);color:var(--cobalt)}
+.q-block{padding:16px;border-radius:16px;background:#FAFAFA;border:1px solid var(--line);margin-bottom:14px}
+.q-block:last-child{margin-bottom:0}
+.q-title{font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.5;margin-bottom:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.q-subtag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--violet);background:var(--violet-soft);padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
+
+.stroop-stage{display:flex;align-items:center;justify-content:center;padding:18px;border-radius:14px;background:#fff;border:1.5px solid var(--line);margin-bottom:12px}
+.stroop-char{font-size:54px;font-weight:900}
+.vis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:320px;margin:0 auto}
+.vis-cell{aspect-ratio:1;border-radius:14px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.16s}
+.vis-cell:hover{border-color:var(--cobalt);transform:scale(1.03)}
+.vis-cell.hit{border-color:#10B981;background:#ECFDF5}
+.vis-cell.miss{border-color:#EF4444;background:#FEF2F2}
+
+.symbol-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#fff;border-radius:12px;border:1px solid var(--line);margin-bottom:12px}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
+.choice-grid.single{grid-template-columns:1fr}
+.choice-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s;font-family:inherit}
+.choice-btn:hover{border-color:var(--crimson);background:#FFFDFB}
+.choice-btn.sel{border-color:var(--crimson);background:var(--crimson-soft);color:var(--crimson)}
+.choice-k{width:25px;height:25px;flex:0 0 25px;border-radius:7px;background:#F1F5F9;color:var(--ink-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.choice-btn.sel .choice-k{background:var(--crimson);color:#fff}
+
+.eeg-lab{background:linear-gradient(145deg,#0B1120,#1E293B);color:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow-lg)}
+.eeg-canvas-wrap{background:#020617;border:1px solid rgba(56,189,248,.3);border-radius:16px;padding:12px;margin:14px 0}
+.eeg-canvas-wrap canvas{width:100%;height:140px;display:block}
+.eeg-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.eeg-m{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px;text-align:center}
+.eeg-m .em-v{font-size:24px;font-weight:900;color:#38BDF8}
+.eeg-m .em-l{font-size:11px;color:#94A3B8;margin-top:2px}
+
+.range-row{display:flex;align-items:center;gap:14px;margin-top:6px}
+.range-row input[type=range]{flex:1;accent-color:var(--crimson)}
+.range-val{min-width:64px;text-align:right;font-size:18px;font-weight:900;color:var(--crimson)}
+
+/* REPORT */
+.rep-wrap{background:#fff;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--warm-line)}
+
+.rep-content{padding:24px}
+@media(max-width:600px){.rep-content{padding:16px}}
+.rep-sec{margin-bottom:24px}
+.rep-h{display:flex;align-items:center;gap:9px;font-size:16.5px;font-weight:900;color:var(--ink);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #F1F5F9}
+.rep-h .accent-bar{width:5px;height:18px;border-radius:4px;background:var(--crimson)}
+.rep-bento-2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:740px){.rep-bento-2{grid-template-columns:1fr 1fr}}
+.rep-card{background:#FAFAFA;border:1px solid var(--line);border-radius:18px;padding:16px}
+.dim-bar-item{margin-bottom:10px}
+.dim-bar-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.dim-track{height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.dim-fill{height:100%;border-radius:999px}
+
+.brainco-rep-card{background:linear-gradient(135deg,#0B1120,#172554);color:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:740px){.brainco-rep-card{grid-template-columns:1.2fr .8fr;align-items:center}}
+
+
+.diag-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:740px){.diag-grid{grid-template-columns:1fr 1fr}}
+.diag-card{border-radius:16px;padding:15px 16px;font-size:13px;line-height:1.75}
+.diag-card.good{background:#F0FDF4;border-left:4px solid #10B981;color:#065F46}
+.diag-card.risk{background:#FFF1F2;border-left:4px solid #C81D25;color:#881337}
+.diag-card.fam{background:#F5F3FF;border-left:4px solid #6D28D9;color:#4C1D95;grid-column:1/-1}
+.diag-card h4{font-size:14px;font-weight:900;margin-bottom:6px}
+
+.plan-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:740px){.plan-grid{grid-template-columns:repeat(3,1fr)}}
+.plan-card{border-radius:16px;padding:15px;border:1.5px solid #FED7AA;background:linear-gradient(180deg,#FFFFFF,#FFFBF4)}
+.plan-phase{display:inline-block;padding:3px 9px;border-radius:7px;background:var(--crimson);color:#fff;font-size:11px;font-weight:800;margin-bottom:7px}
+.plan-card h4{font-size:14px;font-weight:900;color:var(--ink);margin-bottom:6px}
+.plan-card p{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+
+.vip-bridge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#FFF7ED,#FFF1F2);border:1.5px solid #FECDD3;border-radius:18px;padding:18px}
+.editing [data-edit]{outline:1.5px dashed var(--cobalt);background:#EFF6FF;border-radius:4px;padding:2px 4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.26)}
+
+
+/* ==================== MOBILE / WECHAT READING OPTIMIZATION (<= 540px) ==================== */
+@media(max-width:540px){
+  html,body{overflow-x:hidden}
+  #app{padding-bottom:44px}
+  .topbar{padding:10px 12px;gap:8px}
+  .brand img{width:34px;height:34px}
+  .brand-cn{font-size:13.5px}
+  .brand-en{display:none}
+  .pill-btn{height:32px;padding:0 10px;font-size:11.5px;white-space:nowrap}
+  .page{padding:12px}
+  .hero-card{border-radius:20px;margin-bottom:14px}
+  .hero-copy{padding:18px 16px}
+  .hero-h1{font-size:22px;line-height:1.3}
+  .hero-desc{font-size:13.5px;line-height:1.75;margin-bottom:16px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;padding:13px 16px}
+  .hero-media{min-height:200px}
+  .hero-float-tag{left:10px;right:10px;bottom:10px;padding:10px 12px}
+  .bento{gap:12px;margin-bottom:14px}
+  .bento-card{padding:16px;border-radius:18px}
+  .bento-img{height:150px}
+  .bento-h{font-size:16px}
+  .auth-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .auth-pill{padding:10px}
+  .qr-strip{padding:16px;flex-direction:column;align-items:stretch;text-align:center}
+  .qr-left{flex-direction:column;text-align:center;min-width:0;gap:10px}
+  .qr-strip .btn{width:100%}
+  .panel{padding:16px;border-radius:18px}
+  .portrait-bar{flex-direction:column;text-align:center;padding:14px 12px}
+  .av-row{grid-template-columns:repeat(3,1fr);gap:8px}
+  .av-item{padding:8px 4px}
+  .task-card{padding:16px;border-radius:18px}
+  .q-block{padding:13px;border-radius:14px}
+  .q-title{font-size:14.5px;flex-direction:column;gap:8px}
+  .vis-grid{gap:8px;max-width:100%}
+  .stroop-char{font-size:48px}
+  .eeg-lab{padding:16px;border-radius:18px}
+  .eeg-metrics{grid-template-columns:repeat(3,1fr);gap:7px}
+  .eeg-m{padding:9px 4px}
+  .eeg-m .em-v{font-size:18px}
+  .eeg-m .em-l{font-size:10px}
+  .rep-wrap{border-radius:18px}
+  .rep-content{padding:14px}
+  .rep-h{font-size:15px}
+  .vip-bridge{flex-direction:column;text-align:center;padding:16px}
+  .vip-bridge .qr-box{margin:0 auto}
+}
+
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{max-width:none!important;padding:0!important}
+  .topbar,.no-print{display:none!important}
+  .page{padding:0!important}
+  .rep-wrap{box-shadow:none!important;border:1px solid #E2E8F0!important;border-radius:12px!important}
+  .rep-sec,.plan-card,.diag-card,.brainco-rep-card,.vip-bridge{break-inside:avoid}
+}
+
+.health-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:18px}
+.health-intro>div{padding:18px;background:#eff9f6;border:1px solid #cae6df;border-radius:18px}
+.health-intro>div+div{background:#fff7eb;border-color:#f2dcb8}
+.health-intro h2,.health-report h3{font-size:16px;color:var(--ink);margin:0 0 6px;line-height:1.5}
+.health-intro p{font-size:13px;color:var(--ink-2)}
+.health-report h3{margin:15px 0 9px}
+.obs-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.obs-list>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#f8fbfa;break-inside:avoid}
+.obs-list dt{font-size:12px;color:var(--ink-2);font-weight:700}
+.obs-list dd{margin:5px 0 0;font-size:13px;font-weight:700;color:#115e59}
+.obs-list .obs-empty{font-weight:400;color:var(--muted)}
+.obs-note{overflow-wrap:anywhere;white-space:pre-line;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fffaec;color:var(--ink-2);font-size:13px}
+.obs-note ul{padding-left:1.4em}
+.obs-note li+li{margin-top:.35em}
+@media print{.rep-sec.health-report{break-inside:auto}.health-report h3{break-after:avoid}.health-report .obs-list{grid-template-columns:repeat(3,1fr)}}
+.growth-snapshot{padding:clamp(15px,3vw,25px);border-radius:18px;background:#f3f9f5;border:1px solid #cee2d5;color:var(--ink)}
+.growth-snapshot h2{display:flex;align-items:center;gap:7px;margin:0;color:#315a49;font-size:15px}
+.growth-stage{margin:10px 0 4px;color:#204a39;font-size:clamp(22px,4vw,29px);line-height:1.4;font-weight:850}
+.growth-intro,.growth-action,.growth-guide{font-size:13px;line-height:1.7}
+.growth-intro{color:#456055}
+.growth-counts,.growth-scenes{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr));margin:14px 0}
+.growth-counts>div{padding:8px 12px;background:white;border-radius:10px}
+.growth-counts dt,.growth-scenes dd{font-size:12px;color:#44574e}
+.growth-counts dd{margin:0;color:#255540;font-size:12px}
+.growth-counts strong{font-size:22px}
+.growth-scenes{border-block:1px solid #d6e7dc;padding-block:10px}
+.growth-scenes dt{font-size:13px;font-weight:700}
+.growth-scenes dd{margin-top:2px}
+.growth-scenes .section-icon{width:23px;height:23px}
+.growth-action{margin:9px 0}
+.growth-action strong{display:block;color:#315a49}
+.growth-guide{border-top:1px solid #d6e7dc;margin-top:15px;padding-top:9px;color:#405b4f}
+.growth-guide summary{cursor:pointer;font-weight:700}
+.growth-guide p,.growth-guide ul{margin-top:6px}
+.growth-guide ul{padding-inline-start:20px}
+.growth-snapshot .pill-btn{margin-top:12px}
+@media print{.growth-snapshot{break-inside:avoid}.growth-scenes{grid-template-columns:repeat(4,1fr)}}
+</style>
+<link rel="stylesheet" href="./entry.css">
+<link rel="stylesheet" href="./teacher.css">
+<script src="./family-form.js"></script>
+<script src="./teacher.js"></script>
+<script src="./teacher-file.js"></script>
+<script src="./review.js"></script>
+<link rel="stylesheet" href="./report.css">
+<link rel="stylesheet" href="./report-cover.css">
+<link rel="stylesheet" href="./report-family.css">
+</head>
+<body>
+<audio id="bgmAudio" src="../assets/playtime.mp3" autoplay loop preload="auto" playsinline></audio>
+<svg class="section-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="mascot-smile" stroke="none">
+      <circle cx="-3.4" cy="0" r="1.1" fill="var(--glyph-edge,#493749)"/><circle cx="3.4" cy="0" r="1.1" fill="var(--glyph-edge,#493749)"/>
+      <path d="M-1.6 2.5 Q0 4.8 1.6 2.5" fill="none" stroke="var(--glyph-edge,#493749)" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="-5.5" cy="2" rx="1.7" ry="1" fill="var(--glyph-mid,#F89191)"/><ellipse cx="5.5" cy="2" rx="1.7" ry="1" fill="var(--glyph-mid,#F89191)"/>
+    </g>
+    <symbol id="mascot-attention" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FFF3D3)" stroke="none"/>
+      <path d="M18.2 6.8Q20 3.5 21.8 6.8L25.3 14l8 1.3q3.3.6.9 3l-6 5.8 1.3 8.1q.5 3.4-2.5 1.8L20 30.3l-7.1 3.7q-3 1.5-2.5-1.8l1.3-8.1-5.9-5.8q-2.4-2.4 1-3l8-1.3z" fill="var(--glyph-tint,#FFC75E)"/>
+      <use href="#mascot-smile" transform="translate(20 20)"/>
+    </symbol>
+    <symbol id="mascot-learning" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FFF1D5)" stroke="none"/>
+      <path d="M14.8 27c0-4-5.3-5.5-5.3-12a10.5 10.5 0 0 1 21 0c0 6.5-5.3 8-5.3 12z" fill="var(--glyph-tint,#FFD976)"/>
+      <rect x="15" y="26" width="10" height="6" rx="2" fill="var(--glyph-tint,#8ECBC3)"/><path d="M17 32q3 6 6 0" fill="var(--glyph-mid,#74B3AC)"/>
+      <path d="m5 12 2 1M32 8l2-2M7 22l-2 1" fill="none"/><use href="#mascot-smile" transform="translate(20 16)"/>
+    </symbol>
+    <symbol id="mascot-literacy" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FCE5F1)" stroke="none"/>
+      <path d="M4.7 10.7q8-3.5 15.3 1 8-4.5 15.3-1v20q-7.6-3.4-15.3 1.4-7.4-4.7-15.3-1.4z" fill="var(--glyph-mid,#D590C5)"/>
+      <path d="M6.5 8.6q6.4-2.9 13.5 1.8 7-4.6 13.5-1.8v18.8q-6.7-2.5-13.5 1.6-6.8-4.1-13.5-1.6z" fill="var(--glyph-base,#FFF1F7)"/>
+      <path d="M20 11v17m-11-15 5 .7m11.8-.5 4-.7" fill="none" stroke="var(--glyph-edge,#BC89AB)"/>
+      <use href="#mascot-smile" transform="translate(20 18)"/>
+    </symbol>
+    <symbol id="mascot-senses" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#E6F3FF)" stroke="none"/>
+      <path d="m22 23 4-4 8.1 9.5q2.5 3-1.1 5.4-1.6.8-3-1z" fill="var(--glyph-tint,#F8BA88)"/>
+      <circle cx="17" cy="16" r="11.8" fill="var(--glyph-tint,#87CDE0)"/><circle cx="17" cy="16" r="8.9" fill="var(--glyph-base,#DBF6FF)"/>
+      <path d="M11 13q1-3.4 4-4" stroke="var(--glyph-edge,#FFF)" stroke-width="2.1" fill="none"/><use href="#mascot-smile" transform="translate(17 16) scale(.8)"/>
+    </symbol>
+    <symbol id="mascot-fitness" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#DCF5EE)" stroke="none"/>
+      <path d="m6.5 14 5.7 2.5 4.8-6.1q1.1-1.2 2.4.2l5.9 8.6 6.2 2.4q3.1 1.2 3.4 4.7v3H6.8q-2.5 0-2.1-2.5z" fill="var(--glyph-tint,#7DD0B6)"/>
+      <path d="m4.8 26 10 1.6h20v2.5q-.2 1.9-2.3 1.9H7q-3.4 0-2.7-3.1z" fill="var(--glyph-base,#FFF8E9)"/>
+      <path d="m17.3 14.8 3.1-2.1m-.7 6 3.1-2.1" stroke="var(--glyph-edge,#FFF)" stroke-width="2" fill="none"/>
+      <use href="#mascot-smile" transform="translate(14 21) scale(.73)"/>
+    </symbol>
+    <symbol id="mascot-health" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FFE6E3)" stroke="none"/>
+      <path d="M20 33Q4.8 22.6 4.8 14.6c0-9 10.3-11.6 15.2-3.7 5.5-7.9 15.1-5.3 15.1 3.7Q35 22.4 20 33Z" fill="var(--glyph-mid,#F7A4A0)"/>
+      <path d="M10 14q.3-3 3.5-3.6" stroke="var(--glyph-edge,#FFDCDA)" stroke-width="2" fill="none"/>
+      <use href="#mascot-smile" transform="translate(20 18)"/>
+    </symbol>
+    <symbol id="mascot-social" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#F5E8FA)" stroke="none"/>
+      <path d="M21 17h8a7.4 7.4 0 0 1 4.4 13.4l.5 4.4-5.9-3H21a7.4 7.4 0 1 1 0-14.8Z" fill="var(--glyph-tint,#B7D5F3)"/>
+      <path d="M13 7h7a9 9 0 0 1 0 18h-6l-7 4 .8-5.6A9 9 0 0 1 13 7Z" fill="var(--glyph-tint,#DBB7E9)"/>
+      <use href="#mascot-smile" transform="translate(16 15) scale(.86)"/>
+    </symbol>
+    <symbol id="mascot-family" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FFF0DC)" stroke="none"/>
+      <path d="M9 17h22v14a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2Z" fill="var(--glyph-base,#FFE1A7)"/>
+      <path d="M5 17 18.6 5.7q1.4-1.1 2.8 0L35 17l-2.6 3.7L20 10.6 7.5 20.7Z" fill="var(--glyph-mid,#EDAB84)"/>
+      <use href="#mascot-smile" transform="translate(20 22)"/>
+    </symbol>
+    <symbol id="mascot-profile" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FAEAD9)" stroke="none"/>
+      <circle cx="10.1" cy="11.3" r="5.3" fill="var(--glyph-mid,#D99875)"/><circle cx="29.9" cy="11.3" r="5.3" fill="var(--glyph-mid,#D99875)"/>
+      <path d="M7 22a13 13 0 0 1 26 0q0 11.3-13 11.3T7 22Z" fill="var(--glyph-tint,#F3C398)"/>
+      <ellipse cx="20" cy="24" rx="6.1" ry="4.5" fill="var(--glyph-base,#FFE5C7)" stroke="none"/>
+      <use href="#mascot-smile" transform="translate(20 20)"/>
+    </symbol>
+    <symbol id="mascot-report" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#E4EFFD)" stroke="none"/>
+      <rect x="8" y="7" width="24" height="27" rx="3" fill="var(--glyph-tint,#93C4E7)"/>
+      <rect x="11" y="9" width="18" height="22.5" rx="2" fill="var(--glyph-base,#FAF9E9)"/>
+      <rect x="15" y="5" width="10" height="5.5" rx="2.4" fill="var(--glyph-tint,#FDBA91)"/>
+      <use href="#mascot-smile" transform="translate(20 17)"/>
+      <path d="M15 24h10m-10 3h6" fill="none" stroke="var(--glyph-edge,#A6B6C1)"/>
+    </symbol>
+    <symbol id="mascot-plan" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#E4F3E1)" stroke="none"/>
+      <path d="M20 22q.1-7 4.5-12" fill="none"/><path d="M20 15q.4-11.5 12-11-1.2 11.4-12 11Z" fill="var(--glyph-mid,#82C988)"/>
+      <path d="M19.8 18q-9.5.5-11-8.5Q19.3 9 19.8 18Z" fill="var(--glyph-tint,#A5D68E)"/>
+      <path d="m10.2 22.8 2.5 9q.5 1.5 2 1.5h10.6q1.5 0 2-1.5l2.5-9Z" fill="var(--glyph-tint,#F2B58C)"/><rect x="8.5" y="19.5" width="23" height="4.6" rx="1.7" fill="var(--glyph-tint,#F5C69E)"/>
+      <use href="#mascot-smile" transform="translate(20 26.5) scale(.65)"/>
+    </symbol>
+    <symbol id="mascot-brainco" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#DFEFF6)" stroke="none"/>
+      <path d="M20 7v5"/><circle cx="20" cy="6" r="2.5" fill="var(--glyph-tint,#F8C57B)"/>
+      <rect x="5" y="17" width="5" height="9" rx="2" fill="var(--glyph-tint,#8EC6DA)"/><rect x="30" y="17" width="5" height="9" rx="2" fill="var(--glyph-tint,#8EC6DA)"/>
+      <rect x="8" y="12" width="24" height="19" rx="6" fill="var(--glyph-tint,#B2E3E8)"/><rect x="11" y="15.5" width="18" height="11.5" rx="4" fill="var(--glyph-base,#E8F7F9)"/>
+      <use href="#mascot-smile" transform="translate(20 20) scale(.84)"/>
+    </symbol>
+    <symbol id="mascot-sleep" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#E8E7FE)" stroke="none"/>
+      <path d="M24 6a14.2 14.2 0 1 0 9 20Q17 29.4 16.6 16.4q.1-6.8 7.4-10.4Z" fill="var(--glyph-tint,#FFE09A)"/>
+      <path d="M9.7 21q1.5 2.5 3 0m4 1q1.4 2.4 3 0" fill="none"/>
+      <path d="m27 9 .9 2.6 2.8.9-2.8.9-.9 2.8-.9-2.8-2.6-.9 2.6-.9Z" fill="var(--glyph-mid,#B3ACEE)" stroke="none"/>
+    </symbol>
+    <symbol id="mascot-energy" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FFF1CA)" stroke="none"/>
+      <path d="M20 4v3m0 26v3M4 20h3m26 0h3M8.5 8.5l2 2m19 19 2 2m0-23-2 2m-19 19-2 2" stroke="var(--glyph-edge,#D3943C)" stroke-width="2" fill="none"/>
+      <circle cx="20" cy="20" r="10.6" fill="var(--glyph-tint,#FFD772)"/><use href="#mascot-smile" transform="translate(20 19)"/>
+    </symbol>
+    <symbol id="mascot-meals" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FEEBD9)" stroke="none"/>
+      <path d="m23 15 8-10M27 16l8-9" stroke="var(--glyph-edge,#B47C59)" stroke-width="2" fill="none"/>
+      <path d="M6.5 19q-1-5.2 4-6.4 1.3-5 5.6-3.5 3.1-4.6 6.9-.8 4.4-1.1 5.6 3.6Q34 13 32.2 19Z" fill="var(--glyph-base,#FFF8EB)"/>
+      <path d="M5 18.3h30Q33 31.8 20 32 7 31.8 5 18.3Z" fill="var(--glyph-tint,#9ED4C0)"/>
+      <use href="#mascot-smile" transform="translate(20 23) scale(.8)"/>
+    </symbol>
+    <symbol id="mascot-ball" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FFEBD9)" stroke="none"/>
+      <circle cx="20" cy="20" r="13" fill="var(--glyph-tint,#F6B287)"/>
+      <path d="M7.2 17.5q10-1 14-10.3M19.5 33q2-8.7 12.9-14.4M10.2 28.2q9-7.4 19.5-16.4" stroke="var(--glyph-edge,#CF8C64)" fill="none"/>
+      <use href="#mascot-smile" transform="translate(20 18.8) scale(.95)"/>
+    </symbol>
+    <symbol id="mascot-vision" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#E2F4F6)" stroke="none"/>
+      <path d="M4 20q7.6-10.8 16-10.8T36 20Q28.4 30.8 20 30.8T4 20Z" fill="var(--glyph-base,#FFFAEF)"/>
+      <circle cx="20" cy="20" r="8" fill="var(--glyph-tint,#8DD0CC)"/><circle cx="20" cy="20" r="3.4" fill="var(--glyph-edge,#4C6165)"/><circle cx="21.5" cy="18.4" r="1.5" fill="var(--glyph-base,#FFF)" stroke="none"/>
+    </symbol>
+    <symbol id="mascot-rope" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#FDE9E6)" stroke="none"/>
+      <path d="M11.2 24.5C1.8 5.4 17.2 3.4 24 7c8.6 4.8 11.2 17.2 4.6 19.8" stroke="var(--glyph-edge,#B586AA)" stroke-width="3" fill="none"/>
+      <rect x="9" y="21" width="5" height="12" rx="2" transform="rotate(-24 11.5 24)" fill="var(--glyph-tint,#86CBB2)"/>
+      <rect x="25" y="23" width="5" height="10" rx="2" transform="rotate(24 27.5 25)" fill="var(--glyph-tint,#F4B779)"/>
+      <use href="#mascot-smile" transform="translate(19.5 18.7) scale(.85)"/>
+    </symbol>
+    <symbol id="mascot-balance" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="var(--glyph-base,#E7F3F2)" stroke="none"/>
+      <path d="m20 23-6 9.5q-1 1.5 1 1.5h10q2 0 1-1.5Z" fill="var(--glyph-tint,#F7CA7C)"/>
+      <rect x="4" y="21" width="32" height="4.2" rx="2" fill="var(--glyph-tint,#A2CCBC)"/>
+      <rect x="7" y="13.3" width="8" height="7.7" rx="2" fill="var(--glyph-tint,#F4B4A3)"/><circle cx="28" cy="16.9" r="4.1" fill="var(--glyph-tint,#A4CAE8)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="app"></div>
+<script>
+const LOGO_SRC     = "../assets/logo.webp";
+const HERO_SRC     = "../assets/hero.webp";
+const BRAINCO_SRC  = "../assets/brainco.webp";
+const HANDBOOK_SRC = "../assets/handbook.webp";
+
+const CHAPTER_ICON_KEYS = ['attention','learning','literacy','fitness','social','brainco'];
+const RELATED_ICON_KEYS = {
+  brain:'attention', cognitive:'learning', sensory:'senses', physical:'fitness', habit:'family',
+  outdoor:'plan', comfort:'health', posture:'profile', weight:'meals',
+  coordination:'ball', jumpLanding:'fitness', agility:'rope', pacing:'energy'
+};
+
+function sectionIcon(key){
+  const motif = RELATED_ICON_KEYS[key] || key;
+  return `<svg class="section-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#mascot-${motif}"></use></svg>`;
+}
+
+const IC = {
+  spark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>`,
+  brain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>`,
+  arrow: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+  volume:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
+  print: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+  edit:  `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+  check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  upload:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`
+};
+
+const AVATARS = [
+  {id:'sun_boy', name:'阳光少年', svg:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#FEF3C7"/><circle cx="50" cy="88" r="30" fill="#2563EB"/><circle cx="50" cy="48" r="23" fill="#FDE1C3"/><path d="M27 45c2-18 13-26 23-26s21 8 23 26c-6-8-14-12-23-12s-17 4-23 12z" fill="#1E293B"/><circle cx="41" cy="49" r="2.8" fill="#0F172A"/><circle cx="59" cy="49" r="2.8" fill="#0F172A"/><path d="M43 58q7 5 14 0" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/></svg>`},
+  {id:'grace_girl', name:'灵动女孩', svg:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#FCE7F3"/><circle cx="24" cy="43" r="10" fill="#334155"/><circle cx="76" cy="43" r="10" fill="#334155"/><circle cx="50" cy="88" r="30" fill="#E11D48"/><circle cx="50" cy="48" r="23" fill="#FDE1C3"/><path d="M27 46c2-18 13-27 23-27s21 9 23 27c-6-9-14-12-23-12s-17 3-23 12z" fill="#334155"/><circle cx="41" cy="49" r="2.8" fill="#0F172A"/><circle cx="59" cy="49" r="2.8" fill="#0F172A"/><path d="M43 58q7 5 14 0" fill="none" stroke="#BE185D" stroke-width="2.4" stroke-linecap="round"/></svg>`},
+  {id:'tech_kid', name:'脑科探索', svg:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#E0F2FE"/><circle cx="50" cy="88" r="30" fill="#0284C7"/><circle cx="50" cy="48" r="23" fill="#FDE1C3"/><path d="M27 44c3-18 13-25 23-25s20 7 23 25z" fill="#0F172A"/><rect x="27" y="34" width="46" height="7" rx="3.5" fill="#F8FAFC" stroke="#06B6D4" stroke-width="1.5"/><circle cx="66" cy="37.5" r="2" fill="#06B6D4"/><circle cx="41" cy="50" r="2.8" fill="#0F172A"/><circle cx="59" cy="50" r="2.8" fill="#0F172A"/><path d="M44 59q6 5 12 0" fill="none" stroke="#C81D25" stroke-width="2.4" stroke-linecap="round"/></svg>`},
+  {id:'sport_kid', name:'体适能星', svg:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#CCFBF1"/><circle cx="50" cy="88" r="30" fill="#0D9488"/><circle cx="50" cy="48" r="23" fill="#FCD7B6"/><path d="M27 44c2-18 13-25 23-25s21 7 23 25z" fill="#1E293B"/><circle cx="41" cy="49" r="2.8" fill="#0F172A"/><circle cx="59" cy="49" r="2.8" fill="#0F172A"/><path d="M42 58q8 6 16 0" fill="none" stroke="#991B1B" stroke-width="2.4" stroke-linecap="round"/></svg>`},
+  {id:'scholar', name:'阅读星芽', svg:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#EDE9FE"/><circle cx="50" cy="88" r="30" fill="#6D28D9"/><circle cx="50" cy="48" r="23" fill="#FDE1C3"/><path d="M25 50c0-20 11-31 25-31s25 11 25 31c-6-11-14-15-25-15s-19 4-25 15z" fill="#312E81"/><circle cx="41" cy="49" r="2.8" fill="#0F172A"/><circle cx="59" cy="49" r="2.8" fill="#0F172A"/><path d="M44 58q6 5 12 0" fill="none" stroke="#BE185D" stroke-width="2.4" stroke-linecap="round"/></svg>`},
+  {id:'artist', name:'美育新星', svg:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#FFEDD5"/><circle cx="50" cy="88" r="30" fill="#EA580C"/><circle cx="50" cy="48" r="23" fill="#FDE1C3"/><ellipse cx="52" cy="27" rx="21" ry="8" fill="#C81D25"/><circle cx="41" cy="49" r="2.8" fill="#0F172A"/><circle cx="59" cy="49" r="2.8" fill="#0F172A"/><path d="M43 58q7 5 14 0" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/></svg>`}
+];
+
+/* ============ COMPREHENSIVE 30-ITEM QUESTION BANK ============ */
+const WPPSI_QS = [
+  {id:'w1', tag:'常识', q:'一年当中一共有哪四个季节？', opts:['春夏秋冬','早中晚夜','晴雨风雪','东南西北'], ans:0},
+  {id:'w2', tag:'词汇理解', q:'“雨伞”最主要的功能是什么？', opts:['下雨时用来遮挡雨水','晚上睡觉时垫在头下','写字画画的工具','一种水上交通工具'], ans:0},
+  {id:'w3', tag:'算术推理', q:'小强原本有 8 块小石头，又捡回来 6 块，现在一共有几块？', opts:['12 块','13 块','14 块','15 块'], ans:2},
+  {id:'w4', tag:'句子完成', q:'我们平时用铅笔写字，也可以用（   ）来写字。', opts:['钢笔','筷子','积木','勺子'], ans:0},
+  {id:'w5', tag:'类同归纳', q:'苹果、香蕉和梨，它们三者有什么共同点？', opts:['都是水果','都是蔬菜','都是文具','都是玩具'], ans:0},
+  {id:'w6', tag:'生活理解', q:'为什么小朋友不能自己玩火柴或者打火机？', opts:['容易烫伤自己并引发火灾','因为声音太吵','因为拿在手里太重','因为颜色不好看'], ans:0}
+];
+
+const LIT_QS = [
+  {id:'l1', tag:'象形识字', q:'汉字“日”最早是照着天上的什么画出来的？', opts:['太阳','月亮','白云','星星'], ans:0},
+  {id:'l2', tag:'反义词', q:'“大”的反义词是下面哪一个汉字？', opts:['小','多','高','长'], ans:0},
+  {id:'l3', tag:'拼音声调', q:'下面哪一个汉字的读音是“mā”（第一声）？', opts:['妈','马','码','骂'], ans:0},
+  {id:'l4', tag:'数感运算', q:'树上停着 10 只小鸟，飞走了 4 只，树上还剩几只？', opts:['5 只','6 只','7 只','8 只'], ans:1},
+  {id:'l5', tag:'英语启蒙', q:'“香蕉”对应的英文单词是哪一个？', opts:['apple','banana','pear','orange'], ans:1}
+];
+
+const SENS_QS = [
+  {id:'s1', tag:'视觉分辨', q:'仔细观察汉字“日”和“目”，它们最明显的差别在于？', opts:['中间横线的数量不同','外框形状完全不同','字的颜色不同','笔画方向不同'], ans:0},
+  {id:'s2', tag:'听觉记忆', q:'请听三步指令：“先拍两下手，再摸一下左耳，最后举起右手。”第二步要做什么？', opts:['拍两下手','摸一下左耳','举起右手','原地转一圈'], ans:1},
+  {id:'s3', tag:'空间方位', q:'队列里小明站在小红的左边，那么小红站在小明的哪一边？', opts:['右边','左边','前面','后面'], ans:0},
+  {id:'s4', tag:'手眼精细(观察)', q:'观察孩子沿直线剪纸或用筷子夹豆子时的手眼控制表现：', opts:['动作平稳流畅，能准确完成','基本完成，偶有偏离或滑落','容易着急出错，手指控制较弱','需要成人全程扶手协助'], scale:[100,82,62,48]}
+];
+
+const SOC_QS = [
+  {id:'sc1', tag:'同伴分享', q:'好朋友忘带彩笔，想借你的彩笔一起画画，孩子通常会？', opts:['大方借出并一起合作','提醒后愿意借出一两支','藏起来拒绝借用','哭闹或推开对方'], scale:[100,80,58,45]},
+  {id:'sc2', tag:'规则冲突', q:'排队接水时有小朋友不小心插队了，孩子通常会？', opts:['礼貌提醒对方到后面排队','看一眼老师求助处理','直接用力推开对方','情绪爆发大声哭骂'], scale:[100,82,56,44]},
+  {id:'sc3', tag:'入学期待', q:'聊起即将进入小学认识新老师和新同学时，孩子的真实状态是？', opts:['充满好奇，非常期待成为小学生','略有紧张，但鼓励后愿意尝试','担心离开家长，多次表达不想去','一提小学就明显抗拒或哭闹'], scale:[100,80,58,45]}
+];
+
+const ANXIETY_LIST = [
+  {id:'focus',   label:'做桌面活动时容易分心', reply:'让孩子挑两支喜欢的颜色，一人发指令，一人画：先画一朵云，再给它添上雨点。桌上只放纸和笔。玩完这一轮就问问孩子，还想换个角色再来一次吗？'},
+  {id:'read',    label:'想陪孩子更好地理解图文', reply:'读一本孩子挑的绘本，先一起看图猜猜发生了什么。读完一页，请孩子指给你看，图里哪一处让他这么想。下次再读时，可以让孩子来讲这一页。'},
+  {id:'write',   label:'写画时手容易累', reply:'可以先用手指给小汽车画一条路，再换粗蜡笔试试。观察孩子觉得哪种工具更顺手。孩子说累时就停一停，下次从他喜欢的玩法开始。'},
+  {id:'social',  label:'性格偏内向 / 怕生 / 分离焦虑', reply:'切忌贴“胆小”标签或当众催促打招呼，建议入学前多安排 2—3 人小范围同伴合作游戏，并参加厚德外校“提前认识一年级班主任”校园体验，提前建立安全感。'},
+  {id:'habit',   label:'早晚做事需要多次提醒', reply:'选一个每天都会发生的小场景，比如出门。和孩子一起画三张小图：穿鞋、拿水杯、背书包。明早让孩子自己翻图片，看哪一步能顺着做下来。'},
+  {id:'health',  label:'想关注用眼、坐姿、饮食或运动', reply:'可以选一个日常场景开始记录。例如，孩子看绘本时会不会常把书凑近，玩球时喜欢接球还是拍球。下次和老师交流时，带上具体观察。如果孩子反复说看不清或活动时不舒服，可以和儿科或儿童保健医生讨论。'},
+  {id:'memory',  label:'听指令记不住 / 表达缺乏条理', reply:'日常多玩“三步复合指令”小游戏（如先放水杯、再拿绘本、最后坐好），并在亲子阅读后请孩子用“先…然后…最后…”复述故事。'},
+  {id:'family',  label:'辅导易发火 / 隔代育儿标准不一', reply:'家庭成员先在孩子不在场时统一作息与奖惩边界；陪伴练习时坚持“先肯定具体进步、再温和示范方法”，避免因情绪对抗消耗孩子的学习内驱力。'}
+];
+
+function createAssessmentState(){
+  return {
+    view: 'landing',
+    snapshot: {},
+    editing: false,
+    child: { name:'', age:'', sex:'', school:'', phone:'', avatarId:'tech_kid', photoData:'', enableBrainCo:true, anxieties:[], anxietyNote:'' },
+    step: 0,
+    scores: {}, scoreCoverage: {},
+    ans: {
+      // Module 1: Focus & Executive Function (6 items)
+      f_vis: null, f_stroop: null, f_cancel: null, f_digit: null, f_cpt: null, f_match: null,
+      // Module 2: WPPSI (6 items)
+      w1:null, w2:null, w3:null, w4:null, w5:null, w6:null,
+      // Module 3: Literacy (5) + Sensory (4) = 9 items
+      l1:null, l2:null, l3:null, l4:null, l5:null, s1:null, s2:null, s3:null, s4:null,
+      // Module 4: Physical observations (7) and family-reported routines (4).
+      rope: null, ball: null, balance: '',
+      coordination: '', jumpLanding: '', agility: '', pacing: '',
+      vision: '', posture: '', weight: '', sleep: '', teacherVision: '', teacherPosture: '',
+      // Module 5: Social (3) + Observation (2) + Habit & Family (4)
+      sc1:null, sc2:null, sc3:null,
+      obs_sep: null, obs_emo: null,
+      hab_sleep: null, hab_tidy: null, fam_accompany: null, fam_rule: null
+    },
+    brainco: emptyBrainCoRecord(),
+    edits: {}
+  };
+}
+
+let MEM_STATE = createAssessmentState();
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function avatarHTML(c){
+  if(c && c.photoData) return `<img src="${c.photoData}" alt="学生照片">`;
+  const a = AVATARS.find(x=>x.id===(c&&c.avatarId)) || AVATARS[0];
+  return a.svg;
+}
+
+/* Original G-major marimba and nylon-string guitar loop. */
+const bgmEl = document.getElementById('bgmAudio');
+bgmEl.volume = 0.45;
+let userMuted = false;
+
+function duckMusic(low){
+  bgmEl.volume = low ? 0.12 : 0.45;
+}
+function startMusic(){
+  if(userMuted || !bgmEl.paused) return;
+  // Browsers that require user activation retry on a tap or keypress below.
+  const playback = bgmEl.play();
+  if(playback) playback.catch(updateMusicBtn);
+}
+function toggleMusic(){
+  userMuted = !bgmEl.paused;
+  if(userMuted) bgmEl.pause();
+  else startMusic();
+  updateMusicBtn();
+}
+function updateMusicBtn(){
+  const button = document.getElementById('musicBtn');
+  if(!button) return;
+  const playing = !bgmEl.paused && !bgmEl.error;
+  button.classList.toggle('active', playing);
+  button.setAttribute('aria-pressed', String(playing));
+  button.querySelector('.music-label').textContent = playing ? '背景音乐 · 开' : '开启背景音乐';
+}
+['playing','pause','error'].forEach(event => bgmEl.addEventListener(event, updateMusicBtn));
+['pointerup','click','keydown'].forEach(event => {
+  document.addEventListener(event, e => {
+    if(!(e.target instanceof Element && e.target.closest('#musicBtn'))) startMusic();
+  }, {capture:true, passive:true});
+});
+document.addEventListener('WeixinJSBridgeReady', startMusic, {once:true});
+
+/* Natural Human-Like Voice Selector (Prioritizes Neural/Enhanced Chinese Voices, Natural Pitch 1.0) */
+let cachedVoices = [];
+function refreshVoices(){
+  if('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+}
+if('speechSynthesis' in window){
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+function pickBestChineseVoice(){
+  const list = cachedVoices.length ? cachedVoices : (('speechSynthesis' in window && window.speechSynthesis.getVoices()) || []);
+  const zh = list.filter(v => /zh|cmn|Chinese|普通话|中文/i.test((v.lang||'') + ' ' + (v.name||'')));
+  if(!zh.length) return null;
+  const prefs = [
+    /Xiaoxiao.*Natural|Xiaoxiao|Xiaoyi|Yunxi/i,
+    /Tingting.*Enhanced|Tingting.*Premium|Ting-Ting|Meijia|Sinji|Yue/i,
+    /Siri|Google.*普通话|Google.*zh/i,
+    /zh-CN|zh_CN/i
+  ];
+  for(const rx of prefs){
+    const hit = zh.find(v => rx.test((v.name||'') + ' ' + (v.lang||'')));
+    if(hit) return hit;
+  }
+  return zh[0];
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){ toast('当前浏览器不支持语音播报'); return; }
+  try{
+    window.speechSynthesis.cancel();
+    // Clean awkward symbols/blanks for natural spoken cadence
+    const clean = String(text || '')
+      .replace(/[（(]\s+[）)]/g, '什么')
+      .replace(/【|】/g, '')
+      .replace(/—/g, '，')
+      .replace(/\s{2,}/g, '，');
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'zh-CN';
+    u.rate = 0.98;  // Natural human speaking speed
+    u.pitch = 1.0;  // Natural pitch, zero robotic distortion
+    u.volume = 1.0;
+    const best = pickBestChineseVoice();
+    if(best) u.voice = best;
+    u.onstart = () => duckMusic(true);
+    u.onend   = () => duckMusic(false);
+    u.onerror = () => duckMusic(false);
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function toast(msg){
+  const old=document.getElementById('toastBox'); if(old) old.remove();
+  const d=document.createElement('div'); d.id='toastBox'; d.className='toast'; d.textContent=msg;
+  document.body.appendChild(d);
+  setTimeout(()=>{ if(d.parentNode) d.remove(); },2500);
+}
+
+let eegAnimId=null;
+function stopEEGAnim(){ if(eegAnimId){ cancelAnimationFrame(eegAnimId); eegAnimId=null; } }
+let stateBeforeDemo = null;
+function go(v){
+  stopEEGAnim();
+  if(v === 'teacher' && MEM_STATE.view === 'report' && MEM_STATE.editing) toggleEdit();
+  if((v === 'landing' || v === 'teacher') && stateBeforeDemo){
+    MEM_STATE = stateBeforeDemo;
+    stateBeforeDemo = null;
+    if(location.hash === '#sample') history.replaceState(null, '', location.pathname + location.search);
+  }
+  if(v === 'teacher'){
+    teacherMode = true;
+    if(location.hash !== '#teacher') history.replaceState(null, '', '#teacher');
+  } else if(v === 'landing' || v === 'setup'){
+    teacherMode = false;
+    if(location.hash === '#teacher') history.replaceState(null, '', location.pathname + location.search);
+  }
+  MEM_STATE.view=v; window.scrollTo(0,0); render();
+}
+
+function renderTopbar(){
+  const v=MEM_STATE.view;
+  return `<header class="topbar no-print">
+    <div class="brand" onclick="go('landing')">
+      <img src="${LOGO_SRC}" alt="厚德外校校徽">
+      <div>
+        <div class="brand-cn">赣州经开区厚德外国语学校</div>
+        <div class="brand-en">HOUDE GROWTH OBSERVATORY · 幼小衔接科学测评系统</div>
+      </div>
+    </div>
+    <div class="nav-steps">
+      <span class="nav-step ${v==='setup'?'active':''}">01 建档与选配</span>
+      <span class="nav-step ${v==='studio'||v==='teacher'?'active':''}" aria-current="${v==='studio'||v==='teacher'?'step':'false'}">02 现场测评</span>
+      <span class="nav-step ${v==='report'?'active':''}">03 定制报告</span>
+    </div>
+    <div class="top-ctrl">
+      <button id="musicBtn" class="pill-btn" aria-label="背景音乐" aria-pressed="false" onclick="toggleMusic()"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span> <span class="music-label">开启背景音乐</span></button>
+    </div>
+  </header>`;
+}
+
+function render(){
+  document.body.dataset.view = MEM_STATE.view;
+  stopEEGAnim();
+  const app=document.getElementById('app');
+  let html=renderTopbar();
+  if(MEM_STATE.view==='landing') html+=viewLanding();
+  else if(MEM_STATE.view==='setup') html+=viewSetup();
+  else if(MEM_STATE.view==='teacher') html+=viewTeacherDesk();
+  else if(MEM_STATE.view==='studio') html+=viewStudio();
+  else if(MEM_STATE.view==='report') html+=viewReport();
+  app.innerHTML=html;
+  updateMusicBtn();
+  if(MEM_STATE.view==='studio' && MEM_STATE.step===5) startEEGCanvas();
+}
+
+function viewLanding(){
+  return `<div class="page">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <div class="eyebrow">${sectionIcon('plan')}2026 幼小衔接全维度科学测评系统</div>
+        <h1 class="hero-h1">入学前的六个月<br><span class="grad">一起看见孩子的成长</span></h1>
+        <p class="hero-desc">孩子怎样听指令、跟同伴轮流、把球稳稳接住？把老师在游戏里看到的，和家长在生活里看到的，放进同一本《成长观察手册》。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startMusic();go('setup')">立即建档开启测评 ${IC.arrow}</button>
+          <button class="btn btn-soft" onclick="loadFlagshipDemo()">${IC.spark} 一键预览定制报告样例</button>
+          <a class="teacher-entry" href="#teacher">老师现场测评</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img fetchpriority="high" src="${HERO_SRC}" alt="厚德儿童成长数字实验室">
+        <div class="hero-float-tag">
+          <div>
+            <div class="ft-l">7 大评估维度 · 学能与体能观察</div>
+            <div class="ft-s">支持学生照片定制 · 强脑脑电选配 · 高清手册打印排版</div>
+          </div>
+          <span class="ft-badge">约 15 分钟</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="health-intro" aria-label="健康与体能观察">
+      <div><h2>${sectionIcon('health')} 孩子这一周过得怎么样？</h2><p>从入睡难不难、白天有没有精神，到吃饭和户外玩耍，请家长记录孩子平时的样子。</p></div>
+      <div><h2>${sectionIcon('fitness')} 孩子在游戏里怎么动？</h2><p>老师观察拍球、单脚站立、双脚跳和绕标折返，记录孩子能自己完成的动作，以及哪一步需要搭把手。</p></div>
+    </section>
+    <section class="bento">
+      <div class="bento-card bento-dark">
+        <div>
+          <img loading="lazy" decoding="async" class="bento-img" src="${BRAINCO_SRC}" alt="强脑科技非侵入式脑电专注力测评">
+          <span class="bento-tag tag-cyan">${sectionIcon('brainco')} 选配专项 · 家长高度关注</span>
+          <h2 class="bento-h">BrainCo 强脑科技 · 头戴式非侵入脑电专注力测评</h2>
+          <p class="bento-p">现场使用头环时，老师可以抄录设备显示的专注度、有效时长或稳定度。没有设备也可以完成专注游戏。</p>
+        </div>
+      </div>
+      <div class="bento-card">
+        <div>
+          <img loading="lazy" decoding="async" class="bento-img" src="${HANDBOOK_SRC}" alt="孩子的成长观察手册">
+          <span class="bento-tag tag-amber">${sectionIcon('report')} 成长观察手册</span>
+          <h2 class="bento-h">把今天看到的进步，带回家</h2>
+          <p class="bento-p">手册里有孩子独立完成的小事，也有老师给家长的一条练习建议。可以在手机上读，也可以打印出来，过一段时间再一起翻看。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bento-card" style="margin-bottom:18px">
+      <span class="bento-tag tag-blue">${sectionIcon('learning')} 活动设计参考</span>
+      <h2 class="bento-h">我们从哪些角度观察入学准备</h2>
+      <div class="auth-grid">
+        <div class="auth-pill"><div class="ap-k">哈佛儿童发展中心</div><div class="ap-v">执行功能三大核心（工作记忆·认知灵活·自控）</div></div>
+        <div class="auth-pill"><div class="ap-k">清华大学积极心理学</div><div class="ap-v">培育心理韧性与“被看见”的成长内驱力</div></div>
+        <div class="auth-pill"><div class="ap-k">北师大 / 华师大</div><div class="ap-v">儿童入学准备与学习品质实证发展框架</div></div>
+        <div class="auth-pill"><div class="ap-k">教育部 &amp; 国家体质</div><div class="ap-v">《3-6岁发展指南》· WPPSI · 幼儿体质标准</div></div>
+      </div>
+    </section>
+
+    <section class="qr-strip">
+      <div class="qr-left">
+        <div class="qr-box"><img loading="lazy" src="./assets/share.png" alt="扫码打开测评首页"></div>
+        <div>
+          <div style="font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:4px">${sectionIcon('family')} 微信扫码 · 填写幼儿档案与家庭问卷</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.6">家长可以提前填写孩子的日常情况，把记录文件交给测评老师。老师完成现场观察后，可以打印成长手册。</div>
+        </div>
+      </div>
+      <button class="btn btn-dark btn-sm" onclick="copyLink()">复制测评链接</button>
+    </section>
+  </div>`;
+}
+
+function copyLink(){
+  const u = document.querySelector('meta[property="og:url"]').content;
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(()=>toast('测评链接已复制，可直接分享至家长群')).catch(()=>toast('请复制当前浏览器地址栏'));
+  else toast('请复制当前浏览器地址栏');
+}
+
+const FAMILY_HEALTH_ITEMS = [
+  {key:'sleep', label:'晚上入睡', options:['通常容易入睡','有时需要较久才能入睡','经常需要较久才能入睡'], tip:'连续几天记录上床和入睡的大致时间，看看哪种睡前安排更合适。'},
+  {key:'energy', label:'白天的精神', options:['大部分时间有精神','偶尔容易困倦','常常困倦或想休息'], tip:'留意孩子在哪个时段容易累，在那之前安排一次安静休息。'},
+  {key:'meals', label:'日常进餐', options:['大多能按时进餐','有时跳过正餐','经常跳过正餐'], tip:'记下孩子容易错过的是哪一餐，再一起商量合适的用餐时间。'},
+  {key:'outdoor', label:'过去一周户外活动', options:['有 5–7 天','有 3–4 天','有 1–2 天','这一周没有'], tip:'让孩子挑一种喜欢的户外活动，和家人约好方便出门的时间。'},
+  {key:'comfort', label:'玩耍或上课时身体不舒服', options:['没有听孩子提起','提过，但能继续活动','曾因不舒服暂停活动'], tip:'记下孩子自己的描述、发生时间和当时在做什么，便于和老师沟通。'}
+];
+
+function renderFamilyHealthForm(c){
+  const observations = c.familyHealth ?? {};
+  return `<section class="panel" aria-labelledby="family-health-heading">
+    <h2 class="panel-h" id="family-health-heading">${sectionIcon('health')} 家庭健康观察（选填）</h2>
+    <p class="panel-s">回想过去一周孩子在家的情况，选择符合的描述。不确定的项目可以留空。</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));column-gap:12px">
+      ${FAMILY_HEALTH_ITEMS.map(item=>`<div class="field">
+        <label class="label" for="family-health-${item.key}">${sectionIcon(item.key)} ${esc(item.label)}</label>
+        <select class="input" id="family-health-${item.key}" data-family-health="${item.key}">
+          <option value="">暂不填写</option>
+          ${item.options.map(value=>`<option value="${esc(value)}"${observations[item.key]===value?' selected':''}>${esc(value)}</option>`).join('')}
+        </select>
+      </div>`).join('')}
+    </div>
+    <label class="label" for="family-health-note">希望老师留意的情况（选填）</label>
+    <textarea class="input" id="family-health-note" rows="2" maxlength="200" placeholder="例如食物过敏、活动时需要的照顾，或孩子最近提到的不适">${esc(c.healthNote || '')}</textarea>
+  </section>`;
+}
+
+document.addEventListener('change', event => {
+  const input = event.target;
+  if(!(input instanceof HTMLSelectElement) || !input.hasAttribute('data-family-health')) return;
+  const item = FAMILY_HEALTH_ITEMS.find(item => item.key === input.dataset.familyHealth);
+  if(!item) return;
+  const child = MEM_STATE.child;
+  child.familyHealth ??= {};
+  if(item.options.includes(input.value)) child.familyHealth[item.key] = input.value;
+  else delete child.familyHealth[item.key];
+});
+document.addEventListener('input', event => {
+  if(event.target.id === 'family-health-note') MEM_STATE.child.healthNote = event.target.value;
+});
+
+function viewSetup(){
+  const c=MEM_STATE.child;
+  return `<div class="page">
+    <div style="margin-bottom:14px"><button class="pill-btn" onclick="go('landing')">← 返回首页</button></div>
+    <div class="split-2">
+      <div class="panel">
+        <h2 class="panel-h">${sectionIcon('profile')} 建立幼儿专属成长档案</h2>
+        <p class="panel-s">上传孩子照片或选定定制形象，报告封面将自动呈现私人专属档案样式</p>
+        <div class="portrait-bar">
+          <div class="portrait-circle">${avatarHTML(c)}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px">报告封面专属学生样貌</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px">照片仅在本地浏览器渲染，不上传云端，严格保护隐私</div>
+            <label class="pill-btn" style="display:inline-flex;cursor:pointer;height:32px;font-size:11.5px">${IC.upload} 上传孩子照片<input type="file" accept="image/*" style="display:none" onchange="uploadPhoto(this)"></label>
+          </div>
+        </div>
+        <div class="av-row" style="margin-bottom:16px">
+          ${AVATARS.map(a=>`<div class="av-item ${(!c.photoData&&c.avatarId===a.id)?'sel':''}" onclick="MEM_STATE.child.avatarId='${a.id}';MEM_STATE.child.photoData='';render()">${a.svg}<span>${a.name}</span></div>`).join('')}
+        </div>
+        <div class="field"><label class="label">孩子姓名 / 小名 *</label><input class="input" placeholder="例如：林知夏" value="${esc(c.name)}" oninput="MEM_STATE.child.name=this.value"></div>
+        <div class="field"><label class="label">年龄段</label><div class="seg">${['4.5岁','5岁','5.5岁','6岁'].map(v=>`<button class="${c.age===v?'sel':''}" onclick="MEM_STATE.child.age='${v}';render()">${v}</button>`).join('')}</div></div>
+        <div class="field"><label class="label">性别</label><div class="seg">${['男','女'].map(v=>`<button class="${c.sex===v?'sel':''}" onclick="MEM_STATE.child.sex='${v}';render()">${v}</button>`).join('')}</div></div>
+        <div class="field"><label class="label">所在幼儿园与班级</label><input class="input" placeholder="例如：金字塔幼儿园大一班" value="${esc(c.school)}" oninput="MEM_STATE.child.school=this.value"></div>
+        <div class="field" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
+          <label class="label" style="color:var(--crimson)">${sectionIcon('family')} 家长最想重点解决的幼小衔接困扰（可多选，报告将为您 1 对 1 专项回应）</label>
+          <div class="anx-grid">
+            ${ANXIETY_LIST.map(it=>{
+              const on = (c.anxieties||[]).includes(it.id);
+              return `<button type="button" class="anx-chip ${on?'sel':''}" onclick="toggleAnxiety('${it.id}')"><span class="anx-dot">${on?'✓':''}</span><span>${it.label}</span></button>`;
+            }).join('')}
+          </div>
+          <input class="input" style="margin-top:10px" placeholder="如有其他想和老师重点沟通的情况，可在此补充（选填）" value="${esc(c.anxietyNote||'')}" oninput="MEM_STATE.child.anxietyNote=this.value">
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${renderFamilyHealthForm(c)}
+        ${familyRoutinesForm()}
+        <div class="brainco-opt ${c.enableBrainCo?'on':''}" onclick="MEM_STATE.child.enableBrainCo=!MEM_STATE.child.enableBrainCo;render()">
+          <img src="${BRAINCO_SRC}" alt="强脑科技脑电专注力选配模块">
+          <div class="brainco-opt-bd">
+            <div class="switch-row">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#67E8F9;letter-spacing:.4px">OPTIONAL SPECIAL MODULE</div>
+                <div style="font-size:16px;font-weight:900;margin-top:2px">${sectionIcon('brainco')} 强脑科技 · 头戴式脑电专注力测评（选配）</div>
+              </div>
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+            </div>
+            <p style="font-size:12.5px;color:#CBD5E1;line-height:1.65">老师可分别抄录设备显示的专注度、有效时长和稳定度；没有显示的项目留空。报告会注明读数来源。</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="font-size:14px;font-weight:900;margin-bottom:8px">${sectionIcon('report')} 测评模块</div>
+          <div class="module-list" style="display:grid;gap:6px;font-size:12.5px;color:var(--ink-2);margin-bottom:16px">
+            <div>${sectionIcon('attention')} 01 · 执行功能与专注力交互挑战（6 项：搜索/Stroop/划消/广度/CPT/匹配）</div>
+            <div>${sectionIcon('learning')} 02 · 认知与学习活动（6 项：常识/词汇/算术/补全/类同/理解）</div>
+            <div>${sectionIcon('literacy')} 03 · 识字认字、数感与五感手眼协调（9 项：识字/拼音/英语/视听/控笔）</div>
+            <div>${sectionIcon('fitness')} 04 · 体适能与健康（动作、用眼和坐姿观察）</div>
+            <div>${sectionIcon('social')} 05 · 心理社交（3 项情景问答、2 项教师观察）</div>
+            ${c.enableBrainCo?`<div style="color:var(--cobalt);font-weight:800">${sectionIcon('brainco')} 06 · [已选配] BrainCo 强脑科技头环读数记录</div>`:''}
+          </div>
+          <div class="family-handoff">
+            <button class="btn btn-primary btn-full" onclick="enterStudio()">开始系统测评 ${IC.arrow}</button>
+            <button class="btn btn-soft btn-full" onclick="go('teacher')">交给老师 · 进入四站工作台</button>
+          </div>
+          ${teacherFileControls()}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function uploadPhoto(inp){
+  const f=inp.files&&inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const cv=document.createElement('canvas'); cv.width=240; cv.height=240;
+      const ctx=cv.getContext('2d'), s=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);
+      MEM_STATE.child.photoData=cv.toDataURL('image/jpeg',0.85);
+      toast('孩子专属照片已加载'); render();
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function toggleAnxiety(id){
+  const arr = MEM_STATE.child.anxieties || (MEM_STATE.child.anxieties = []);
+  const idx = arr.indexOf(id);
+  if(idx >= 0) arr.splice(idx, 1); else arr.push(id);
+  render();
+}
+function enterStudio(){
+  if(!MEM_STATE.child.name.trim()){ toast('请先输入孩子的姓名或小名'); return; }
+  MEM_STATE.step=0; go('studio');
+}
+
+const CHAPTERS=[
+  {id:0,name:'01 专注力(6项)'},{id:1,name:'02 认知与学习(6项)'},{id:2,name:'03 识字与五感(9项)'},
+  {id:3,name:'04 体适能与健康观察'},{id:4,name:'05 心理社交观察'},{id:5,name:'06 强脑脑电(选配)'}
+];
+
+function renderChoiceQ(item, valKey, isSingle){
+  const cur = MEM_STATE.ans[valKey];
+  return `<div class="q-block">
+    <div class="q-title">
+      <div><span class="q-subtag">${esc(item.tag)}</span>${esc(item.q)}</div>
+      <button class="pill-btn" style="height:28px;padding:0 10px;font-size:11px;flex-shrink:0" onclick="speak('${esc(item.q)}')">${IC.volume} 读题</button>
+    </div>
+    <div class="choice-grid ${isSingle?'single':''}">
+      ${item.opts.map((o,i)=>`<button class="choice-btn ${cur===i?'sel':''}" onclick="MEM_STATE.ans.${valKey}=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${esc(o)}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+const TEACHER_HEALTH_ITEMS = [
+  {key:'teacherVision', icon:'vision', label:'看图或辨认图形时', options:['保持原来的观看距离','曾眯眼或揉眼','曾把图卡移到眼前']},
+  {key:'teacherPosture', icon:'posture', label:'坐着画线或剪纸时', options:['会自己调整坐姿','提示后调整了坐姿','身体多次靠在桌沿上']}
+];
+
+const FITNESS_ITEMS = [
+  {key:'coordination', label:'手脚交替协调', options:['能连续左右交替','跟着口令能交替','需要逐步示范'], tip:'一起原地踏步，用右手轻碰左膝，再用左手轻碰右膝，左右交替四次。'},
+  {key:'jumpLanding', label:'双脚起跳与落地', options:['双脚起跳后站稳','落地后迈步站稳','扶着老师的手完成'], tip:'在平地贴一条线，请孩子双脚一起轻轻跳过线，观察落地时怎样站稳。'},
+  {key:'agility', label:'绕标折返', options:['能连续绕标折返','听到提示后找到方向','跟着老师绕标折返'], tip:'相隔几步放两个标志物，请孩子用舒服的速度绕过标志物再返回。'},
+  {key:'pacing', label:'活动节奏与休息', options:['能自主调节快慢','提醒后会放慢速度','中途选择停下休息'], tip:'一起绕场地走两分钟，允许随时放慢或停下，观察孩子怎样调整自己的节奏。'}
+];
+
+function fitnessChoice(key, label, options, tip = ''){
+  const current = MEM_STATE.ans[key] || '';
+  const buttons = options.map(option => `<button type="button" class="${current===option?'sel':''}" aria-pressed="${current===option}" onclick="MEM_STATE.ans.${key}=this.getAttribute('aria-pressed')==='true'?'':this.textContent;render()">${esc(option)}</button>`).join('');
+  const previous = current && !options.includes(current) ? `<p class="panel-s">原记录：${esc(current)} <button type="button" class="pill-btn" onclick="MEM_STATE.ans.${key}='';render()">清除记录</button></p>` : '';
+  return `<div class="field" role="group" aria-labelledby="label-${key}"><div id="label-${key}" class="label">${sectionIcon(key)} ${esc(label)}</div>${tip?`<p class="panel-s">${esc(tip)}</p>`:''}<div class="seg">${buttons}</div>${previous}</div>`;
+}
+
+function fitnessCount(key, label){
+  return `<div class="field"><label class="label" for="fitness-${key}">${sectionIcon(key)} ${label}</label><input class="input" id="fitness-${key}" data-key="${key}" type="number" inputmode="numeric" min="0" step="1" placeholder="未测可留空" value="${esc(MEM_STATE.ans[key] ?? '')}" aria-describedby="error-${key}" oninput="recordFitnessCount(this)"><small id="error-${key}" hidden>请输入 0 或正整数。</small></div>`;
+}
+
+function recordFitnessCount(input){
+  const key = input.dataset.key;
+  const valid = input.validity.valid && (input.value === '' || Number.isSafeInteger(input.valueAsNumber));
+  MEM_STATE.ans[key] = valid && input.value !== '' ? input.valueAsNumber : null;
+  input.setAttribute('aria-invalid', String(!valid));
+  document.getElementById('error-' + key).hidden = valid;
+}
+
+const SNAPSHOT_TASKS = [
+  {key:'instruction', icon:'learning', domain:'听懂与执行', task:'听完两个连续指令并依次完成', next:'摆好杯子和书，一次说完“先拿杯子，再把书给我”，等孩子试过再提示。'},
+  {key:'movement', icon:'fitness', domain:'身体协调', task:'绕过标记后把球送回篮子', next:'在空地上放一个软垫当标记，先陪孩子抱球绕一圈，再让孩子自己把球送回篮子。'},
+  {key:'turns', icon:'social', domain:'同伴轮流', task:'轮到自己时接过玩具再递给同伴', next:'和孩子围坐着传一个玩偶，每人说“轮到你了”再递给下一位。'},
+  {key:'packing', icon:'family', domain:'生活自理', task:'把用完的水杯和画笔收回各自的位置', next:'为水杯和画笔各选一个固定位置，活动结束时请孩子把两样东西送回家。'}
+];
+const SNAPSHOT_LEVELS = [
+  {key:'independent', label:'自己完成'},
+  {key:'cue', label:'一句提醒后完成'},
+  {key:'together', label:'跟着大人一起做'},
+  {key:'trying', label:'已尝试，暂未完成'}
+];
+
+function snapshotProgress(){
+  const saved = MEM_STATE.snapshot || {};
+  const done = SNAPSHOT_TASKS.filter(task => SNAPSHOT_LEVELS.some(level => level.key === saved[task.key])).length;
+  return `已观察 ${done} / ${SNAPSHOT_TASKS.length} 项`;
+}
+
+function snapshotForm(){
+  const saved = MEM_STATE.snapshot || {};
+  return `<section id="snapshot-form" class="task-card snapshot-form" aria-labelledby="snapshot-heading">
+    <div class="snapshot-heading">
+      <h2 id="snapshot-heading" tabindex="-1">${sectionIcon('report')} 四个生活场景 · 教师观察</h2>
+      <small id="snapshot-progress" aria-live="polite">${snapshotProgress()}</small>
+    </div>
+    <p class="panel-s">请按这一次看到的表现记录。没有做过的场景可以留作“未观察”。</p>
+    <div class="snapshot-list">${SNAPSHOT_TASKS.map(task => `<div class="snapshot-row">
+      <label for="snapshot-${task.key}"><strong>${sectionIcon(task.icon)} ${task.domain}</strong>${task.task}</label>
+      <select class="input" id="snapshot-${task.key}" onchange="recordSnapshot('${task.key}',this.value)">
+        <option value="">未观察</option>
+        ${SNAPSHOT_LEVELS.map(level => `<option value="${level.key}"${saved[task.key]===level.key?' selected':''}>${level.label}</option>`).join('')}
+      </select>
+    </div>`).join('')}</div>
+  </section>`;
+}
+
+function recordSnapshot(key,value){
+  const saved = MEM_STATE.snapshot || (MEM_STATE.snapshot = {});
+  if(value) saved[key] = value;
+  else delete saved[key];
+  document.getElementById('snapshot-progress').textContent = snapshotProgress();
+}
+
+function goToSnapshotForm(){
+  if(MEM_STATE.editing) toggleEdit();
+  MEM_STATE.step = CHAPTERS.length - (MEM_STATE.child.enableBrainCo ? 1 : 2);
+  go('studio');
+  document.getElementById('snapshot-heading').focus({preventScroll:true});
+  document.getElementById('snapshot-form').scrollIntoView({block:'start'});
+}
+
+function viewStudio(){
+  const chList=MEM_STATE.child.enableBrainCo?CHAPTERS:CHAPTERS.slice(0,5);
+  const st=MEM_STATE.step, a=MEM_STATE.ans;
+  let card='';
+
+  if(st===0){
+    const shapes=[
+      `<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`,`<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`,
+      `<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`,`<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`,
+      `<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`,`<polygon points="24,8 40,38 8,38" fill="#FF5A36"/>`,
+      `<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`,`<circle cx="24" cy="24" r="14" fill="#3B82F6"/>`
+    ];
+    const stars=[1,0,1,0,1,1,0,1,0,0,1,0]; // 6 solid stars
+    card=`<div class="task-card">
+      <div class="task-head"><span class="task-badge">${sectionIcon('attention')} 模块 01 · 执行功能与专注力全维交互（6 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">视觉搜索 · Stroop · 划消 · 广度 · CPT · 匹配</span></div>
+
+      <div class="q-block">
+        <div class="q-title"><div><span class="q-subtag">1. 视觉搜索</span>点击下方矩阵中形状和颜色唯一不同的图形</div><button class="pill-btn" style="height:28px;padding:0 10px;font-size:11px" onclick="speak('请点击下面矩阵中形状和颜色唯一不同的图形')">${IC.volume} 读题</button></div>
+        <div class="vis-grid">${shapes.map((sh,idx)=>`<div class="vis-cell ${a.f_vis===idx?(idx===5?'hit':'miss'):''}" onclick="MEM_STATE.ans.f_vis=${idx};render()"><svg width="44" height="44" viewBox="0 0 48 48">${sh}</svg></div>`).join('')}</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title"><div><span class="q-subtag">2. Stroop 抗干扰</span>不要读字的意思，请说出下面这个字涂的是什么颜色？</div><button class="pill-btn" style="height:28px;padding:0 10px;font-size:11px" onclick="speak('不要读字的意思，请说出下面这个字实际涂的是什么颜色')">${IC.volume} 读题</button></div>
+        <div class="stroop-stage"><span class="stroop-char" style="color:#2563EB">红</span></div>
+        <div class="choice-grid">${['红色','蓝色','绿色','黄色'].map((o,i)=>`<button class="choice-btn ${a.f_stroop===i?'sel':''}" onclick="MEM_STATE.ans.f_stroop=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title"><div><span class="q-subtag">3. 选择性注意划消</span>数一数下面这一排里一共有几个【实心深色菱形】？</div></div>
+        <div class="symbol-row">${stars.map(f=>`<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="${f?'#0F172A':'none'}" stroke="#0F172A" stroke-width="2"/></svg>`).join('')}</div>
+        <div class="choice-grid">${['4 个','5 个','6 个','7 个'].map((o,i)=>`<button class="choice-btn ${a.f_cancel===i?'sel':''}" onclick="MEM_STATE.ans.f_cancel=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title"><div><span class="q-subtag">4. 工作记忆广度</span>请听数字串“3 — 7 — 2”，把它【倒着】说出来应该是？</div><button class="pill-btn" style="height:28px;padding:0 10px;font-size:11px" onclick="speak('请听清楚，数字3，7，2，请把它倒着说出来')">${IC.volume} 读题</button></div>
+        <div class="choice-grid">${['3 — 7 — 2','2 — 7 — 3','2 — 3 — 7','7 — 3 — 2'].map((o,i)=>`<button class="choice-btn ${a.f_digit===i?'sel':''}" onclick="MEM_STATE.ans.f_digit=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title"><div><span class="q-subtag">5. CPT 持续注意</span>在数字序列“7  4  7  6  2  7  9”中，目标数字“7”一共出现了几次？</div></div>
+        <div class="choice-grid">${['1 次','2 次','3 次','4 次'].map((o,i)=>`<button class="choice-btn ${a.f_cpt===i?'sel':''}" onclick="MEM_STATE.ans.f_cpt=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title"><div><span class="q-subtag">6. 视觉抗干扰匹配</span>观察下方 5 个图形，哪两个在【形状和颜色】上完全一致？</div></div>
+        <div class="symbol-row">
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#C81D25"/></svg>
+          <svg width="32" height="32" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="3" fill="#2563EB"/></svg>
+          <svg width="32" height="32" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#C81D25"/></svg>
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#C81D25"/></svg>
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#F59E0B"/></svg>
+        </div>
+        <div class="choice-grid">${['第 1 个与第 4 个','第 1 个与第 3 个','第 2 个与第 4 个','第 4 个与第 5 个'].map((o,i)=>`<button class="choice-btn ${a.f_match===i?'sel':''}" onclick="MEM_STATE.ans.f_match=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+      </div>
+    </div>`;
+  } else if(st===1){
+    card=`<div class="task-card">
+      <div class="task-head"><span class="task-badge">${sectionIcon('learning')} 模块 02 · 认知与学习活动（6 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">常识 · 词汇 · 算术 · 补全 · 类同 · 理解</span></div>
+      ${WPPSI_QS.map(q=>renderChoiceQ(q, q.id, false)).join('')}
+    </div>`;
+  } else if(st===2){
+    card=`<div class="task-card">
+      <div class="task-head"><span class="task-badge">${sectionIcon('literacy')} 模块 03 · 识字数感与五感手眼协调（9 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">识字拼音英语 5 项 + 五感手眼 4 项</span></div>
+      ${LIT_QS.map(q=>renderChoiceQ(q, q.id, false)).join('')}
+      ${SENS_QS.map(q=>renderChoiceQ(q, q.id, q.id==='s4')).join('')}
+    </div>`;
+  } else if(st===3){
+    card=`<div class="task-card">
+      <div class="task-head"><span class="task-badge">${sectionIcon('fitness')} 模块 04 · 体适能与现场健康观察</span></div>
+      <div class="q-block">
+        <h3 class="q-title">现场教师记录 · 动作与体能</h3>
+        <p class="panel-s">记录孩子当天实际完成的动作。未测项目可以留空，已选的观察项再点一次即可取消。</p>
+        ${fitnessCount('rope','1. 1 分钟跳绳（个）')}
+        ${fitnessCount('ball','2. 30 秒原地拍球（次）')}
+        ${fitnessChoice('balance','3. 单脚站立',['独立保持至计时结束','中途点地后继续','借助支撑完成'],'选择一只脚在平整地面站立，观察 10 秒，老师在旁照看。')}
+        ${FITNESS_ITEMS.map((item, i) => fitnessChoice(item.key, (i+4)+'. '+item.label, item.options, item.tip)).join('')}
+      </div>
+      <div class="q-block">
+        <h3 class="q-title">教师现场记录 · 用眼与坐姿</h3>
+        <p class="panel-s">在孩子看图、画线或剪纸时留意一次，选当天最明显的表现。没看到的项目留空。</p>
+        ${TEACHER_HEALTH_ITEMS.map(item => fitnessChoice(item.key, item.label, item.options)).join('')}
+      </div>
+    </div>`;
+  } else if(st===4){
+    card=`<div class="task-card">
+      <div class="task-head"><span class="task-badge">${sectionIcon('social')} 模块 05 · 心理社交（情景问答与教师观察）</span></div>
+      ${SOC_QS.map(q=>renderChoiceQ(q, q.id, true)).join('')}
+      <div class="q-block">
+        <div style="font-size:13px;font-weight:900;color:var(--crimson);margin-bottom:10px">现场老师观察（合作搭积木 / 新同学到来，选填）</div>
+        <div class="field"><label class="label">4. 分离焦虑与陌生环境适应度</label><div class="seg">${[['无明显焦虑主动问好',96],['略显害羞很快适应',78],['持续紧张紧粘家长',55]].map(([l,v])=>`<button class="${a.obs_sep===v?'sel':''}" aria-pressed="${a.obs_sep===v}" onclick="MEM_STATE.ans.obs_sep=MEM_STATE.ans.obs_sep===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
+        <div class="field" style="margin-bottom:0"><label class="label">5. 同伴合作冲突时的情绪调节能力</label><div class="seg">${[['语言商量情绪平稳',95],['提示后能轮流等待',76],['易急躁哭闹或放弃',54]].map(([l,v])=>`<button class="${a.obs_emo===v?'sel':''}" aria-pressed="${a.obs_emo===v}" onclick="MEM_STATE.ans.obs_emo=MEM_STATE.ans.obs_emo===${v}?null:${v};render()">${l}</button>`).join('')}</div></div>
+      </div>
+    </div>`;
+  } else if(st===5){
+    const bc = MEM_STATE.brainco;
+    const source = braincoSource(bc);
+    card=`<div class="eeg-lab">
+      <span class="bento-tag tag-cyan">${sectionIcon('brainco')} BrainCo 强脑科技 · 选配专项模块</span>
+      <h2 style="font-size:20px;font-weight:900">头环设备读数记录</h2>
+      <p style="font-size:13px;color:#CBD5E1;margin:8px 0 14px">在安静处按设备说明校准约 30 秒，再完成约 2 分钟的专注游戏。只抄录设备实际显示的项目和单位；孩子不愿佩戴或设备断连时，摘下头环，继续普通专注游戏。</p>
+      <div class="field">
+        <label class="label" style="color:#CBD5E1" for="device-focus">平均专注度指数（0–100）</label>
+        <input class="input" id="device-focus" data-reading="focusIndex" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="未记录" value="${source==='manual' ? (bc.focusIndex ?? '') : ''}" oninput="recordBrainCo(this)" aria-describedby="device-focus-status">
+      </div>
+      <div class="field">
+        <label class="label" style="color:#CBD5E1" for="device-duration">有效专注时长（含单位）</label>
+        <input class="input" id="device-duration" data-reading="durationReading" maxlength="32" placeholder="照抄时长和单位，例如 55 秒" value="${source==='manual'?esc(bc.durationReading):''}" oninput="recordBrainCo(this)">
+      </div>
+      <div class="field">
+        <label class="label" style="color:#CBD5E1" for="device-stability">抗干扰稳定度（设备显示值）</label>
+        <input class="input" id="device-stability" data-reading="stabilityReading" maxlength="32" placeholder="照抄数值与单位，或设备显示的等级" value="${source==='manual'?esc(bc.stabilityReading):''}" oninput="recordBrainCo(this)">
+        <p id="device-focus-status" aria-live="polite" style="font-size:12.5px;color:#CBD5E1;margin:7px 0">${braincoReading(bc)}</p>
+      </div>
+      <button type="button" id="device-demo" class="btn btn-soft btn-sm" onclick="simulateBrainCo()" ${source==='manual'?'disabled':''}>查看模拟示例</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="MEM_STATE.brainco=emptyBrainCoRecord();render()">清除读数</button>
+      <div class="eeg-canvas-wrap" id="device-example" ${source==='demo'?'':'hidden'}>
+        ${source==='demo'?`<p style="font-size:13px;color:#E0F2FE">示例读数 · 指数 ${esc(bc.focusIndex)}，时长 ${esc(bc.durationReading || '未记录')}，稳定度 ${esc(bc.stabilityReading || '未记录')}</p>`:''}
+        <p style="font-size:12px;color:#CBD5E1">模拟波形 · 仅用于说明界面</p>
+        <canvas id="eegCanvas" width="600" height="140" aria-hidden="true"></canvas>
+      </div>
+    </div>`;
+  }
+
+  const isLast=(st===chList.length-1);
+  return `<div class="page"><div class="studio-shell">
+    ${teacherMode ? `<button type="button" class="pill-btn station-return" onclick="go('teacher')">← 返回四站工作台</button>` : ''}
+    ${teacherMode ? teacherModuleNav(st) : `<div class="chapter-rail">${chList.map(ch=>`<div class="ch-pill ${st===ch.id?'active':(st>ch.id?'done':'')}" onclick="MEM_STATE.step=${ch.id};render()">${sectionIcon(CHAPTER_ICON_KEYS[ch.id])} ${ch.name}${st>ch.id?IC.check:''}</div>`).join('')}</div>`}
+    ${card}
+    ${isLast || (teacherMode && st === 4) ? snapshotForm() : ''}
+    ${teacherMode ? `<div class="station-actions"><button type="button" class="btn btn-soft btn-sm" onclick="go('teacher')">结束本站，返回工作台</button><button type="button" class="btn btn-soft btn-sm" onclick="teacherDeskReport()">查看当前报告</button></div>` : `
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:16px">
+      <button class="btn btn-soft" onclick="${st===0?"go('setup')":'MEM_STATE.step--;render()'}">← 上一步</button>
+      <button class="btn btn-primary" onclick="${isLast?'finalizeAndReport()':'MEM_STATE.step++;render()'}">${isLast?'生成私人定制可视化报告':'下一步'} ${IC.arrow}</button>
+    </div>`}
+  </div></div>`;
+}
+
+function startEEGCanvas(){
+  const cv=document.getElementById('eegCanvas'); if(!cv || braincoSource(MEM_STATE.brainco)!=='demo')return;
+  const ctx=cv.getContext('2d'); let t=0;
+  function draw(){
+    const w=cv.width, h=cv.height; ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='rgba(148,163,184,0.12)'; ctx.lineWidth=1;
+    for(let y=28;y<h;y+=28){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+    ctx.strokeStyle='#38BDF8'; ctx.lineWidth=2.2; ctx.beginPath();
+    for(let x=0;x<w;x+=4){ const y=h*0.42+Math.sin(x*0.045+t*0.14)*16+Math.sin(x*0.11-t*0.2)*7; if(x===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+    ctx.strokeStyle='#A78BFA'; ctx.lineWidth=1.8; ctx.beginPath();
+    for(let x=0;x<w;x+=4){ const y=h*0.68+Math.sin(x*0.025+t*0.08)*12+Math.cos(x*0.06+t*0.1)*5; if(x===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+    t++; eegAnimId=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function emptyBrainCoRecord(){
+  return {source:null, focusIndex:null, durationReading:'', stabilityReading:''};
+}
+
+function braincoSource(record){
+  if(record?.source !== 'manual' && record?.source !== 'demo') return null;
+  const hasFocus = Number.isFinite(record.focusIndex) && record.focusIndex >= 0 && record.focusIndex <= 100;
+  const hasOtherReading = [record.durationReading, record.stabilityReading].some(value => typeof value === 'string' && value.trim());
+  return hasFocus || hasOtherReading ? record.source : null;
+}
+
+function braincoReading(record){
+  const source = braincoSource(record);
+  if(source === 'manual') return '老师手动录入 · 现场设备读数';
+  if(source === 'demo') return '模拟示例 · 仅供查看记录格式';
+  return '本次未记录现场设备读数';
+}
+
+function recordBrainCo(input){
+  const key = input.dataset.reading;
+  const record = braincoSource(MEM_STATE.brainco) === 'manual' ? MEM_STATE.brainco : emptyBrainCoRecord();
+  if(key === 'focusIndex'){
+    record.focusIndex = input.validity.valid && Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+  } else {
+    record[key] = input.value.trim();
+  }
+  record.source = 'manual';
+  record.source = braincoSource(record);
+  MEM_STATE.brainco = record;
+  input.setAttribute('aria-invalid', String(!input.validity.valid));
+  const badFocus = !document.getElementById('device-focus').validity.valid;
+  document.getElementById('device-focus-status').textContent = badFocus ? '专注度指数可留空，或填写 0 至 100 的设备读数。' : braincoReading(record);
+  document.getElementById('device-demo').disabled = record.source === 'manual';
+  document.getElementById('device-example').hidden = true;
+  stopEEGAnim();
+}
+
+function simulateBrainCo(){
+  if(braincoSource(MEM_STATE.brainco) === 'manual') return;
+  MEM_STATE.brainco = {source:'demo', focusIndex:68, durationReading:'1 分 12 秒', stabilityReading:'78%'};
+  render();
+}
+
+const FOCUS_ANSWERS = {f_vis:5, f_stroop:1, f_cancel:2, f_digit:1, f_cpt:2, f_match:0};
+
+function calculateScores(a){
+  function questionPoints(questions){
+    return questions.map(q => {
+      const choice = a[q.id];
+      if(!Number.isInteger(choice) || choice < 0 || choice >= q.opts.length) return null;
+      return q.scale ? q.scale[choice] : (choice === q.ans ? 100 : 0);
+    });
+  }
+  const focus = Object.entries(FOCUS_ANSWERS).map(([key, correct]) => {
+    const choice = a[key];
+    if(!Number.isInteger(choice) || choice < 0 || choice >= (key === 'f_vis' ? 8 : 4)) return null;
+    return choice === correct ? 100 : 0;
+  });
+  const items = {
+    brain:focus, cognitive:questionPoints(WPPSI_QS), literacy:questionPoints(LIT_QS),
+    sensory:questionPoints(SENS_QS), social:[...questionPoints(SOC_QS), a.obs_sep, a.obs_emo],
+    habit:[a.hab_sleep, a.hab_tidy]
+  };
+  const scores = {}, scoreCoverage = {};
+  for(const [key, values] of Object.entries(items)){
+    const recorded = values.filter(Number.isFinite);
+    scores[key] = recorded.length ? Math.round(recorded.reduce((sum, value) => sum + value, 0) / recorded.length) : null;
+    scoreCoverage[key] = {count:recorded.length, total:values.length};
+  }
+  return {scores, scoreCoverage};
+}
+
+function finalizeAndReport(){
+  Object.assign(MEM_STATE, calculateScores(MEM_STATE.ans));
+  go('report');
+}
+
+function loadFlagshipDemo(){
+  startMusic();
+  teacherMode = false;
+  if(!stateBeforeDemo) stateBeforeDemo = MEM_STATE;
+  MEM_STATE = {...MEM_STATE, editing:false};
+  MEM_STATE.teacherStations = createSampleTeacherStations();
+  MEM_STATE.snapshot = {instruction:'cue', movement:'independent', turns:'independent', packing:'together'};
+  MEM_STATE.child={name:'林知夏 (Diana)', age:'6岁', sex:'女', school:'金字塔幼儿园大一班', phone:'138****6688', avatarId:'tech_kid', photoData:'', enableBrainCo:true, anxieties:['focus','health'], anxietyNote:''};
+  MEM_STATE.ans={f_vis:5,f_stroop:1,f_cancel:2,f_digit:0,f_cpt:2,f_match:0, w1:0,w2:0,w3:2,w4:0,w5:0,w6:0, l1:0,l2:0,l3:0,l4:1,l5:1, s1:0,s2:1,s3:0,s4:1, rope:64,ball:31,balance:'平稳走完不摇晃', vision:'轻度揉眼疲劳',posture:'写画偶有含胸趴桌',weight:'标准匀称',sleep:'21:00-21:30', sc1:0,sc2:1,sc3:0, obs_sep:96,obs_emo:76, hab_sleep:76,hab_tidy:75,fam_accompany:76,fam_rule:74};
+  MEM_STATE.child.familyHealth = {sleep:'通常容易入睡',energy:'大部分时间有精神',meals:'大多能按时进餐',outdoor:'有 3–4 天',comfort:'没有听孩子提起'};
+  MEM_STATE.child.healthNote = '喜欢和家人去公园接球，最近在练习换手拍球。';
+  Object.assign(MEM_STATE.ans, {
+    balance:'独立保持至计时结束', vision:'近距离活动后偶尔揉眼',posture:'提醒后会调整坐姿',weight:'经常吃到多种食物',
+    teacherVision:'保持原来的观看距离',teacherPosture:'提示后调整了坐姿',
+    coordination:'跟着口令能交替',jumpLanding:'双脚起跳后站稳',agility:'能连续绕标折返',pacing:'能自主调节快慢'
+  });
+  MEM_STATE.brainco={source:'demo', focusIndex:66, durationReading:'1 分 08 秒', stabilityReading:'74%'};
+  Object.assign(MEM_STATE, calculateScores(MEM_STATE.ans));
+  MEM_STATE.edits={};
+  MEM_STATE.teacherReview=null;
+  toast('已打开样例报告');
+  go('report');
+}
+
+function observationList(items, emptyText){
+  return `<dl class="obs-list">${items.map(({icon,label,value}) => {
+    const missing = value == null || value === '';
+    return `<div><dt>${sectionIcon(icon)} ${esc(label)}</dt><dd class="${missing?'obs-empty':''}">${missing?emptyText:esc(value)}</dd></div>`;
+  }).join('')}</dl>`;
+}
+
+function healthReport(child, answers){
+  const family = child.familyHealth || {};
+  const daily = FAMILY_HEALTH_ITEMS.map(item => ({icon:item.key,label:item.label,value:family[item.key]}));
+  daily.push(
+    {icon:'vision',label:'看书、画画时的用眼表现',value:answers.vision},
+    {icon:'posture',label:'阅读坐姿',value:answers.posture},
+    {icon:'meals',label:'饮食多样性',value:answers.weight},
+    {icon:'sleep',label:'通常入睡时间',value:answers.sleep}
+  );
+  const movement = [
+    {icon:'rope',label:'1 分钟跳绳',value:Number.isFinite(answers.rope)?answers.rope+' 个':null},
+    {icon:'ball',label:'30 秒原地拍球',value:Number.isFinite(answers.ball)?answers.ball+' 次':null},
+    {icon:'balance',label:'单脚站立（观察 10 秒）',value:answers.balance},
+    ...FITNESS_ITEMS.map(item => ({icon:item.key,label:item.label,value:answers[item.key]}))
+  ];
+  const nextSteps=[];
+  if(family.comfort === '曾因不舒服暂停活动'){
+    nextSteps.push('孩子说不舒服时先停下，让孩子用自己的话说说哪里不适，并告诉家长。若反复出现，可带上活动记录咨询儿科医生。');
+  } else {
+    const activity = FITNESS_ITEMS.find(item => item.options.slice(1).includes(answers[item.key]));
+    if(activity) nextSteps.push(activity.label+'：'+activity.tip+' 下次记一记，孩子在哪一步需要提示。');
+  }
+  const routine = FAMILY_HEALTH_ITEMS.find(item => item.key!=='comfort' && item.options.slice(1).includes(family[item.key]));
+  if(routine) nextSteps.push(routine.label+'：'+routine.tip);
+  return `<section class="rep-sec health-report">
+    <div class="rep-h">${sectionIcon('health')} 健康与身体活动观察</div>
+    <h3>${sectionIcon('family')} 家长反馈 · 最近一周的生活</h3>
+    ${observationList(daily,'待家长补充')}
+    ${child.healthNote?.trim()?`<p class="obs-note"><strong>家长补充</strong><br>${esc(child.healthNote)}</p>`:''}
+    <h3>${sectionIcon('fitness')} 教师现场观察 · 孩子怎样完成动作</h3>
+    ${observationList(movement,'未观察')}
+    <h3>${sectionIcon('health')} 教师现场观察 · 用眼与坐姿</h3>
+    ${observationList(TEACHER_HEALTH_ITEMS.map(item => ({...item, value:answers[item.key]})), '未观察')}
+    ${nextSteps.length?`<aside class="obs-note"><h4>${sectionIcon('plan')} 下次可以这样观察</h4><ul>${nextSteps.map(step=>`<li>${esc(step)}</li>`).join('')}</ul></aside>`:''}
+  </section>`;
+}
+
+function radarSVG(dims){
+  const cx=165, cy=145, R=94, n=dims.length;
+  const pt=(i,r)=>{ const ang=-Math.PI/2+(2*Math.PI*i)/n; return [cx+R*r*Math.cos(ang), cy+R*r*Math.sin(ang)]; };
+  let web='';
+  [0.25,0.5,0.75,1].forEach(r=>{ web+=`<polygon points="${dims.map((_,i)=>pt(i,r).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--r-line)" stroke-width="1"/>`; });
+  dims.forEach((_,i)=>{ const [x,y]=pt(i,1); web+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--r-line)" stroke-width="1"/>`; });
+  const vals=dims.map((d,i)=>pt(i,d.score/100).map(x=>x.toFixed(1)).join(',')).join(' ');
+  let dots='', lbls='';
+  dims.forEach((d,i)=>{
+    const [dx,dy]=pt(i,d.score/100);
+    dots+=`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.7" fill="var(--r-accent)" stroke="#fff" stroke-width="1.5"/>`;
+    const [lx,ly]=pt(i,1.25);
+    const anc=lx<cx-15?'end':lx>cx+15?'start':'middle';
+    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-size="11" font-weight="800" fill="var(--r-ink)">${d.short}</text>`;
+  });
+  return `<svg viewBox="0 0 330 290" style="width:100%;max-width:320px;margin:0 auto;display:block">
+    ${web}
+    <polygon points="${vals}" fill="var(--r-icon-tint)" stroke="var(--r-accent)" stroke-width="2.4"/>
+    ${dots}${lbls}
+  </svg>`;
+}
+
+function growthSnapshot(saved = {}){
+  const groups = Object.fromEntries(SNAPSHOT_LEVELS.map(level => [level.key, []]));
+  const missing = [];
+  for(const task of SNAPSHOT_TASKS){
+    const key = saved?.[task.key];
+    if(Object.hasOwn(groups,key)) groups[key].push(task);
+    else missing.push(task);
+  }
+  const complete = missing.length === 0;
+  const observed = SNAPSHOT_TASKS.length - missing.length;
+  let stage = '整体表现待补充观察';
+  if(complete){
+    const supported = groups.together.length + groups.trying.length;
+    if(groups.independent.length >= 3 && supported === 0) stage = '多项表现突出';
+    else if(supported >= 2) stage = '适合分步陪练';
+    else stage = '正在稳步巩固';
+  }
+  return {groups,missing,observed,complete,stage};
+}
+
+function growthSnapshotCard(snap){
+  const {groups,missing,observed,complete,stage} = snap;
+  const firstIndependent = groups.independent[0];
+  const firstCue = groups.cue[0];
+  const firstTogether = groups.together[0];
+  const firstTrying = groups.trying[0];
+  let highlight;
+  if(firstIndependent) highlight = `在“${firstIndependent.task}”这个活动里，孩子自己完成了所有步骤。`;
+  else if(firstCue) highlight = `在“${firstCue.task}”这个活动里，大人提醒一句，孩子就完成了。`;
+  else if(firstTogether) highlight = `在“${firstTogether.task}”这个活动里，孩子已经尝试跟大人一起做。下次可以观察，哪一步孩子愿意自己接着做。`;
+  else if(firstTrying) highlight = `老师记录到孩子尝试了“${firstTrying.task}”。可以从其中一个小动作开始，让孩子有机会把这一步做熟。`;
+  const practice = firstTrying || firstTogether || firstCue;
+  const next = practice ? practice.next : complete
+    ? '找一个自然发生的机会再做同样的事，例如第二天收画笔时，先等一等，看孩子会不会自己开始整理。'
+    : `下一次可以观察“${missing[0].task}”。记录孩子是怎样做的，以及哪一步用到了帮助。`;
+  return `<section class="rep-sec growth-snapshot" aria-labelledby="growth-title">
+    <h2 id="growth-title">${sectionIcon('report')} 本次整体成长表现</h2>
+    <p class="growth-stage">${stage}</p>
+    <p class="growth-intro">${complete?'老师观察了四个日常活动。下面一起看看，这一次孩子是怎么尝试的，在哪一步用到了帮助。':
+      observed?`已记录 ${observed} 个场景。等${missing.map(task=>task.domain).join('、')}也有记录，再一起看整体表现。`:
+      '老师可以在听指令、送球、轮流传玩具和收拾物品时各观察一次。四项都有记录后，这里会生成整体描述。'}</p>
+    ${observed ? `<dl class="growth-counts">${SNAPSHOT_LEVELS.filter(level=>groups[level.key].length).map(level=>`<div><dt>${level.label}</dt><dd><strong>${groups[level.key].length}</strong> 项</dd></div>`).join('')}</dl>` : ''}
+    <dl class="growth-scenes">${SNAPSHOT_TASKS.map(task=>{
+      const level=SNAPSHOT_LEVELS.find(item=>groups[item.key].includes(task));
+      return `<div><dt>${sectionIcon(task.icon)} ${task.domain}</dt><dd>${level?level.label:'尚未观察'}</dd></div>`;
+    }).join('')}</dl>
+    ${highlight?`<p class="growth-action"><strong>这次看见了什么</strong>${esc(highlight)}</p>`:''}
+    <p class="growth-action"><strong>下一次可以这样陪</strong>${esc(next)}</p>
+    <details class="growth-guide"><summary>整体描述是怎么得出的？</summary>
+      <p>四个场景都观察后，按本次活动所用的帮助给出描述。</p>
+      <ul>
+        <li><strong>多项表现突出</strong>　至少三项自己完成，其余至多需要一句提醒。</li>
+        <li><strong>适合分步陪练</strong>　至少两项是跟大人一起做，或尝试后暂未完成。</li>
+        <li><strong>正在稳步巩固</strong>　其余组合，逐项看哪些已能自己做，哪些可以继续练。</li>
+      </ul>
+      <p>这些描述用于选择下一步的练习。同龄儿童排名和医学发育评估需要另外的测评依据。</p>
+    </details>
+    <button type="button" class="pill-btn no-print" onclick="goToSnapshotForm()">${observed?'查看或补充教师观察':'补充教师观察'}</button>
+  </section>`;
+}
+
+function familyGuidance(child, comments, editAttrs){
+  const questions = {
+    focus: '孩子做桌面游戏容易分心，怎么陪他把一件事做完？',
+    read: '认识的字还不多，怎么陪孩子读懂一段话？',
+    write: '孩子写得慢、握笔容易累，可以从什么游戏开始？',
+    social: '孩子怕生或舍不得家长，怎样陪他走近同伴？',
+    habit: '早晚做事容易拖拉，怎样把顺序和时间讲清楚？',
+    health: '用眼、坐姿、吃饭和运动，平时可以观察什么？',
+    memory: '听完指令容易忘，讲事情也跳来跳去，怎么练？',
+    family: '家里人意见不同、辅导时容易着急，怎么配合？'
+  };
+  const entries = (child.anxieties || []).map(id => ANXIETY_LIST.find(item => item.id === id)).filter(Boolean);
+  return `<section class="rep-sec family-guidance" aria-labelledby="family-guidance-title">
+    <header class="fg-side">
+      <div class="fg-side-inner">
+        ${familyNotebook()}
+        <h2 id="family-guidance-title">家庭陪伴建议</h2>
+      </div>
+    </header>
+    <div class="fg-body">
+      ${entries.length || child.anxietyNote?.trim() ? `<div class="fg-concerns">
+        <h3>家长关心的事</h3>
+        ${entries.map(item => {
+          const question = questions[item.id] || item.label;
+          return `<article class="fg-question">
+            <div class="fg-question-head">${familyMark(item.id)}<h4>${esc(question)}</h4></div>
+            <p>${esc(item.reply)}</p>
+          </article>`;
+        }).join('')}
+        ${child.anxietyNote?.trim() ? `<aside class="fg-supplement"><strong>家长补充</strong><p>${esc(child.anxietyNote)}</p></aside>` : ''}
+      </div>` : ''}
+      <div class="fg-notes">
+        <h3>老师的观察与建议</h3>
+        <dl>
+          ${[['good','先看见长处','strength'],['risk','下次一起试','practice'],['fam','在家怎么陪','family']].map(([key, label, motif]) => `
+            <div class="fg-note">
+              <dt>${familyMark(motif)}<span>${label}</span></dt>
+              <dd ${editAttrs(key)}>${esc(comments[key])}</dd>
+            </div>`).join('')}
+        </dl>
+      </div>
+    </div>
+  </section>`;
+}
+
+function familyMark(motif){
+  const shapes = {
+    focus:'<circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="3.5"/><path d="m12 12 7-7m-1.6-.1 3.1-1.6-1.1 3.4Z" class="fg-fill"/>',
+    read:'<path d="M3 5.5q4.8-2 9 1.2 4.2-3.2 9-1.2v13c-3.5-1.2-6.3-.7-9 1.4-2.8-2.1-5.5-2.6-9-1.4Zm9 1.3v12.5"/><path d="m6 9 2.6.4m6.9-.4L18 8.6"/>',
+    write:'<path d="m5 17 1.1-5.2L16.8 2l4 4-10.6 9.6Z" class="fg-fill"/><path d="m13.7 5.1 4 4M5 17l4.9-1.4m-6 4.5h9.5m2.8-.2 3-1"/>',
+    social:'<path d="M3 9.8a5.6 5.6 0 0 1 5.6-5.6h3.9a5.6 5.6 0 0 1 0 11.2H9l-4.8 2 .7-3.1A5.5 5.5 0 0 1 3 9.8Z"/><path d="M12.3 17.5c1.4.7 2.9.7 4.5.4l3.6 1.8-.5-2.8q3.5-3.1 1-6.5M7.4 9h.2m3-.1h.2" />',
+    habit:'<path d="M6 3.5h12m-11 0c0 3.6 1.6 5.7 5 8.5-3.5 2.5-5 4.6-5 8.5m10-17c0 3.6-1.6 5.7-5 8.5 3.5 2.5 5 4.6 5 8.5m-11 0h12"/><path d="m8.5 19 3.5-3.3 3.5 3.3Z" class="fg-fill"/>',
+    health:'<path d="M12 20c-3.2-2.2-9-6.2-9-11.1 0-4.6 5.5-6.4 9-1.7 3.5-4.7 9-2.9 9 1.7C21 13.8 15.2 17.8 12 20Z"/><path d="M5.7 12h3.1l1.4-2.4 2 4.1 1.6-2.8h3.7"/>',
+    memory:'<path d="M4 17h4v-4h4V9h4V5h4M4 20h16M5.3 7.4q2.2-4 6.4-3.5m-2.1-1.6 2.4 1.5-1.1 2.6"/>',
+    family:'<path d="m2.9 11.4 9.1-8.1 9.1 8.1M5.4 9.3v10h13.2v-10"/><path d="M12 16q-5-3-2.6-4.6 1.3-.7 2.6.8 1.3-1.5 2.6-.8Q17 13 12 16Z" class="fg-fill"/>',
+    strength:'<path d="M4 20c2.5-4.6 4.1-5.3 8-8.1M9 14.2c-1.6-7.2 4.5-9.9 11-10.2-.1 7.9-3.8 12.2-10.7 11.3" class="fg-fill"/><path d="m9.5 15.4 6.7-7.1"/>',
+    practice:'<path d="M3 20h6v-6h6V8h6M3.8 13.1Q5.1 6.8 12 4.3M8.9 3.9l3.7-.1-.8 3.4"/>'
+  };
+  return `<svg viewBox="0 0 24 24" class="fg-mark" aria-hidden="true" focusable="false">${shapes[motif] || shapes.family}</svg>`;
+}
+
+function familyNotebook(){
+  return `<svg class="fg-notebook" viewBox="0 0 216 160" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="fg-sky-wash" x2=".22" y2="1">
+        <stop stop-color="#B9E4F2"/><stop offset=".72" stop-color="#E5F4F8"/><stop offset="1" stop-color="#F5FAF6"/>
+      </linearGradient>
+      <pattern id="fg-page-fibres" patternUnits="userSpaceOnUse" width="9" height="7">
+        <path d="m1 2 1.3-.2m3.2 3.4.8.2" stroke="#B49F7A" stroke-width=".7" opacity=".53"/>
+      </pattern>
+    </defs>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 103C16 87 21 65 34 53c11-11 21-10 31-21C77 17 91 9 111 11c20 1 28 12 41 15 19 4 33 13 36 29 4 17-3 28 4 43 8 16-2 29-18 34-33 10-56 2-82 7-31 6-50-1-64-36Z" fill="url(#fg-sky-wash)"/>
+      <path d="M37 139c17 5 48 10 72 9 21 1 44-5 66-11" stroke="#A7C7CC" stroke-width="3.6" opacity=".5"/>
+      <path d="M23 90c27-9 52-13 77-7 19-13 45-20 70-21l23 56c-27 5-53 15-75 27l-10-2c-22-7-43-8-66-6L21 95Z" fill="#508198" stroke="#355C70" stroke-width="2"/>
+      <path d="M23 87c26-10 53-12 77-7 23-14 46-18 69-20l22 54c-27 5-52 13-74 27-24-10-49-12-74-7Z" fill="#E1CFA9" stroke="#7F7C6B" stroke-width="1.3"/>
+      <path d="M23 84c27-9 51-13 76-5 23-16 45-19 68-22l22 54c-26 5-51 13-73 27-24-10-47-12-73-7Z" fill="#F4E5C9" stroke="#A59B80"/>
+      <path d="m143 121 8 15 3-7 6 2-8-14Z" fill="#E28873" stroke="#A36559" stroke-width="1.4"/>
+      <path d="M22 78c25-9 50-11 75-4 25-16 46-18 69-21l21 54c-26 5-51 14-72 27-27-12-50-13-73-8Z" fill="#FFFAE9" stroke="#566D74" stroke-width="1.9"/>
+      <path d="M22 78c25-9 50-11 75-4l18 60c-27-12-50-13-73-8Z" fill="url(#fg-page-fibres)"/>
+      <path d="M97 74c5 20 13 40 18 60 2-5 3-9 3-13l-15-49Z" fill="#E5D3AB" opacity=".7"/>
+      <path d="M38 94c17-4 32-4 48-1m-44 8c14-3 29-3 46 1m-42 7c10-2 19-2 28-.8m53 .7c9-5 19-9 30-11" stroke="#BDAD89" stroke-width="1.35"/>
+      <path d="M57 89c-1-32 20-63 49-64 30-2 52 23 54 53" stroke="#DD826E" stroke-width="8.5"/>
+      <path d="M63 90c-1-30 17-57 43-59 26-1 46 22 48 49" stroke="#F4BC59" stroke-width="7.4"/>
+      <path d="M69 91c-1-26 14-52 38-54 23-1 39 19 41 45" stroke="#85BBD5" stroke-width="7.2"/>
+      <path d="M75 92c-2-24 11-47 32-49 20-1 34 17 35 40" stroke="#8BBCAD" stroke-width="6.7"/>
+      <path d="M65 56c5-12 14-22 25-27m35 6c6 3 11 8 14 12" stroke="#FFE8C8" stroke-width="1.3" stroke-dasharray="3 4" opacity=".9"/>
+      <path d="M43 91c-6-1-10-5-9-11 0-5 5-10 11-10 0-7 6-13 13-14 10-1 16 5 18 12 7-2 15 2 16 9 5 0 9 4 8 8-1 6-10 9-18 9Z" fill="#FFFDFC" stroke="#769CA9" stroke-width="1.8"/>
+      <path d="M39 85c7 6 13 6 19 3m12 3c6 2 12 1 16-1" stroke="#CEE1E8" stroke-width="2"/>
+      <path d="M59 76q2.3 3.3 4.8 0m5.8.5q2 3 4.4-.3" stroke="#607D85" stroke-width="1.4"/>
+      <path d="M137 83c-4-1-6-4-5-8 1-4 5-6 9-6 2-6 6-9 11-9 7-1 12 4 13 10 6-2 12 1 13 6 4 1 5 3 4 6-2 5-10 6-17 7Z" fill="#FFFEFB" stroke="#769CA9" stroke-width="1.65"/>
+      <path d="M139 80c6 4 11 4 15 2m11 2 7-1" stroke="#D6E8EB" stroke-width="1.8"/>
+      <path d="m45 30 1.7 4.1 4.2 1.4-4 2.1-1.2 4.1-2-4-3.8-1.2 3.9-2.2Zm125 11 1.3 3.4 3.4 1.2-3.4 1.6-1.2 3.4-1.5-3.2-3.5-1.2 3.5-1.7Z" fill="#F2BC58"/>
+      <path d="m89 15 1.6-5.1m45 8.9 3.4-3.6m42 45.5 4.7-.5" stroke="#81AFBF" stroke-width="1.6"/>
+    </g>
+  </svg>`;
+}
+
+function viewReport(){
+  const snapshot = growthSnapshot(MEM_STATE.snapshot);
+  const c=MEM_STATE.child, sc=MEM_STATE.scores, a=MEM_STATE.ans, bc=MEM_STATE.brainco;
+  const fitnessValues = [a.rope, a.ball, a.balance, ...FITNESS_ITEMS.map(item => a[item.key])];
+  const fitnessCount = fitnessValues.filter(value => value != null && value !== '').length;
+  const fitnessStatus = fitnessCount ? `已观察 ${fitnessCount}/${fitnessValues.length} 项` : '待观察';
+  const dims=[
+    {k:'brain',name:'注意与指令任务',short:'注意与指令',score:sc.brain},
+    {k:'cognitive',name:'生活常识与推理',short:'常识与推理',score:sc.cognitive},
+    {k:'literacy',name:'识字与知识储备',short:'识字与知识',score:sc.literacy},
+    {k:'sensory',name:'五感与手眼协调',short:'五感手眼',score:sc.sensory},
+    {k:'physical',name:'身体与体能观察'},
+    {k:'social',name:'心理社交与适应',short:'心理社交',score:sc.social},
+    {k:'habit',name:'生活与整理习惯',short:'生活习惯',score:sc.habit}
+  ];
+  const scoredDims = dims.filter(d => Number.isFinite(d.score));
+  const coverage = MEM_STATE.scoreCoverage || {};
+  const complete = scoredDims.filter(d => coverage[d.k] && coverage[d.k].count === coverage[d.k].total);
+  const highest = Math.max(...complete.map(d => d.score)), lowest = Math.min(...complete.map(d => d.score));
+  const top2 = highest > lowest ? complete.filter(d => d.score === highest).slice(0,2) : [];
+  const low2 = highest > lowest ? complete.filter(d => d.score === lowest).slice(0,2) : [];
+  const dateStr=new Date().toLocaleDateString('zh-CN');
+
+  const def={
+    good:top2.length ? `${top2.map(d=>`${d.name}（${d.score}分）`).join('与')}在已完整记录的活动中得分较高。可以请孩子讲讲，完成任务时用到了什么办法。` : '可以写下一件孩子顺利完成的小事，以及当时用了什么方法。',
+    risk:low2.length ? `${low2.map(d=>`${d.name}（${d.score}分）`).join('与')}可以作为下次练习的方向。请孩子挑一个愿意再试的游戏，先让孩子试，再一起看看哪一句提示有帮助。` : '下次一起观察孩子遇到困难时会怎样做，也记下哪种提示最有帮助。',
+    fam:`请孩子挑一个喜欢的游戏，每天留出 15—20 分钟一起玩，把屏幕放到一旁。结束时说出你看到的一个具体进步。家里的大人也可以约定同一句提醒，让孩子在作息和规则上更容易跟上。`,
+    m12:`选一种孩子喜欢的互动游戏，例如听指令画图。和孩子约定固定的睡前小习惯，第二天一起留意醒来后的精神状态。`,
+    m34:`共读时，请孩子挑一页讲给你听。出门玩时轮流接球，换一个距离再试试。回家后，可以请孩子选一件最想记进手册的小事。`,
+    m56:`一起画一张书包清单，让孩子对着图试着自己收拾。再翻到手册开头，选一个玩过的游戏重新做一遍，把这次看到的变化写下来。`
+  };
+  const E=Object.assign({},def,MEM_STATE.edits);
+  const ea=k=>`data-edit="${k}" contenteditable="${MEM_STATE.editing?'true':'false'}"`;
+
+  return `<div class="page">
+    <div class="report-tools no-print">
+      ${teacherMode ? `<button class="pill-btn" onclick="go('teacher')">← 返回四站工作台</button>` : `<button class="pill-btn" onclick="go('landing')">← 返回首页</button>`}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-soft btn-sm" onclick="toggleEdit()">${IC.edit} ${MEM_STATE.editing?'完成并保存微调':'编辑评语'}</button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">${IC.print} 打印 / 保存 PDF</button>
+      </div>
+    </div>
+
+    <article class="rep-wrap ${MEM_STATE.editing?'editing':''}" id="reportDoc">
+      <header class="rep-hero journal-cover">
+        <div class="journal-sky">
+          <svg class="journal-sky-texture" width="100%" height="100%" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="cover-paper-fibers" width="29" height="31" patternUnits="userSpaceOnUse">
+                <path d="m2 5 2-.6m14 4 1.2.4M7 23l1 .3m16-3.3 1.3-.6" stroke="#fff" stroke-width="1" opacity=".5"/>
+                <circle cx="11" cy="12" r=".7" fill="#38738c" opacity=".27"/><circle cx="23" cy="26" r=".6" fill="#38738c" opacity=".22"/>
+              </pattern>
+              <linearGradient id="cover-cloud-light" x2=".18" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#fffdf0"/><stop offset=".57" stop-color="#fffefa"/><stop offset="1" stop-color="#dfedf3"/>
+              </linearGradient>
+              <symbol id="cover-cloud" viewBox="0 0 186 76">
+                <path d="M8 56c0-8 8-14 20-14 .3-12 10-21 24-21 8-.3 14 3 18 8C73 12 86 3 102 4c17 1 29 13 31 30 11-6 23-1 26 10 13-3 26 5 25 15-1 7-8 10-18 12-25 3-50-1-75 1-21 2-40 5-66 .5C13 69 5 64 8 56Z" fill="url(#cover-cloud-light)"/>
+                <path d="M15 63c17 6 36 5 50 2 15-3 24-2 32-1m47-1c11 2 23 2 32-.5" fill="none" stroke="#b2d3de" stroke-width="1.4" opacity=".8" stroke-linecap="round"/>
+                <path d="M75 29c5-13 16-20 28-20M32 40c4-9 12-14 22-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              </symbol>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#cover-paper-fibers)"/>
+          </svg>
+          <svg class="cover-cloud cloud-west" viewBox="0 0 186 76" aria-hidden="true" focusable="false"><use href="#cover-cloud"/></svg>
+          <svg class="cover-cloud cloud-high" viewBox="0 0 186 76" aria-hidden="true" focusable="false"><use href="#cover-cloud"/></svg>
+          <svg class="cover-cloud cloud-far" viewBox="0 0 186 76" aria-hidden="true" focusable="false"><use href="#cover-cloud"/></svg>
+          <svg class="cover-rainbow" viewBox="0 0 400 220" fill="none" aria-hidden="true" focusable="false">
+            <g stroke-linecap="round" stroke-width="11.6">
+              <path d="M15 205a185 170 0 0 1 370 0" stroke="#ef767a"/>
+              <path d="M26 205a174 159 0 0 1 348 0" stroke="#f6a26d"/>
+              <path d="M37 205a163 148 0 0 1 326 0" stroke="#f8d46d"/>
+              <path d="M48 205a152 137 0 0 1 304 0" stroke="#80caa8"/>
+              <path d="M59 205a141 126 0 0 1 282 0" stroke="#73b2d4"/>
+              <path d="M70 205a130 115 0 0 1 260 0" stroke="#af9cd1"/>
+            </g>
+            <path d="M35 144a181 166 0 0 1 212-101" stroke="#ffe1cc" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="8 5 2 10" opacity=".88"/>
+            <g transform="translate(60 26)">
+              <g stroke="#fff3bb" stroke-width="2.8" stroke-linecap="round"><path d="M0-23v-7m0 53v6m23-29h7m-53 0h-6m45-16 5-5m-38 37-4 5m38 0-5-5m-34-37 5 5"/></g>
+              <circle r="17.5" fill="#ffda75"/><path d="M-12-3c1-5 4-8 8-10" stroke="#fff2b3" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <svg class="cover-cloud cloud-east" viewBox="0 0 186 76" aria-hidden="true" focusable="false"><use href="#cover-cloud"/></svg>
+          <svg class="cover-cloud cloud-middle" viewBox="0 0 186 76" aria-hidden="true" focusable="false"><use href="#cover-cloud"/></svg>
+          <svg class="journal-horizon" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 17c24-13 59-8 77 4 24-12 71-12 93 5 40-14 71-8 93 3 37-11 71-5 87 3 32-7 65-1 79 4 42-6 68-4 96 1 62-10 105-1 146-5 22-9 55-11 79-2 27-15 61-18 89-8 29-20 61-20 89-6 24-15 48-17 72-10v44H0Z" fill="#f0f8f9"/>
+            <path d="M0 24c27-14 57-11 77 6 24-12 69-13 93 1 36-12 69-8 93 4 36-8 69-7 89 1 25-5 57-2 77 4 32-4 65-1 96 1 66-8 105-1 149-5 22-7 52-10 78-3 28-12 60-15 86-7 28-19 62-20 92-6 22-14 44-16 70-10v40H0Z" fill="#fffdf5"/>
+          </svg>
+          <div class="journal-imprint">
+          <div class="journal-school"><img src="${LOGO_SRC}" width="34" height="34" alt="厚德校徽"><span>赣州经开区厚德外国语学校</span></div>
+          <div class="journal-edition">${stateBeforeDemo?'<span class="journal-sample">样例报告</span>':''}<span>评估日期 <time>${dateStr}</time></span></div>
+        </div>
+        <div class="journal-spread">
+          <div class="journal-titles">
+            <p class="journal-subject">幼小衔接 · 学能与体适能</p>
+            <h1>成长观察<span>手册</span></h1>
+          </div>
+          <svg class="journal-scene" viewBox="0 0 330 192" fill="none" aria-hidden="true" focusable="false">
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <path class="scene-ground" d="M24 174c18-4 32-4 48-2m68 7c17 1 29-1 41-4m42-4c23-3 44 0 65-4M33 168c-2-7-6-12-11-14m12 13 2-12m-1 14 8-8"/>
+              <path class="scene-trail" d="M161 91c15-13 42-4 49-18 6-12-10-18-13-7-3 13 18 18 33 5 5-4 9-9 13-15"/>
+              <g class="scene-outline">
+                <path class="scene-page" d="m211 37 96-26-45 52-13-17-17 9-1-12Z"/>
+                <path class="scene-tint" d="m231 43 76-32-58 35-17 9Z"/>
+                <path d="m232 55 5-15 70-29"/>
+                <path class="scene-page" d="m88 145-5 12-17 1-1 7 23 1c3 0 5-3 6-6l6-12"/>
+                <path class="scene-dark" d="m66 156 1 10-6 1-2-4-5 1c-4 .2-5-3-2-5l8-5Z"/>
+                <path class="scene-page" d="m108 145 7 25 8 1 1-3-4-25Z"/>
+                <path class="scene-dark" d="m115 168 9-1 3 4 7 1c4 .8 5 4 1 5l-19-1Z"/>
+                <path class="scene-solid" d="m89 127 28-3c3 9 6 16 8 24l-15 4-7-13-4 13-16-4Z"/>
+                <path class="scene-page" d="m93 94 15-4 9 5 5 31c-9 5-23 6-36 4l3-27Z"/>
+                <path class="scene-tint" d="m90 104 3-10 9-3 9 19 7-2 4 18c-9 5-23 6-36 4l3-27Z"/>
+                <path class="scene-page" d="m115 99 7 4 15-8 8-9 3 1-4 7 7-4c2-.7 3 1 1 3l-11 9-17 12c-3 2-6 1-8-1l-5-6Z"/>
+                <path class="scene-page" d="m107 94 7-1 11 7-6 11-13-7"/>
+                <path class="scene-solid" d="M96 95c-11-3-19 1-22 14l-3 13c1 5 4 7 11 8l6-2 7-23c1-3 2-7 1-10Z"/>
+                <path d="M75 116c3 2 8 3 13 3m1-18c-5 1-8 5-9 10"/>
+                <path class="scene-page" d="m99 88 2 9c2 3 8 3 11-1l-3-8"/>
+                <path class="scene-page" d="M91 65c0-9 9-16 20-14 12 1 17 8 16 17l4 5c1 2-1 3-4 3 .3 9-5 16-15 18-11 1-19-6-22-15Z"/>
+                <path class="scene-dark" d="M90 65c2-11 16-19 29-12 1 3 0 6-4 9l-4 1-4 9-5 3c-3-6-9-4-9 1 0 3 3 5 5 5l-2 8c-5-1-10-5-12-10-2-5-2-10 6-14Z"/>
+                <path class="scene-solid" d="M83 64c-2-13 4-24 17-26 13-3 23 5 26 17l-5 4Z"/>
+                <path class="scene-page" d="M81 65c14-7 32-12 48-13 5 .3 6 3 2 5-15 2-34 7-47 13-3 .6-5-2-3-5Z"/>
+                <path d="M96 42c-4 4-6 10-5 15m28 22c2 1 4 1 6 0"/>
+                <circle class="scene-dark" cx="121" cy="68" r="1.7" stroke="none"/>
+                <path class="scene-ground" d="M219 169c.4-10 2-19 7-27m-5 20c-6-2-10-5-11-10 6 0 10 4 11 10Zm2-8c0-7 4-12 10-15 0 6-4 12-10 15Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        </div>
+        <div class="journal-record">
+          <div class="journal-child">
+            <div class="journal-portrait">${avatarHTML(c)}</div>
+            <div class="journal-child-text">
+              <p class="journal-caption">私人定制成长档案</p>
+              <strong class="journal-name">${esc(c.name)}</strong>
+              <div class="journal-details">${[c.age,c.sex,c.school].filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join('')}</div>
+            </div>
+          </div>
+          <div class="journal-observations">
+            <p class="journal-caption">生活场景已观察</p>
+            <p class="journal-count"><strong>${snapshot.observed}</strong><span> / ${SNAPSHOT_TASKS.length} 项</span></p>
+          </div>
+        </div>
+      </header>
+
+      <div class="rep-content">
+        ${growthSnapshotCard(snapshot)}
+        <section class="rep-sec">
+          <div class="rep-h">${sectionIcon('report')}学能与体能观察总览</div>
+          <div class="rep-bento-2">
+            <div class="rep-card report-plot">
+              ${scoredDims.length >= 3 ? radarSVG(scoredDims) : '<p>至少记录三个维度后可查看雷达图。</p>'}
+              <div class="plot-note">每项仅平均已记录的题目。选择题按答对比例计分，行为观察按所选表现计分。</div>
+            </div>
+            <div class="rep-card">
+              ${dims.map(d=>`<div class="dim-bar-item">
+                <div class="dim-bar-top"><span>${sectionIcon(d.k)}${d.name}</span><span class="metric-value">${d.k === 'physical' ? fitnessStatus : Number.isFinite(d.score) ? d.score + ' 分' : '待记录'}</span></div>
+                ${!Number.isFinite(d.score) ? '' : `<div class="metric-source">已记录 ${coverage[d.k].count}/${coverage[d.k].total} 项</div><div class="dim-track"><div class="dim-fill" style="width:${d.score}%"></div></div>`}
+              </div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        ${c.enableBrainCo?`<section class="rep-sec">
+          <div class="rep-h">${sectionIcon('brainco')}选配 · 头环设备读数</div>
+          <div class="brainco-rep-card">
+            <div>
+              <span class="device-source">${IC.brain} 设备读数来源</span>
+              <h3>${braincoReading(bc)}</h3>
+              ${braincoSource(bc) ? observationList([
+                {icon:'attention',label:'平均专注度指数',value:bc.focusIndex},
+                {icon:'habit',label:'有效专注时长',value:bc.durationReading},
+                {icon:'brainco',label:'抗干扰稳定度',value:bc.stabilityReading}
+              ],'未记录') : ''}
+              <p>${braincoSource(bc)==='demo'?'以上为演示读数。':braincoSource(bc)==='manual'?'各项按现场设备显示内容抄录。':'未使用头环也可以完成其他测评项目。'}</p>
+            </div>
+          </div>
+        </section>`:''}
+
+        ${healthReport(c,a)}
+
+        ${teacherStationReport()}
+
+        ${familyGuidance(c, E, ea)}
+
+        <section class="rep-sec">
+          <div class="rep-h">${sectionIcon('plan')}入学前六个月成长计划</div>
+          <div class="plan-grid">
+            <div class="plan-card"><span class="plan-phase">${sectionIcon('attention')} 第 1–2 个月</span><h4>在游戏里听指令</h4><p ${ea('m12')}>${esc(E.m12)}</p></div>
+            <div class="plan-card"><span class="plan-phase">${sectionIcon('literacy')} 第 3–4 个月</span><h4>讲一页故事，玩一轮球</h4><p ${ea('m34')}>${esc(E.m34)}</p></div>
+            <div class="plan-card"><span class="plan-phase">${sectionIcon('profile')} 第 5–6 个月</span><h4>自己收拾上学的书包</h4><p ${ea('m56')}>${esc(E.m56)}</p></div>
+          </div>
+        </section>
+
+        <section class="rep-sec" style="margin-bottom:8px">
+          <div class="vip-bridge">
+            <div class="retest-copy">
+              <h3>${sectionIcon('plan')} 六个月后，再看一次成长</h3>
+              <p class="retest-description">把这份手册留好。下次见面时，可以和老师对照同一个游戏，看看哪些动作已经熟练、哪些提醒已经用不上了。复测时间和校园体验安排，请联系本次测评老师。</p>
+            </div>
+            <figure class="retest-link"><img src="./assets/share.png" width="76" height="76" alt="新版测评首页二维码"><figcaption>扫码打开测评首页</figcaption></figure>
+          </div>
+        </section>
+
+        ${reviewFooter()}
+        <footer class="report-footer"><strong>赣州经开区厚德外国语学校</strong><span>本报告供幼小衔接家庭指导参考</span></footer>
+      </div>
+    </article>
+  </div>`;
+}
+
+function toggleEdit(){
+  if(MEM_STATE.editing){
+    const o={};
+    document.querySelectorAll('#reportDoc [data-edit]').forEach(el=>{ o[el.dataset.edit]=el.innerText.trim(); });
+    MEM_STATE.edits=o; MEM_STATE.editing=false; toast('评语微调已保存');
+  } else {
+    MEM_STATE.editing=true; toast('点击蓝色虚线区域即可直接修改报告评语');
+  }
+  render();
+}
+
+window.addEventListener('hashchange', () => {
+  if(location.hash === '#sample' && !stateBeforeDemo) loadFlagshipDemo();
+  else if(location.hash === '#teacher') go('teacher');
+  else if(!location.hash && (stateBeforeDemo || teacherMode)) go('landing');
+});
+if(location.hash === '#sample') loadFlagshipDemo();
+else if(location.hash === '#teacher') go('teacher');
+else render();
+startMusic();
+</script>
+</body>
+</html>

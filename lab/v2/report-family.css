@@ -1,0 +1,147 @@
+/* Family guidance in the printable growth handbook. */
+.family-guidance {
+  --fg-ink: var(--r-ink, #243D36);
+  --fg-muted: var(--r-muted, #50645B);
+  --fg-accent: var(--r-accent, #406D55);
+  --fg-line: var(--r-line, #CCD4C8);
+  --fg-paper: var(--r-paper, #FFFCF5);
+  --fg-tint: var(--r-light, #EEF2E7);
+  display: grid;
+  grid-template-columns: minmax(158px, .33fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  color: var(--fg-ink);
+}
+.family-guidance .fg-side {
+  padding-top: 12px;
+  border-top: 3px solid var(--fg-accent);
+  color: var(--fg-ink);
+}
+.family-guidance .fg-side-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.family-guidance .fg-notebook {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  color: var(--fg-accent);
+}
+.family-guidance h2,
+.family-guidance h3,
+.family-guidance h4,
+.family-guidance dt { margin: 0; color: var(--fg-ink); }
+.family-guidance h2 {
+  font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  font-size: clamp(22px, 2.7vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.family-guidance h3 {
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+.family-guidance .fg-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.family-guidance .fg-body p { margin: 0; }
+.family-guidance .fg-concerns {
+  border-top: 1px solid var(--fg-line);
+  padding-top: 18px;
+}
+.family-guidance .fg-question {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--fg-line);
+  break-inside: avoid;
+}
+.family-guidance .fg-question:last-of-type { border-bottom: 0; }
+.family-guidance .fg-question-head {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  align-items: baseline;
+}
+.family-guidance .fg-mark {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  align-self: start;
+  margin-top: 1px;
+  color: var(--fg-accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.family-guidance .fg-fill { fill: var(--fg-tint); }
+.family-guidance h4 { font-size: 15px; line-height: 1.6; font-weight: 700; }
+.family-guidance .fg-question p,
+.family-guidance .fg-supplement p,
+.family-guidance .fg-note dd {
+  color: var(--fg-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.family-guidance .fg-question p {
+  margin: 5px 0 0 31px;
+}
+.family-guidance .fg-supplement {
+  margin: 8px 0 16px;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid var(--fg-accent);
+}
+.family-guidance .fg-supplement strong { font-size: 13px; color: var(--fg-accent); }
+.family-guidance .fg-supplement p { white-space: pre-line; }
+.family-guidance .fg-notes {
+  margin-top: 12px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--fg-line);
+  border-radius: 3px;
+  background: var(--fg-tint);
+}
+.family-guidance .fg-notes:first-child { margin-top: 0; }
+.family-guidance .fg-notes dl { margin: 6px 0 0; }
+.family-guidance .fg-note {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--fg-line);
+  break-inside: avoid;
+}
+.family-guidance .fg-note:last-child { padding-bottom: 0; border: 0; }
+.family-guidance .fg-note dt { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.family-guidance .fg-note dt .fg-mark { width: 20px; height: 20px; }
+.family-guidance .fg-note dd { margin: 4px 0 0 28px; }
+.family-guidance .fg-note dd[contenteditable="true"] { min-height: 2em; }
+
+@media (max-width: 640px) {
+  .family-guidance { display: block; }
+  .family-guidance .fg-side { padding-top: 6px; }
+  .family-guidance .fg-side-inner {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .family-guidance .fg-notebook { width: 105px; }
+  .family-guidance .fg-concerns { padding-top: 14px; }
+  .family-guidance .fg-question { padding: 12px 0; }
+  .family-guidance .fg-notes { padding: 14px; }
+}
+@media print {
+  .family-guidance.rep-sec { display: block; break-inside: auto; print-color-adjust: exact; }
+  .family-guidance .fg-side { break-after: avoid; border-top-width: 1.5pt; }
+  .family-guidance .fg-side-inner { display: flex; flex-direction: row; align-items: center; gap: 9pt; }
+  .family-guidance .fg-notebook { width: 58pt; }
+  .family-guidance h2 { font-size: 17pt; }
+  .family-guidance h3 { font-size: 12pt; break-after: avoid; }
+  .family-guidance h4, .family-guidance .fg-note dt { font-size: 10pt; }
+  .family-guidance .fg-question p, .family-guidance .fg-supplement p, .family-guidance .fg-note dd { font-size: 9.5pt; line-height: 1.55; }
+  .family-guidance .fg-concerns { border: 0; padding-top: 4pt; }
+  .family-guidance .fg-question, .family-guidance .fg-note { padding: 6pt 0; }
+  .family-guidance .fg-notes { margin-top: 5pt; padding: 9pt 12pt; }
+}

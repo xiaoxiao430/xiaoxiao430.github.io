@@ -1,0 +1,136 @@
+.journal-cover {
+  --cover-ink: #1e4054;
+  --cover-note: #39586a;
+  --cover-paper: #fffdf5;
+  --cover-margin: clamp(24px, 4.8vw, 57px);
+  --cover-serif: "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, serif;
+  overflow: hidden;
+  color: var(--cover-ink);
+  background: var(--cover-paper);
+  border-bottom: 1px solid #decfae;
+}
+.journal-sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 6% 87%, #eaf8f7 0, transparent 63%),
+    linear-gradient(160deg, #76c5ef 0%, #98d6ef 44%, #bde9f3 81%, #d4f0ed 100%);
+}
+.journal-sky svg { display: block; }
+.journal-sky-texture, .cover-cloud, .cover-rainbow, .journal-horizon {
+  position: absolute;
+  pointer-events: none;
+}
+.journal-sky-texture { inset: 0; z-index: 0; opacity: .43; }
+.cover-cloud { z-index: 0; height: auto; }
+.cloud-west { width: 28%; top: 19%; left: -15%; transform: rotate(-4deg); }
+.cloud-high { width: 18%; top: -8%; left: 36%; transform: rotate(-3deg); }
+.cloud-far { width: 14%; top: 18%; right: -2.5%; opacity: .84; }
+.cover-rainbow { z-index: 0; right: 3.2%; top: 9%; width: 44%; height: auto; transform: rotate(-4deg); }
+.cloud-east { right: -6%; width: 25%; bottom: 11%; transform: rotate(2deg); }
+.cloud-middle { right: 37%; width: 15%; bottom: 16%; }
+.journal-horizon { left: 0; bottom: -1px; z-index: 1; width: 100%; height: clamp(28px, 5vw, 55px); }
+.journal-imprint, .journal-record, .journal-school, .journal-edition, .journal-child, .journal-details {
+  display: flex;
+  align-items: center;
+}
+.journal-imprint, .journal-record { justify-content: space-between; gap: 16px; }
+.journal-imprint {
+  position: relative;
+  z-index: 3;
+  margin: 0 var(--cover-margin);
+  padding: 19px 0 13px;
+  border-bottom: 1px solid rgb(39 99 130 / .26);
+}
+.journal-school { gap: 8px; font-size: 14px; font-weight: 750; letter-spacing: .035em; }
+.journal-school img {
+  flex: none; width: 34px; height: 34px; object-fit: contain;
+  padding: 1px; border-radius: 50%; background: #fffefa;
+}
+.journal-edition { gap: 12px; flex-wrap: wrap; justify-content: end; font-size: 12px; color: #2b4b5c; }
+.journal-edition time { font-variant-numeric: tabular-nums; }
+.journal-sample { font-weight: 750; padding-right: 12px; border-right: 1px solid rgb(39 99 130 / .4); }
+.journal-spread { position: relative; z-index: 2; display: flex; align-items: center; min-height: clamp(214px, 23vw, 270px); }
+.journal-titles { position: relative; z-index: 1; margin-left: var(--cover-margin); padding: 8px 0 40px; }
+.journal-subject {
+  display: inline-block;
+  padding: 3px 11px 4px;
+  background: #ffdf8b;
+  color: #394954;
+  font-size: clamp(12px, 1.4vw, 15px);
+  font-weight: 750;
+  letter-spacing: .075em;
+  border-radius: 54% 12% 48% 8% / 8% 65% 18% 70%;
+  transform: rotate(-1.5deg);
+}
+.journal-titles h1 {
+  margin: 12px 0 0; color: var(--cover-ink);
+  font-family: var(--cover-serif);
+  font-size: clamp(46px, 5.95vw, 79px);
+  font-weight: 800; line-height: 1.14; letter-spacing: -.055em;
+  text-shadow: 1px 2px 0 #f8fcf3;
+}
+.journal-scene { position: absolute; z-index: 1; width: 36%; max-width: 345px; height: auto; right: 5.2%; bottom: 1.2%; }
+.journal-scene .scene-outline { stroke: #294656; stroke-width: 2.15; }
+.journal-scene .scene-page { fill: #fff8e9; }
+.journal-scene .scene-solid { fill: #f4b754; }
+.journal-scene .scene-tint { fill: #adcfcc; }
+.journal-scene .scene-dark { fill: #294656; }
+.journal-scene .scene-trail { stroke: #32627a; stroke-width: 1.8; stroke-dasharray: 4 6; }
+.journal-scene .scene-ground { stroke: #638591; stroke-width: 1.65; fill: none; }
+.journal-record { margin: 0 var(--cover-margin); padding: 9px 0 23px; }
+.journal-child { min-width: 0; gap: 13px; }
+.journal-portrait {
+  flex: none; width: 55px; height: 60px; overflow: hidden;
+  border: 1px solid #bdd5da; border-radius: 43% 46% 43% 44%; background: #e2f1f1;
+}
+.journal-portrait svg, .journal-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.journal-child-text { min-width: 0; }
+.journal-caption { margin: 0; color: var(--cover-note); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.journal-name { display: block; font-size: clamp(18px, 2.55vw, 25px); line-height: 1.4; overflow-wrap: anywhere; }
+.journal-details { flex-wrap: wrap; gap: 2px 0; font-size: 12px; line-height: 1.5; color: var(--cover-note); }
+.journal-details span { overflow-wrap: anywhere; }
+.journal-details span + span::before { content: "·"; margin: 0 6px; }
+.journal-observations { flex: none; text-align: right; }
+.journal-count { margin: 0; color: var(--cover-note); font-size: 13px; }
+.journal-count strong { color: var(--cover-ink); font-size: 30px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+
+@media screen and (max-width: 640px) {
+  .journal-cover { --cover-margin: 16px; }
+  .journal-imprint { flex-wrap: wrap; gap: 4px 12px; padding: 12px 0 9px; }
+  .journal-school { font-size: 13px; gap: 6px; }
+  .journal-school img { width: 26px; height: 26px; }
+  .journal-edition { gap: 9px; font-size: 11px; }
+  .journal-sample { padding-right: 9px; }
+  .journal-spread { min-height: clamp(184px, 47vw, 216px); }
+  .journal-titles { padding: 6px 0 32px; }
+  .journal-subject { padding: 2px 6px 3px; font-size: 11px; letter-spacing: .005em; }
+  .journal-titles h1 { margin-top: 8px; font-size: clamp(30px, 9.25vw, 46px); line-height: 1.14; }
+  .journal-titles h1 span { display: block; }
+  .cover-rainbow { top: 22%; right: -5%; width: 65%; }
+  .cloud-west { width: 32%; top: 30%; left: -17%; }
+  .cloud-high { width: 33%; top: -5%; left: 52%; }
+  .cloud-far { width: 25%; top: 16%; right: -7%; }
+  .cloud-middle { right: 39%; width: 24%; bottom: 22%; }
+  .cloud-east { right: -11%; width: 32%; bottom: 22%; }
+  .journal-scene { width: 57%; max-width: 255px; right: -1%; bottom: 0; }
+  .journal-record { gap: 8px; padding: 10px 0 17px; }
+  .journal-child { gap: 8px; }
+  .journal-portrait { width: 39px; height: 44px; }
+  .journal-details, .journal-caption { font-size: 11px; }
+  .journal-count { font-size: 12px; }
+  .journal-count strong { font-size: 23px; }
+}
+@media print {
+  .journal-cover { --cover-margin: 6mm; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .journal-imprint { padding: 3mm 0 2mm; }
+  .journal-school img { width: 7mm; height: 7mm; }
+  .journal-spread { min-height: 42mm; }
+  .journal-titles { padding: 2mm 0 8mm; }
+  .journal-titles h1 { font-size: 35pt; }
+  .journal-scene { max-width: 58mm; right: 7%; }
+  .journal-record { padding: 2mm 0 4mm; }
+  .journal-portrait { width: 11mm; height: 12mm; }
+  .journal-name { font-size: 13pt; }
+  .journal-caption, .journal-details { font-size: 8pt; }
+}
