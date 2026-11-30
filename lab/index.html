@@ -69,6 +69,14 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
 @media(min-width:780px){.hero-card{grid-template-columns:1.05fr .95fr}}
 .hero-copy{padding:30px 28px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:600px){.hero-copy{padding:22px 18px}}
+.section-icon-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.section-icon{display:inline-block;width:30px;height:30px;vertical-align:middle;flex:none;color:#55404D;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.section-icon + span{vertical-align:middle}
+.bento-tag .section-icon,.eyebrow .section-icon,.task-badge .section-icon,.ch-pill .section-icon,.dim-bar-top .section-icon,.module-list .section-icon,.label .section-icon{width:24px;height:24px}
+.panel-h .section-icon,.module-list .section-icon,.dim-bar-top .section-icon{margin-right:5px}
+.eyebrow:has(.section-icon),.bento-tag:has(.section-icon){padding-block:2px;padding-inline-start:4px}
+.ch-pill:has(.section-icon){padding:4px 10px 4px 5px}
+@media print{.section-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .eyebrow{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--crimson-soft);color:var(--crimson);font-size:11.5px;font-weight:800;letter-spacing:.3px;margin-bottom:14px}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--crimson)}
 .hero-h1{font-size:30px;font-weight:900;line-height:1.25;color:var(--ink);letter-spacing:-.4px;margin-bottom:12px}
@@ -234,12 +242,6 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
 .brainco-rep-card{background:linear-gradient(135deg,#0B1120,#172554);color:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:740px){.brainco-rep-card{grid-template-columns:1.2fr .8fr;align-items:center}}
 
-.tri-health{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.th-box{border-radius:14px;padding:13px 10px;text-align:center;border:1.5px solid var(--line);background:#fff}
-.th-box.ok{border-color:#6EE7B7;background:#ECFDF5}
-.th-box.warn{border-color:#FCD34D;background:#FFFBEB}
-.th-lbl{font-size:11.5px;font-weight:800;color:var(--muted)}
-.th-val{font-size:13.5px;font-weight:900;color:var(--ink);margin-top:4px}
 
 .diag-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:740px){.diag-grid{grid-template-columns:1fr 1fr}}
@@ -310,9 +312,6 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
   .rep-score-pill{width:100%;justify-content:space-around}
   .rep-content{padding:14px}
   .rep-h{font-size:15px}
-  .tri-health{grid-template-columns:1fr;gap:8px}
-  .th-box{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:11px 14px}
-  .th-val{margin-top:0}
   .vip-bridge{flex-direction:column;text-align:center;padding:16px}
   .vip-bridge .qr-box{margin:0 auto}
 }
@@ -326,16 +325,174 @@ html,body{min-height:100%;font-family:"Microsoft YaHei","微软雅黑","PingFang
   .rep-wrap{box-shadow:none!important;border:1px solid #E2E8F0!important;border-radius:12px!important}
   .rep-sec,.plan-card,.diag-card,.brainco-rep-card,.vip-bridge{break-inside:avoid}
 }
+
+.health-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:18px}
+.health-intro>div{padding:18px;background:#eff9f6;border:1px solid #cae6df;border-radius:18px}
+.health-intro>div+div{background:#fff7eb;border-color:#f2dcb8}
+.health-intro h2,.health-report h3{font-size:16px;color:var(--ink);margin:0 0 6px;line-height:1.5}
+.health-intro p{font-size:13px;color:var(--ink-2)}
+.health-report h3{margin:15px 0 9px}
+.obs-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.obs-list>div{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#f8fbfa;break-inside:avoid}
+.obs-list dt{font-size:12px;color:var(--ink-2);font-weight:700}
+.obs-list dd{margin:5px 0 0;font-size:13px;font-weight:700;color:#115e59}
+.obs-list .obs-empty{font-weight:400;color:var(--muted)}
+.obs-note{overflow-wrap:anywhere;white-space:pre-line;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fffaec;color:var(--ink-2);font-size:13px}
+.obs-note ul{padding-left:1.4em}
+.obs-note li+li{margin-top:.35em}
+@media print{.rep-sec.health-report{break-inside:auto}.health-report h3{break-after:avoid}.health-report .obs-list{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<audio id="bgmAudio" src="./assets/piano.mp3" autoplay loop preload="auto" playsinline></audio>
+<audio id="bgmAudio" src="./assets/playtime.mp3" autoplay loop preload="auto" playsinline></audio>
+<svg class="section-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="mascot-smile" stroke="none">
+      <circle cx="-3.4" cy="0" r="1.1" fill="#493749"/><circle cx="3.4" cy="0" r="1.1" fill="#493749"/>
+      <path d="M-1.6 2.5 Q0 4.8 1.6 2.5" fill="none" stroke="#493749" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="-5.5" cy="2" rx="1.7" ry="1" fill="#F89191"/><ellipse cx="5.5" cy="2" rx="1.7" ry="1" fill="#F89191"/>
+    </g>
+    <symbol id="mascot-attention" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FFF3D3" stroke="none"/>
+      <path d="M18.2 6.8Q20 3.5 21.8 6.8L25.3 14l8 1.3q3.3.6.9 3l-6 5.8 1.3 8.1q.5 3.4-2.5 1.8L20 30.3l-7.1 3.7q-3 1.5-2.5-1.8l1.3-8.1-5.9-5.8q-2.4-2.4 1-3l8-1.3z" fill="#FFC75E"/>
+      <use href="#mascot-smile" transform="translate(20 20)"/>
+    </symbol>
+    <symbol id="mascot-learning" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FFF1D5" stroke="none"/>
+      <path d="M14.8 27c0-4-5.3-5.5-5.3-12a10.5 10.5 0 0 1 21 0c0 6.5-5.3 8-5.3 12z" fill="#FFD976"/>
+      <rect x="15" y="26" width="10" height="6" rx="2" fill="#8ECBC3"/><path d="M17 32q3 6 6 0" fill="#74B3AC"/>
+      <path d="m5 12 2 1M32 8l2-2M7 22l-2 1" fill="none"/><use href="#mascot-smile" transform="translate(20 16)"/>
+    </symbol>
+    <symbol id="mascot-literacy" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FCE5F1" stroke="none"/>
+      <path d="M4.7 10.7q8-3.5 15.3 1 8-4.5 15.3-1v20q-7.6-3.4-15.3 1.4-7.4-4.7-15.3-1.4z" fill="#D590C5"/>
+      <path d="M6.5 8.6q6.4-2.9 13.5 1.8 7-4.6 13.5-1.8v18.8q-6.7-2.5-13.5 1.6-6.8-4.1-13.5-1.6z" fill="#FFF1F7"/>
+      <path d="M20 11v17m-11-15 5 .7m11.8-.5 4-.7" fill="none" stroke="#BC89AB"/>
+      <use href="#mascot-smile" transform="translate(20 18)"/>
+    </symbol>
+    <symbol id="mascot-senses" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#E6F3FF" stroke="none"/>
+      <path d="m22 23 4-4 8.1 9.5q2.5 3-1.1 5.4-1.6.8-3-1z" fill="#F8BA88"/>
+      <circle cx="17" cy="16" r="11.8" fill="#87CDE0"/><circle cx="17" cy="16" r="8.9" fill="#DBF6FF"/>
+      <path d="M11 13q1-3.4 4-4" stroke="#FFF" stroke-width="2.1" fill="none"/><use href="#mascot-smile" transform="translate(17 16) scale(.8)"/>
+    </symbol>
+    <symbol id="mascot-fitness" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#DCF5EE" stroke="none"/>
+      <path d="m6.5 14 5.7 2.5 4.8-6.1q1.1-1.2 2.4.2l5.9 8.6 6.2 2.4q3.1 1.2 3.4 4.7v3H6.8q-2.5 0-2.1-2.5z" fill="#7DD0B6"/>
+      <path d="m4.8 26 10 1.6h20v2.5q-.2 1.9-2.3 1.9H7q-3.4 0-2.7-3.1z" fill="#FFF8E9"/>
+      <path d="m17.3 14.8 3.1-2.1m-.7 6 3.1-2.1" stroke="#FFF" stroke-width="2" fill="none"/>
+      <use href="#mascot-smile" transform="translate(14 21) scale(.73)"/>
+    </symbol>
+    <symbol id="mascot-health" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FFE6E3" stroke="none"/>
+      <path d="M20 33Q4.8 22.6 4.8 14.6c0-9 10.3-11.6 15.2-3.7 5.5-7.9 15.1-5.3 15.1 3.7Q35 22.4 20 33Z" fill="#F7A4A0"/>
+      <path d="M10 14q.3-3 3.5-3.6" stroke="#FFDCDA" stroke-width="2" fill="none"/>
+      <use href="#mascot-smile" transform="translate(20 18)"/>
+    </symbol>
+    <symbol id="mascot-social" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#F5E8FA" stroke="none"/>
+      <path d="M21 17h8a7.4 7.4 0 0 1 4.4 13.4l.5 4.4-5.9-3H21a7.4 7.4 0 1 1 0-14.8Z" fill="#B7D5F3"/>
+      <path d="M13 7h7a9 9 0 0 1 0 18h-6l-7 4 .8-5.6A9 9 0 0 1 13 7Z" fill="#DBB7E9"/>
+      <use href="#mascot-smile" transform="translate(16 15) scale(.86)"/>
+    </symbol>
+    <symbol id="mascot-family" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FFF0DC" stroke="none"/>
+      <path d="M9 17h22v14a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2Z" fill="#FFE1A7"/>
+      <path d="M5 17 18.6 5.7q1.4-1.1 2.8 0L35 17l-2.6 3.7L20 10.6 7.5 20.7Z" fill="#EDAB84"/>
+      <use href="#mascot-smile" transform="translate(20 22)"/>
+    </symbol>
+    <symbol id="mascot-profile" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FAEAD9" stroke="none"/>
+      <circle cx="10.1" cy="11.3" r="5.3" fill="#D99875"/><circle cx="29.9" cy="11.3" r="5.3" fill="#D99875"/>
+      <path d="M7 22a13 13 0 0 1 26 0q0 11.3-13 11.3T7 22Z" fill="#F3C398"/>
+      <ellipse cx="20" cy="24" rx="6.1" ry="4.5" fill="#FFE5C7" stroke="none"/>
+      <use href="#mascot-smile" transform="translate(20 20)"/>
+    </symbol>
+    <symbol id="mascot-report" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#E4EFFD" stroke="none"/>
+      <rect x="8" y="7" width="24" height="27" rx="3" fill="#93C4E7"/>
+      <rect x="11" y="9" width="18" height="22.5" rx="2" fill="#FAF9E9"/>
+      <rect x="15" y="5" width="10" height="5.5" rx="2.4" fill="#FDBA91"/>
+      <use href="#mascot-smile" transform="translate(20 17)"/>
+      <path d="M15 24h10m-10 3h6" fill="none" stroke="#A6B6C1"/>
+    </symbol>
+    <symbol id="mascot-plan" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#E4F3E1" stroke="none"/>
+      <path d="M20 22q.1-7 4.5-12" fill="none"/><path d="M20 15q.4-11.5 12-11-1.2 11.4-12 11Z" fill="#82C988"/>
+      <path d="M19.8 18q-9.5.5-11-8.5Q19.3 9 19.8 18Z" fill="#A5D68E"/>
+      <path d="m10.2 22.8 2.5 9q.5 1.5 2 1.5h10.6q1.5 0 2-1.5l2.5-9Z" fill="#F2B58C"/><rect x="8.5" y="19.5" width="23" height="4.6" rx="1.7" fill="#F5C69E"/>
+      <use href="#mascot-smile" transform="translate(20 26.5) scale(.65)"/>
+    </symbol>
+    <symbol id="mascot-brainco" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#DFEFF6" stroke="none"/>
+      <path d="M20 7v5"/><circle cx="20" cy="6" r="2.5" fill="#F8C57B"/>
+      <rect x="5" y="17" width="5" height="9" rx="2" fill="#8EC6DA"/><rect x="30" y="17" width="5" height="9" rx="2" fill="#8EC6DA"/>
+      <rect x="8" y="12" width="24" height="19" rx="6" fill="#B2E3E8"/><rect x="11" y="15.5" width="18" height="11.5" rx="4" fill="#E8F7F9"/>
+      <use href="#mascot-smile" transform="translate(20 20) scale(.84)"/>
+    </symbol>
+    <symbol id="mascot-sleep" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#E8E7FE" stroke="none"/>
+      <path d="M24 6a14.2 14.2 0 1 0 9 20Q17 29.4 16.6 16.4q.1-6.8 7.4-10.4Z" fill="#FFE09A"/>
+      <path d="M9.7 21q1.5 2.5 3 0m4 1q1.4 2.4 3 0" fill="none"/>
+      <path d="m27 9 .9 2.6 2.8.9-2.8.9-.9 2.8-.9-2.8-2.6-.9 2.6-.9Z" fill="#B3ACEE" stroke="none"/>
+    </symbol>
+    <symbol id="mascot-energy" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FFF1CA" stroke="none"/>
+      <path d="M20 4v3m0 26v3M4 20h3m26 0h3M8.5 8.5l2 2m19 19 2 2m0-23-2 2m-19 19-2 2" stroke="#D3943C" stroke-width="2" fill="none"/>
+      <circle cx="20" cy="20" r="10.6" fill="#FFD772"/><use href="#mascot-smile" transform="translate(20 19)"/>
+    </symbol>
+    <symbol id="mascot-meals" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FEEBD9" stroke="none"/>
+      <path d="m23 15 8-10M27 16l8-9" stroke="#B47C59" stroke-width="2" fill="none"/>
+      <path d="M6.5 19q-1-5.2 4-6.4 1.3-5 5.6-3.5 3.1-4.6 6.9-.8 4.4-1.1 5.6 3.6Q34 13 32.2 19Z" fill="#FFF8EB"/>
+      <path d="M5 18.3h30Q33 31.8 20 32 7 31.8 5 18.3Z" fill="#9ED4C0"/>
+      <use href="#mascot-smile" transform="translate(20 23) scale(.8)"/>
+    </symbol>
+    <symbol id="mascot-ball" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FFEBD9" stroke="none"/>
+      <circle cx="20" cy="20" r="13" fill="#F6B287"/>
+      <path d="M7.2 17.5q10-1 14-10.3M19.5 33q2-8.7 12.9-14.4M10.2 28.2q9-7.4 19.5-16.4" stroke="#CF8C64" fill="none"/>
+      <use href="#mascot-smile" transform="translate(20 18.8) scale(.95)"/>
+    </symbol>
+    <symbol id="mascot-vision" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#E2F4F6" stroke="none"/>
+      <path d="M4 20q7.6-10.8 16-10.8T36 20Q28.4 30.8 20 30.8T4 20Z" fill="#FFFAEF"/>
+      <circle cx="20" cy="20" r="8" fill="#8DD0CC"/><circle cx="20" cy="20" r="3.4" fill="#4C6165"/><circle cx="21.5" cy="18.4" r="1.5" fill="#FFF" stroke="none"/>
+    </symbol>
+    <symbol id="mascot-rope" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#FDE9E6" stroke="none"/>
+      <path d="M11.2 24.5C1.8 5.4 17.2 3.4 24 7c8.6 4.8 11.2 17.2 4.6 19.8" stroke="#B586AA" stroke-width="3" fill="none"/>
+      <rect x="9" y="21" width="5" height="12" rx="2" transform="rotate(-24 11.5 24)" fill="#86CBB2"/>
+      <rect x="25" y="23" width="5" height="10" rx="2" transform="rotate(24 27.5 25)" fill="#F4B779"/>
+      <use href="#mascot-smile" transform="translate(19.5 18.7) scale(.85)"/>
+    </symbol>
+    <symbol id="mascot-balance" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#E7F3F2" stroke="none"/>
+      <path d="m20 23-6 9.5q-1 1.5 1 1.5h10q2 0 1-1.5Z" fill="#F7CA7C"/>
+      <rect x="4" y="21" width="32" height="4.2" rx="2" fill="#A2CCBC"/>
+      <rect x="7" y="13.3" width="8" height="7.7" rx="2" fill="#F4B4A3"/><circle cx="28" cy="16.9" r="4.1" fill="#A4CAE8"/>
+    </symbol>
+  </defs>
+</svg>
+
 <div id="app"></div>
 <script>
 const LOGO_SRC     = "./assets/logo.webp";
 const HERO_SRC     = "./assets/hero.webp";
 const BRAINCO_SRC  = "./assets/brainco.webp";
 const HANDBOOK_SRC = "./assets/handbook.webp";
+
+const CHAPTER_ICON_KEYS = ['attention','learning','literacy','fitness','social','brainco'];
+const RELATED_ICON_KEYS = {
+  brain:'attention', cognitive:'learning', sensory:'senses', physical:'fitness', habit:'family',
+  outdoor:'plan', comfort:'health', posture:'profile', weight:'meals',
+  coordination:'ball', jumpLanding:'fitness', agility:'rope', pacing:'energy'
+};
+
+function sectionIcon(key){
+  const motif = RELATED_ICON_KEYS[key] || key;
+  return `<svg class="section-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#mascot-${motif}"></use></svg>`;
+}
 
 const IC = {
   spark: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>`,
@@ -394,7 +551,7 @@ const ANXIETY_LIST = [
   {id:'write',   label:'写字慢 / 握笔累 / 手眼协调弱', reply:'控笔吃力多源于手部小肌肉群发育未充分，建议入学前多做剪纸、夹豆子、捏彩泥及控笔连线游戏，每周搭配 2 次拍球训练提升手眼协同。'},
   {id:'social',  label:'性格偏内向 / 怕生 / 分离焦虑', reply:'切忌贴“胆小”标签或当众催促打招呼，建议入学前多安排 2—3 人小范围同伴合作游戏，并参加厚德外校“提前认识一年级班主任”校园体验，提前建立安全感。'},
   {id:'habit',   label:'磨蹭拖拉 / 缺乏时间与规则感', reply:'用可视化沙漏或计时器代替口头反复催促，把“睡前整理书包、按时洗漱”拆成 3 步打卡清单，坚持 21 天即可建立稳定节律。'},
-  {id:'health',  label:'担心近视 / 驼背趴桌 / 挑食体弱', reply:'保证每天不少于 40 分钟户外自然光照保护远视储备；配备贴合身高的课桌椅纠正含胸习惯；结合跳绳与均衡奶蛋摄入夯实一整天上课的体能底座。'},
+  {id:'health',  label:'想关注用眼、坐姿、饮食或运动', reply:'可以选一个日常场景开始记录。例如，孩子看绘本时会不会常把书凑近，玩球时喜欢接球还是拍球。下次和老师交流时，带上具体观察。如果孩子反复说看不清或活动时不舒服，可以和儿科或儿童保健医生讨论。'},
   {id:'memory',  label:'听指令记不住 / 表达缺乏条理', reply:'日常多玩“三步复合指令”小游戏（如先放水杯、再拿绘本、最后坐好），并在亲子阅读后请孩子用“先…然后…最后…”复述故事。'},
   {id:'family',  label:'辅导易发火 / 隔代育儿标准不一', reply:'家庭成员先在孩子不在场时统一作息与奖惩边界；陪伴练习时坚持“先肯定具体进步、再温和示范方法”，避免因情绪对抗消耗孩子的学习内驱力。'}
 ];
@@ -404,7 +561,7 @@ let MEM_STATE = {
   editing: false,
   child: { name:'', age:'6岁', sex:'女', school:'', phone:'', avatarId:'tech_kid', photoData:'', enableBrainCo:true, anxieties:['focus','health'], anxietyNote:'' },
   step: 0,
-  scores: { brain:0, cognitive:0, literacy:0, sensory:0, physical:0, social:0, habit:0 },
+  scores: { brain:0, cognitive:0, literacy:0, sensory:0, physical:null, social:0, habit:0 },
   ans: {
     // Module 1: Focus & Executive Function (6 items)
     f_vis: null, f_stroop: null, f_cancel: null, f_digit: null, f_cpt: null, f_match: null,
@@ -412,9 +569,10 @@ let MEM_STATE = {
     w1:null, w2:null, w3:null, w4:null, w5:null, w6:null,
     // Module 3: Literacy (5) + Sensory (4) = 9 items
     l1:null, l2:null, l3:null, l4:null, l5:null, s1:null, s2:null, s3:null, s4:null,
-    // Module 4: Physical (3) + Three-Smalls & Lifestyle (4)
-    rope: 48, ball: 28, balance: '平稳走完不摇晃',
-    vision: '正常清晰', posture: '写画偶有含胸', weight: '标准匀称', sleep: '21:00-21:30',
+    // Module 4: Physical observations (7) and family-reported routines (4).
+    rope: null, ball: null, balance: '',
+    coordination: '', jumpLanding: '', agility: '', pacing: '',
+    vision: '', posture: '', weight: '', sleep: '',
     // Module 5: Social (3) + Observation (2) + Habit & Family (4)
     sc1:null, sc2:null, sc3:null,
     obs_sep: 85, obs_emo: 82,
@@ -431,7 +589,7 @@ function avatarHTML(c){
   return a.svg;
 }
 
-/* Real Copyright-Free Classical Piano & Violin Background Music (<audio> MP3) */
+/* Original G-major marimba and nylon-string guitar loop. */
 const bgmEl = document.getElementById('bgmAudio');
 bgmEl.volume = 0.45;
 let userMuted = false;
@@ -457,7 +615,7 @@ function updateMusicBtn(){
   const playing = !bgmEl.paused && !bgmEl.error;
   button.classList.toggle('active', playing);
   button.setAttribute('aria-pressed', String(playing));
-  button.querySelector('.music-label').textContent = playing ? '纯钢琴 · 开' : '开启背景音乐';
+  button.querySelector('.music-label').textContent = playing ? '背景音乐 · 开' : '开启背景音乐';
 }
 ['playing','pause','error'].forEach(event => bgmEl.addEventListener(event, updateMusicBtn));
 ['pointerup','click','keydown'].forEach(event => {
@@ -537,7 +695,15 @@ function toast(msg){
 
 let eegAnimId=null;
 function stopEEGAnim(){ if(eegAnimId){ cancelAnimationFrame(eegAnimId); eegAnimId=null; } }
-function go(v){ stopEEGAnim(); MEM_STATE.view=v; window.scrollTo(0,0); render(); }
+let stateBeforeDemo = null;
+function go(v){
+  stopEEGAnim();
+  if(v === 'landing' && stateBeforeDemo){
+    MEM_STATE = stateBeforeDemo;
+    stateBeforeDemo = null;
+  }
+  MEM_STATE.view=v; window.scrollTo(0,0); render();
+}
 
 function renderTopbar(){
   const v=MEM_STATE.view;
@@ -551,7 +717,7 @@ function renderTopbar(){
     </div>
     <div class="nav-steps">
       <span class="nav-step ${v==='setup'?'active':''}">01 建档与选配</span>
-      <span class="nav-step ${v==='studio'?'active':''}">02 七维测评（30项）</span>
+      <span class="nav-step ${v==='studio'?'active':''}">02 七维测评</span>
       <span class="nav-step ${v==='report'?'active':''}">03 定制报告</span>
     </div>
     <div class="top-ctrl">
@@ -577,9 +743,9 @@ function viewLanding(){
   return `<div class="page">
     <section class="hero-card">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span>2026 幼小衔接全维度科学测评系统</div>
+        <div class="eyebrow">${sectionIcon('plan')}2026 幼小衔接全维度科学测评系统</div>
         <h1 class="hero-h1">入学前黄金 6 个月<br><span class="grad">用科学数据看清孩子的成长起跑线</span></h1>
-        <p class="hero-desc">超越盲目刷题的传统焦虑，综合<strong>哈佛儿童发展中心执行功能框架、清华大学积极心理学、北师大与华师大幼小衔接研究</strong>及 <strong>BrainCo 强脑科技非侵入式脑电技术</strong>，通过 30 项系统化评估，为每位幼儿交付专属《入学前 6 个月成长指导手册》。</p>
+        <p class="hero-desc">超越盲目刷题的传统焦虑，综合<strong>哈佛儿童发展中心执行功能框架、清华大学积极心理学、北师大与华师大幼小衔接研究</strong>及 <strong>BrainCo 强脑科技非侵入式脑电技术</strong>，结合课堂任务、体能游戏和家庭观察，为每位幼儿交付专属《入学前 6 个月成长指导手册》。</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="startMusic();go('setup')">立即建档开启测评 ${IC.arrow}</button>
           <button class="btn btn-soft" onclick="loadFlagshipDemo()">${IC.spark} 一键预览定制报告样例</button>
@@ -589,7 +755,7 @@ function viewLanding(){
         <img fetchpriority="high" src="${HERO_SRC}" alt="厚德儿童成长数字实验室">
         <div class="hero-float-tag">
           <div>
-            <div class="ft-l">7 大评估维度 · 30 项专业采集指标</div>
+            <div class="ft-l">7 大评估维度 · 学能与体能观察</div>
             <div class="ft-s">支持学生照片定制 · 强脑脑电选配 · 高清手册打印排版</div>
           </div>
           <span class="ft-badge">约 15 分钟</span>
@@ -597,11 +763,15 @@ function viewLanding(){
       </div>
     </section>
 
+    <section class="health-intro" aria-label="健康与体能观察">
+      <div><h2>${sectionIcon('health')} 孩子这一周过得怎么样？</h2><p>从入睡难不难、白天有没有精神，到吃饭和户外玩耍，请家长记录孩子平时的样子。</p></div>
+      <div><h2>${sectionIcon('fitness')} 孩子在游戏里怎么动？</h2><p>老师观察拍球、单脚站立、双脚跳和绕标折返，记录孩子能自己完成的动作，以及哪一步需要搭把手。</p></div>
+    </section>
     <section class="bento">
       <div class="bento-card bento-dark">
         <div>
           <img loading="lazy" decoding="async" class="bento-img" src="${BRAINCO_SRC}" alt="强脑科技非侵入式脑电专注力测评">
-          <span class="bento-tag tag-cyan">${IC.brain} 选配专项 · 家长高度关注</span>
+          <span class="bento-tag tag-cyan">${sectionIcon('brainco')} 选配专项 · 家长高度关注</span>
           <h2 class="bento-h">BrainCo 强脑科技 · 头戴式非侵入脑电专注力测评</h2>
           <p class="bento-p">源自哈佛大学创新实验室背景的非侵入式轻便头环，安全无创采集前额叶 α/β 脑电信号，直观输出专注度指数与 40 分钟课堂续航力评估，用客观数据回应家长最关心的专注力问题。</p>
         </div>
@@ -609,15 +779,15 @@ function viewLanding(){
       <div class="bento-card">
         <div>
           <img loading="lazy" decoding="async" class="bento-img" src="${HANDBOOK_SRC}" alt="低边际成本定制成长手册">
-          <span class="bento-tag tag-amber">AI 定制内容 · 精装纸质手册</span>
+          <span class="bento-tag tag-amber">${sectionIcon('report')} AI 定制内容 · 精装纸质手册</span>
           <h2 class="bento-h">一人一册 · 低成本交付高端专业质感</h2>
-          <p class="bento-p">系统自动汇总 30 项测评记录并生成针对性 6 个月亲子实操计划，通过统一高定版式一键输出高清彩印手册，以极低单册制作成本，在家长心中建立深厚的专业信赖。</p>
+          <p class="bento-p">系统自动汇总各项测评记录并生成针对性 6 个月亲子实操计划，通过统一高定版式一键输出高清彩印手册，以极低单册制作成本，在家长心中建立深厚的专业信赖。</p>
         </div>
       </div>
     </section>
 
     <section class="bento-card" style="margin-bottom:18px">
-      <span class="bento-tag tag-blue">多学科权威学术支撑</span>
+      <span class="bento-tag tag-blue">${sectionIcon('learning')} 多学科权威学术支撑</span>
       <h2 class="bento-h">五大权威体系联合支撑，科学护航幼小衔接</h2>
       <div class="auth-grid">
         <div class="auth-pill"><div class="ap-k">哈佛儿童发展中心</div><div class="ap-v">执行功能三大核心（工作记忆·认知灵活·自控）</div></div>
@@ -631,7 +801,7 @@ function viewLanding(){
       <div class="qr-left">
         <div class="qr-box"><img loading="lazy" src="./assets/share.png" alt="扫码打开测评首页"></div>
         <div>
-          <div style="font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:4px">微信扫码 · 填写幼儿档案与家庭问卷</div>
+          <div style="font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:4px">${sectionIcon('family')} 微信扫码 · 填写幼儿档案与家庭问卷</div>
           <div style="font-size:12.5px;color:var(--muted);line-height:1.6">合作幼儿园家长扫码即可完成建档并预约现场测评，测评结束后免费领取专属电子报告与纸质定制手册。</div>
         </div>
       </div>
@@ -646,13 +816,54 @@ function copyLink(){
   else toast('请复制当前浏览器地址栏');
 }
 
+const FAMILY_HEALTH_ITEMS = [
+  {key:'sleep', label:'晚上入睡', options:['通常容易入睡','有时需要较久才能入睡','经常需要较久才能入睡'], tip:'连续几天记录上床和入睡的大致时间，看看哪种睡前安排更合适。'},
+  {key:'energy', label:'白天的精神', options:['大部分时间有精神','偶尔容易困倦','常常困倦或想休息'], tip:'留意孩子在哪个时段容易累，在那之前安排一次安静休息。'},
+  {key:'meals', label:'日常进餐', options:['大多能按时进餐','有时跳过正餐','经常跳过正餐'], tip:'记下孩子容易错过的是哪一餐，再一起商量合适的用餐时间。'},
+  {key:'outdoor', label:'过去一周户外活动', options:['有 5–7 天','有 3–4 天','有 1–2 天','这一周没有'], tip:'让孩子挑一种喜欢的户外活动，和家人约好方便出门的时间。'},
+  {key:'comfort', label:'玩耍或上课时身体不舒服', options:['没有听孩子提起','提过，但能继续活动','曾因不舒服暂停活动'], tip:'记下孩子自己的描述、发生时间和当时在做什么，便于和老师沟通。'}
+];
+
+function renderFamilyHealthForm(c){
+  const observations = c.familyHealth ?? {};
+  return `<section class="panel" aria-labelledby="family-health-heading">
+    <h2 class="panel-h" id="family-health-heading">${sectionIcon('health')} 家庭健康观察（选填）</h2>
+    <p class="panel-s">回想过去一周孩子在家的情况，选择符合的描述。不确定的项目可以留空。</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));column-gap:12px">
+      ${FAMILY_HEALTH_ITEMS.map(item=>`<div class="field">
+        <label class="label" for="family-health-${item.key}">${sectionIcon(item.key)} ${esc(item.label)}</label>
+        <select class="input" id="family-health-${item.key}" data-family-health="${item.key}">
+          <option value="">暂不填写</option>
+          ${item.options.map(value=>`<option value="${esc(value)}"${observations[item.key]===value?' selected':''}>${esc(value)}</option>`).join('')}
+        </select>
+      </div>`).join('')}
+    </div>
+    <label class="label" for="family-health-note">希望老师留意的情况（选填）</label>
+    <textarea class="input" id="family-health-note" rows="2" maxlength="200" placeholder="例如食物过敏、活动时需要的照顾，或孩子最近提到的不适">${esc(c.healthNote || '')}</textarea>
+  </section>`;
+}
+
+document.addEventListener('change', event => {
+  const input = event.target;
+  if(!(input instanceof HTMLSelectElement) || !input.hasAttribute('data-family-health')) return;
+  const item = FAMILY_HEALTH_ITEMS.find(item => item.key === input.dataset.familyHealth);
+  if(!item) return;
+  const child = MEM_STATE.child;
+  child.familyHealth ??= {};
+  if(item.options.includes(input.value)) child.familyHealth[item.key] = input.value;
+  else delete child.familyHealth[item.key];
+});
+document.addEventListener('input', event => {
+  if(event.target.id === 'family-health-note') MEM_STATE.child.healthNote = event.target.value;
+});
+
 function viewSetup(){
   const c=MEM_STATE.child;
   return `<div class="page">
     <div style="margin-bottom:14px"><button class="pill-btn" onclick="go('landing')">← 返回首页</button></div>
     <div class="split-2">
       <div class="panel">
-        <h2 class="panel-h">建立幼儿专属成长档案</h2>
+        <h2 class="panel-h">${sectionIcon('profile')} 建立幼儿专属成长档案</h2>
         <p class="panel-s">上传孩子照片或选定定制形象，报告封面将自动呈现私人专属档案样式</p>
         <div class="portrait-bar">
           <div class="portrait-circle">${avatarHTML(c)}</div>
@@ -670,7 +881,7 @@ function viewSetup(){
         <div class="field"><label class="label">性别</label><div class="seg">${['男','女'].map(v=>`<button class="${c.sex===v?'sel':''}" onclick="MEM_STATE.child.sex='${v}';render()">${v}</button>`).join('')}</div></div>
         <div class="field"><label class="label">所在幼儿园与班级</label><input class="input" placeholder="例如：金字塔幼儿园大一班" value="${esc(c.school)}" oninput="MEM_STATE.child.school=this.value"></div>
         <div class="field" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
-          <label class="label" style="color:var(--crimson)">家长最想重点解决的幼小衔接困扰（可多选，报告将为您 1 对 1 专项回应）</label>
+          <label class="label" style="color:var(--crimson)">${sectionIcon('family')} 家长最想重点解决的幼小衔接困扰（可多选，报告将为您 1 对 1 专项回应）</label>
           <div class="anx-grid">
             ${ANXIETY_LIST.map(it=>{
               const on = (c.anxieties||[]).includes(it.id);
@@ -682,13 +893,14 @@ function viewSetup(){
       </div>
 
       <div style="display:flex;flex-direction:column;gap:16px">
+        ${renderFamilyHealthForm(c)}
         <div class="brainco-opt ${c.enableBrainCo?'on':''}" onclick="MEM_STATE.child.enableBrainCo=!MEM_STATE.child.enableBrainCo;render()">
           <img src="${BRAINCO_SRC}" alt="强脑科技脑电专注力选配模块">
           <div class="brainco-opt-bd">
             <div class="switch-row">
               <div>
                 <div style="font-size:11px;font-weight:800;color:#67E8F9;letter-spacing:.4px">OPTIONAL SPECIAL MODULE</div>
-                <div style="font-size:16px;font-weight:900;margin-top:2px">强脑科技 · 头戴式脑电专注力测评（选配）</div>
+                <div style="font-size:16px;font-weight:900;margin-top:2px">${sectionIcon('brainco')} 强脑科技 · 头戴式脑电专注力测评（选配）</div>
               </div>
               <div class="switch-track"><div class="switch-thumb"></div></div>
             </div>
@@ -697,14 +909,14 @@ function viewSetup(){
         </div>
 
         <div class="panel">
-          <div style="font-size:14px;font-weight:900;margin-bottom:8px">完整测评模块清单（共 30 项系统采集）</div>
-          <div style="display:grid;gap:6px;font-size:12.5px;color:var(--ink-2);margin-bottom:16px">
-            <div>01 · 执行功能与专注力交互挑战（6 项：搜索/Stroop/划消/广度/CPT/匹配）</div>
-            <div>02 · 韦氏 WPPSI 智力与学习力（6 项：常识/词汇/算术/补全/类同/理解）</div>
-            <div>03 · 识字认字、数感与五感手眼协调（9 项：识字/拼音/英语/视听/控笔）</div>
-            <div>04 · 体适能与“三小”健康体态筛查（7 项：跳绳/拍球/平衡/视力/脊柱/体重）</div>
-            <div>05 · 心理社交、分离焦虑与家庭相处模式（9 项：情景/观察/家庭生态）</div>
-            ${c.enableBrainCo?`<div style="color:var(--cobalt);font-weight:800">06 · [已选配] BrainCo 强脑科技头戴式脑电专注力实测</div>`:''}
+          <div style="font-size:14px;font-weight:900;margin-bottom:8px">${sectionIcon('report')} 测评模块</div>
+          <div class="module-list" style="display:grid;gap:6px;font-size:12.5px;color:var(--ink-2);margin-bottom:16px">
+            <div>${sectionIcon('attention')} 01 · 执行功能与专注力交互挑战（6 项：搜索/Stroop/划消/广度/CPT/匹配）</div>
+            <div>${sectionIcon('learning')} 02 · 韦氏 WPPSI 智力与学习力（6 项：常识/词汇/算术/补全/类同/理解）</div>
+            <div>${sectionIcon('literacy')} 03 · 识字认字、数感与五感手眼协调（9 项：识字/拼音/英语/视听/控笔）</div>
+            <div>${sectionIcon('fitness')} 04 · 体适能和生活习惯（7 项现场动作观察、4 项家庭生活记录）</div>
+            <div>${sectionIcon('social')} 05 · 心理社交、分离焦虑与家庭相处模式（9 项：情景/观察/家庭生态）</div>
+            ${c.enableBrainCo?`<div style="color:var(--cobalt);font-weight:800">${sectionIcon('brainco')} 06 · [已选配] BrainCo 强脑科技头戴式脑电专注力实测</div>`:''}
           </div>
           <button class="btn btn-primary btn-full" onclick="enterStudio()">开始系统测评 ${IC.arrow}</button>
         </div>
@@ -743,7 +955,7 @@ function enterStudio(){
 
 const CHAPTERS=[
   {id:0,name:'01 专注力(6项)'},{id:1,name:'02 学习力WPPSI(6项)'},{id:2,name:'03 识字与五感(9项)'},
-  {id:3,name:'04 体适能与三小(7项)'},{id:4,name:'05 社交与家庭(9项)'},{id:5,name:'06 强脑脑电(选配)'}
+  {id:3,name:'04 运动与生活习惯(11项)'},{id:4,name:'05 社交与家庭(9项)'},{id:5,name:'06 强脑脑电(选配)'}
 ];
 
 function renderChoiceQ(item, valKey, isSingle){
@@ -757,6 +969,32 @@ function renderChoiceQ(item, valKey, isSingle){
       ${item.opts.map((o,i)=>`<button class="choice-btn ${cur===i?'sel':''}" onclick="MEM_STATE.ans.${valKey}=${i};render()"><span class="choice-k">${['A','B','C','D'][i]}</span>${esc(o)}</button>`).join('')}
     </div>
   </div>`;
+}
+
+const FITNESS_ITEMS = [
+  {key:'coordination', label:'手脚交替协调', options:['能连续左右交替','跟着口令能交替','需要逐步示范'], tip:'一起原地踏步，用右手轻碰左膝，再用左手轻碰右膝，左右交替四次。'},
+  {key:'jumpLanding', label:'双脚起跳与落地', options:['双脚起跳后站稳','落地后迈步站稳','扶着老师的手完成'], tip:'在平地贴一条线，请孩子双脚一起轻轻跳过线，观察落地时怎样站稳。'},
+  {key:'agility', label:'绕标折返', options:['能连续绕标折返','听到提示后找到方向','跟着老师绕标折返'], tip:'相隔几步放两个标志物，请孩子用舒服的速度绕过标志物再返回。'},
+  {key:'pacing', label:'活动节奏与休息', options:['能自主调节快慢','提醒后会放慢速度','中途选择停下休息'], tip:'一起绕场地走两分钟，允许随时放慢或停下，观察孩子怎样调整自己的节奏。'}
+];
+
+function fitnessChoice(key, label, options, tip = ''){
+  const current = MEM_STATE.ans[key] || '';
+  const buttons = options.map(option => `<button type="button" class="${current===option?'sel':''}" aria-pressed="${current===option}" onclick="MEM_STATE.ans.${key}=this.getAttribute('aria-pressed')==='true'?'':this.textContent;render()">${esc(option)}</button>`).join('');
+  const previous = current && !options.includes(current) ? `<p class="panel-s">原记录：${esc(current)} <button type="button" class="pill-btn" onclick="MEM_STATE.ans.${key}='';render()">清除记录</button></p>` : '';
+  return `<div class="field" role="group" aria-labelledby="label-${key}"><div id="label-${key}" class="label">${esc(label)}</div>${tip?`<p class="panel-s">${esc(tip)}</p>`:''}<div class="seg">${buttons}</div>${previous}</div>`;
+}
+
+function fitnessCount(key, label){
+  return `<div class="field"><label class="label" for="fitness-${key}">${label}</label><input class="input" id="fitness-${key}" data-key="${key}" type="number" inputmode="numeric" min="0" step="1" placeholder="未测可留空" value="${esc(MEM_STATE.ans[key] ?? '')}" aria-describedby="error-${key}" oninput="recordFitnessCount(this)"><small id="error-${key}" hidden>请输入 0 或正整数。</small></div>`;
+}
+
+function recordFitnessCount(input){
+  const key = input.dataset.key;
+  const valid = input.validity.valid && (input.value === '' || Number.isSafeInteger(input.valueAsNumber));
+  MEM_STATE.ans[key] = valid && input.value !== '' ? input.valueAsNumber : null;
+  input.setAttribute('aria-invalid', String(!valid));
+  document.getElementById('error-' + key).hidden = valid;
 }
 
 function viewStudio(){
@@ -773,7 +1011,7 @@ function viewStudio(){
     ];
     const stars=[1,0,1,0,1,1,0,1,0,0,1,0]; // 6 solid stars
     card=`<div class="task-card">
-      <div class="task-head"><span class="task-badge">模块 01 · 执行功能与专注力全维交互（6 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">视觉搜索 · Stroop · 划消 · 广度 · CPT · 匹配</span></div>
+      <div class="task-head"><span class="task-badge">${sectionIcon('attention')} 模块 01 · 执行功能与专注力全维交互（6 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">视觉搜索 · Stroop · 划消 · 广度 · CPT · 匹配</span></div>
 
       <div class="q-block">
         <div class="q-title"><div><span class="q-subtag">1. 视觉搜索</span>点击下方矩阵中形状和颜色唯一不同的图形</div><button class="pill-btn" style="height:28px;padding:0 10px;font-size:11px" onclick="speak('请点击下面矩阵中形状和颜色唯一不同的图形')">${IC.volume} 读题</button></div>
@@ -816,33 +1054,38 @@ function viewStudio(){
     </div>`;
   } else if(st===1){
     card=`<div class="task-card">
-      <div class="task-head"><span class="task-badge">模块 02 · 韦氏 WPPSI 智力与学习力（6 项代表题）</span><span style="font-size:12px;color:var(--muted);font-weight:700">常识 · 词汇 · 算术 · 补全 · 类同 · 理解</span></div>
+      <div class="task-head"><span class="task-badge">${sectionIcon('learning')} 模块 02 · 韦氏 WPPSI 智力与学习力（6 项代表题）</span><span style="font-size:12px;color:var(--muted);font-weight:700">常识 · 词汇 · 算术 · 补全 · 类同 · 理解</span></div>
       ${WPPSI_QS.map(q=>renderChoiceQ(q, q.id, false)).join('')}
     </div>`;
   } else if(st===2){
     card=`<div class="task-card">
-      <div class="task-head"><span class="task-badge">模块 03 · 识字数感与五感手眼协调（9 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">识字拼音英语 5 项 + 五感手眼 4 项</span></div>
+      <div class="task-head"><span class="task-badge">${sectionIcon('literacy')} 模块 03 · 识字数感与五感手眼协调（9 项）</span><span style="font-size:12px;color:var(--muted);font-weight:700">识字拼音英语 5 项 + 五感手眼 4 项</span></div>
       ${LIT_QS.map(q=>renderChoiceQ(q, q.id, false)).join('')}
       ${SENS_QS.map(q=>renderChoiceQ(q, q.id, q.id==='s4')).join('')}
     </div>`;
   } else if(st===3){
     card=`<div class="task-card">
-      <div class="task-head"><span class="task-badge">模块 04 · 国家幼儿体适能与“三小”健康体态筛查（7 项）</span></div>
+      <div class="task-head"><span class="task-badge">${sectionIcon('fitness')} 模块 04 · 体适能观察与生活习惯（11 项）</span></div>
       <div class="q-block">
-        <div class="field"><label class="label">1. 1 分钟跳绳实测个数（5-6岁优秀参考 ≥60个，良好 40-59个）</label><div class="range-row"><input type="range" min="0" max="120" value="${a.rope}" oninput="MEM_STATE.ans.rope=Number(this.value);render()"><span class="range-val">${a.rope} 个</span></div></div>
-        <div class="field"><label class="label">2. 30 秒原地拍球实测个数（手眼节奏协调，优秀参考 ≥35个）</label><div class="range-row"><input type="range" min="0" max="80" value="${a.ball}" oninput="MEM_STATE.ans.ball=Number(this.value);render()"><span class="range-val">${a.ball} 个</span></div></div>
-        <div class="field" style="margin-bottom:0"><label class="label">3. 走平衡木 / 单脚站立 10 秒核心平衡表现</label><div class="seg">${['平稳走完不摇晃','偶有轻微晃动','明显失衡需扶助'].map(v=>`<button class="${a.balance===v?'sel':''}" onclick="MEM_STATE.ans.balance='${v}';render()">${v}</button>`).join('')}</div></div>
+        <h3 class="q-title">现场教师记录 · 动作与体能</h3>
+        <p class="panel-s">记录孩子当天实际完成的动作。未测项目可以留空，已选的观察项再点一次即可取消。</p>
+        ${fitnessCount('rope','1. 1 分钟跳绳（个）')}
+        ${fitnessCount('ball','2. 30 秒原地拍球（次）')}
+        ${fitnessChoice('balance','3. 单脚站立',['独立保持至计时结束','中途点地后继续','借助支撑完成'],'选择一只脚在平整地面站立，观察 10 秒，老师在旁照看。')}
+        ${FITNESS_ITEMS.map((item, i) => fitnessChoice(item.key, (i+4)+'. '+item.label, item.options, item.tip)).join('')}
       </div>
       <div class="q-block">
-        <div class="field"><label class="label">4. 视力与用眼习惯筛查（小眼镜风险）</label><div class="seg">${['正常清晰','轻度揉眼疲劳','疑似假性近视/眯眼','已配镜'].map(v=>`<button class="${a.vision===v?'sel':''}" onclick="MEM_STATE.ans.vision='${v}';render()">${v}</button>`).join('')}</div></div>
-        <div class="field"><label class="label">5. 脊柱与坐姿体态筛查（小驼背风险）</label><div class="seg">${['体态端正','写画偶有含胸趴桌','明显高低肩或驼背'].map(v=>`<button class="${a.posture===v?'sel':''}" onclick="MEM_STATE.ans.posture='${v}';render()">${v}</button>`).join('')}</div></div>
-        <div class="field"><label class="label">6. 体重与营养摄入筛查（小胖墩/偏瘦及奶量）</label><div class="seg">${['标准匀称','偏胖爱甜食','偏瘦挑食奶量少'].map(v=>`<button class="${a.weight===v?'sel':''}" onclick="MEM_STATE.ans.weight='${v}';render()">${v}</button>`).join('')}</div></div>
-        <div class="field" style="margin-bottom:0"><label class="label">7. 晚间常规入睡时间（作息规律筛查）</label><div class="seg">${['21:00前','21:00-21:30','21:30-22:00','22:00以后'].map(v=>`<button class="${a.sleep===v?'sel':''}" onclick="MEM_STATE.ans.sleep='${v}';render()">${v}</button>`).join('')}</div></div>
+        <h3 class="q-title">家长填写 · 近一周的生活习惯</h3>
+        <p class="panel-s">选择家中常见的情况，记不清或没有观察到的项目可留空。</p>
+        ${fitnessChoice('vision','8. 阅读或画画时的用眼表现',['能舒适地看书或画画','近距离活动后偶尔揉眼','常眯眼或把书凑近'])}
+        ${fitnessChoice('posture','9. 阅读或画画时的坐姿',['会自主调整坐姿','提醒后会调整坐姿','常把身体靠在桌面上'])}
+        ${fitnessChoice('weight','10. 日常饮食多样性',['经常吃到多种食物','愿意尝试少量新食物','近期主要吃几种熟悉食物'])}
+        ${fitnessChoice('sleep','11. 平时晚上入睡时间',['21:00前','21:00-21:30','21:30-22:00','22:00以后','每天时间不同'])}
       </div>
     </div>`;
   } else if(st===4){
     card=`<div class="task-card">
-      <div class="task-head"><span class="task-badge">模块 05 · 心理社交、习惯养成与家庭生态（9 项）</span></div>
+      <div class="task-head"><span class="task-badge">${sectionIcon('social')} 模块 05 · 心理社交、习惯养成与家庭生态（9 项）</span></div>
       ${SOC_QS.map(q=>renderChoiceQ(q, q.id, true)).join('')}
       <div class="q-block">
         <div style="font-size:13px;font-weight:900;color:var(--crimson);margin-bottom:10px">现场老师微场景自然观察（合作搭积木 / 新同学到来）</div>
@@ -862,7 +1105,7 @@ function viewStudio(){
     card=`<div class="eeg-lab">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div>
-          <span class="bento-tag tag-cyan">${IC.brain} BrainCo 强脑科技 · 选配专项模块</span>
+          <span class="bento-tag tag-cyan">${sectionIcon('brainco')} BrainCo 强脑科技 · 选配专项模块</span>
           <h2 style="font-size:20px;font-weight:900">头戴式非侵入脑电专注力实验室</h2>
         </div>
         <button class="btn btn-primary btn-sm" onclick="simulateBrainCo()">${bc.scanning?'脑电信号采集中…':'启动实时采样演示'}</button>
@@ -888,7 +1131,7 @@ function viewStudio(){
 
   const isLast=(st===chList.length-1);
   return `<div class="page"><div class="studio-shell">
-    <div class="chapter-rail">${chList.map(ch=>`<div class="ch-pill ${st===ch.id?'active':(st>ch.id?'done':'')}" onclick="MEM_STATE.step=${ch.id};render()">${st>ch.id?IC.check:''} ${ch.name}</div>`).join('')}</div>
+    <div class="chapter-rail">${chList.map(ch=>`<div class="ch-pill ${st===ch.id?'active':(st>ch.id?'done':'')}" onclick="MEM_STATE.step=${ch.id};render()">${sectionIcon(CHAPTER_ICON_KEYS[ch.id])} ${ch.name}${st>ch.id?IC.check:''}</div>`).join('')}</div>
     ${card}
     <div style="display:flex;justify-content:space-between;gap:12px;margin-top:16px">
       <button class="btn btn-soft" onclick="${st===0?"go('setup')":'MEM_STATE.step--;render()'}">← 上一步</button>
@@ -933,28 +1176,72 @@ function finalizeAndReport(){
   const cogScore=Math.round(WPPSI_QS.reduce((s,q)=>s+(a[q.id]===q.ans?100:60),0)/WPPSI_QS.length);
   const litScore=Math.round(LIT_QS.reduce((s,q)=>s+(a[q.id]===q.ans?100:62),0)/LIT_QS.length);
   const sensScore=Math.round(SENS_QS.reduce((s,q)=>s+(q.scale?q.scale[a[q.id]==null?1:a[q.id]]:(a[q.id]===q.ans?100:62)),0)/SENS_QS.length);
-  const ropeSc=a.rope>=60?96:a.rope>=40?86:a.rope>=20?74:60;
-  const ballSc=a.ball>=35?95:a.ball>=20?84:70;
-  const balSc=a.balance==='平稳走完不摇晃'?96:a.balance==='偶有轻微晃动'?80:62;
-  let hAdj=0;
-  if(a.vision!=='正常清晰')hAdj-=5; if(a.posture!=='体态端正')hAdj-=5; if(a.weight!=='标准匀称')hAdj-=4; if(a.sleep==='22:00以后')hAdj-=4;
-  const physScore=Math.max(50,Math.min(99,Math.round((ropeSc+ballSc+balSc)/3+hAdj)));
   const socArr=SOC_QS.map(q=>q.scale[a[q.id]==null?1:a[q.id]]);
   const socScore=Math.round((socArr.reduce((x,y)=>x+y,0)/socArr.length + a.obs_sep + a.obs_emo)/3);
   const habScore=Math.round((a.hab_sleep+a.hab_tidy+a.fam_accompany+a.fam_rule)/4);
-  MEM_STATE.scores={brain:brainScore, cognitive:cogScore, literacy:litScore, sensory:sensScore, physical:physScore, social:socScore, habit:habScore};
+  MEM_STATE.scores={brain:brainScore, cognitive:cogScore, literacy:litScore, sensory:sensScore, social:socScore, habit:habScore};
   go('report');
 }
 
 function loadFlagshipDemo(){
   startMusic();
+  if(!stateBeforeDemo) stateBeforeDemo = MEM_STATE;
+  MEM_STATE = {...MEM_STATE, editing:false};
   MEM_STATE.child={name:'林知夏 (Diana)', age:'6岁', sex:'女', school:'金字塔幼儿园大一班', phone:'138****6688', avatarId:'tech_kid', photoData:'', enableBrainCo:true, anxieties:['focus','health'], anxietyNote:''};
   MEM_STATE.ans={f_vis:5,f_stroop:1,f_cancel:2,f_digit:0,f_cpt:2,f_match:0, w1:0,w2:0,w3:2,w4:0,w5:0,w6:0, l1:0,l2:0,l3:0,l4:1,l5:1, s1:0,s2:1,s3:0,s4:1, rope:64,ball:31,balance:'平稳走完不摇晃', vision:'轻度揉眼疲劳',posture:'写画偶有含胸趴桌',weight:'标准匀称',sleep:'21:00-21:30', sc1:0,sc2:1,sc3:0, obs_sep:96,obs_emo:76, hab_sleep:76,hab_tidy:75,fam_accompany:76,fam_rule:74};
+  MEM_STATE.child.familyHealth = {sleep:'通常容易入睡',energy:'大部分时间有精神',meals:'大多能按时进餐',outdoor:'有 3–4 天',comfort:'没有听孩子提起'};
+  MEM_STATE.child.healthNote = '喜欢和家人去公园接球，最近在练习换手拍球。';
+  Object.assign(MEM_STATE.ans, {
+    balance:'独立保持至计时结束', vision:'近距离活动后偶尔揉眼',posture:'提醒后会调整坐姿',weight:'经常吃到多种食物',
+    coordination:'跟着口令能交替',jumpLanding:'双脚起跳后站稳',agility:'能连续绕标折返',pacing:'能自主调节快慢'
+  });
   MEM_STATE.brainco={measured:true, focusIndex:66, sustainMin:11, stability:69, scanning:false};
-  MEM_STATE.scores={brain:69, cognitive:94, literacy:92, sensory:84, physical:86, social:87, habit:75};
+  MEM_STATE.scores={brain:69, cognitive:94, literacy:92, sensory:84, physical:null, social:87, habit:75};
   MEM_STATE.edits={};
-  toast('已加载完整 30 项演示档案（含强脑脑电专项）');
+  toast('已打开样例报告');
   go('report');
+}
+
+function observationList(items, emptyText){
+  return `<dl class="obs-list">${items.map(({icon,label,value}) => {
+    const missing = value == null || value === '';
+    return `<div><dt>${sectionIcon(icon)} ${esc(label)}</dt><dd class="${missing?'obs-empty':''}">${missing?emptyText:esc(value)}</dd></div>`;
+  }).join('')}</dl>`;
+}
+
+function healthReport(child, answers){
+  const family = child.familyHealth || {};
+  const daily = FAMILY_HEALTH_ITEMS.map(item => ({icon:item.key,label:item.label,value:family[item.key]}));
+  daily.push(
+    {icon:'vision',label:'看书、画画时的用眼表现',value:answers.vision},
+    {icon:'posture',label:'阅读坐姿',value:answers.posture},
+    {icon:'meals',label:'饮食多样性',value:answers.weight},
+    {icon:'sleep',label:'通常入睡时间',value:answers.sleep}
+  );
+  const movement = [
+    {icon:'rope',label:'1 分钟跳绳',value:Number.isFinite(answers.rope)?answers.rope+' 个':null},
+    {icon:'ball',label:'30 秒原地拍球',value:Number.isFinite(answers.ball)?answers.ball+' 次':null},
+    {icon:'balance',label:'单脚站立（观察 10 秒）',value:answers.balance},
+    ...FITNESS_ITEMS.map(item => ({icon:item.key,label:item.label,value:answers[item.key]}))
+  ];
+  const nextSteps=[];
+  if(family.comfort === '曾因不舒服暂停活动'){
+    nextSteps.push('孩子说不舒服时先停下，让孩子用自己的话说说哪里不适，并告诉家长。若反复出现，可带上活动记录咨询儿科医生。');
+  } else {
+    const activity = FITNESS_ITEMS.find(item => item.options.slice(1).includes(answers[item.key]));
+    if(activity) nextSteps.push(activity.label+'：'+activity.tip+' 下次记一记，孩子在哪一步需要提示。');
+  }
+  const routine = FAMILY_HEALTH_ITEMS.find(item => item.key!=='comfort' && item.options.slice(1).includes(family[item.key]));
+  if(routine) nextSteps.push(routine.label+'：'+routine.tip);
+  return `<section class="rep-sec health-report">
+    <div class="rep-h">${sectionIcon('health')} ${child.enableBrainCo?'三':'二'}、健康与身体活动观察</div>
+    <h3>${sectionIcon('family')} 家长反馈 · 最近一周的生活</h3>
+    ${observationList(daily,'待家长补充')}
+    ${child.healthNote?.trim()?`<p class="obs-note"><strong>家长补充</strong><br>${esc(child.healthNote)}</p>`:''}
+    <h3>${sectionIcon('fitness')} 教师现场观察 · 孩子怎样完成动作</h3>
+    ${observationList(movement,'未观察')}
+    ${nextSteps.length?`<aside class="obs-note"><h4>${sectionIcon('plan')} 下次可以这样观察</h4><ul>${nextSteps.map(step=>`<li>${esc(step)}</li>`).join('')}</ul></aside>`:''}
+  </section>`;
 }
 
 function radarSVG(dims){
@@ -963,11 +1250,10 @@ function radarSVG(dims){
   let web='';
   [0.25,0.5,0.75,1].forEach(r=>{ web+=`<polygon points="${dims.map((_,i)=>pt(i,r).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E2E8F0" stroke-width="1"/>`; });
   dims.forEach((_,i)=>{ const [x,y]=pt(i,1); web+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-width="1"/>`; });
-  const bench=dims.map((_,i)=>pt(i,0.78).map(x=>x.toFixed(1)).join(',')).join(' ');
-  const vals=dims.map((d,i)=>pt(i,Math.max(0.2,d.score/100)).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const vals=dims.map((d,i)=>pt(i,d.score/100).map(x=>x.toFixed(1)).join(',')).join(' ');
   let dots='', lbls='';
   dims.forEach((d,i)=>{
-    const [dx,dy]=pt(i,Math.max(0.2,d.score/100));
+    const [dx,dy]=pt(i,d.score/100);
     dots+=`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.2" fill="#C81D25" stroke="#fff" stroke-width="1.5"/>`;
     const [lx,ly]=pt(i,1.25);
     const anc=lx<cx-15?'end':lx>cx+15?'start':'middle';
@@ -975,7 +1261,6 @@ function radarSVG(dims){
   });
   return `<svg viewBox="0 0 330 290" style="width:100%;max-width:320px;margin:0 auto;display:block">
     ${web}
-    <polygon points="${bench}" fill="rgba(37,99,235,0.08)" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3"/>
     <polygon points="${vals}" fill="rgba(200,29,37,0.18)" stroke="#C81D25" stroke-width="2.4"/>
     ${dots}${lbls}
   </svg>`;
@@ -983,26 +1268,30 @@ function radarSVG(dims){
 
 function viewReport(){
   const c=MEM_STATE.child, sc=MEM_STATE.scores, a=MEM_STATE.ans, bc=MEM_STATE.brainco;
+  const fitnessValues = [a.rope, a.ball, a.balance, ...FITNESS_ITEMS.map(item => a[item.key])];
+  const fitnessCount = fitnessValues.filter(value => value != null && value !== '').length;
+  const fitnessStatus = fitnessCount ? `已观察 ${fitnessCount}/${fitnessValues.length} 项` : '待观察';
   const dims=[
     {k:'brain',name:'脑科学与专注力',short:'脑科学专注',color:'#6D28D9',score:sc.brain},
     {k:'cognitive',name:'智力与学习力',short:'学习力WPPSI',color:'#2563EB',score:sc.cognitive},
     {k:'literacy',name:'识字与知识储备',short:'识字与知识',color:'#F59E0B',score:sc.literacy},
     {k:'sensory',name:'五感与手眼协调',short:'五感手眼',color:'#EC4899',score:sc.sensory},
-    {k:'physical',name:'生长发育与体适能',short:'体适能健康',color:'#0D9488',score:sc.physical},
+    {k:'physical',name:'身体与体能观察',color:'#0D9488'},
     {k:'social',name:'心理社交与适应',short:'心理社交',color:'#FF5A36',score:sc.social},
     {k:'habit',name:'习惯与家庭生态',short:'习惯与家庭',color:'#C81D25',score:sc.habit}
   ];
-  const avg=Math.round(dims.reduce((s,d)=>s+d.score,0)/dims.length);
-  const top2=dims.slice().sort((x,y)=>y.score-x.score).slice(0,2);
-  const low2=dims.slice().sort((x,y)=>x.score-y.score).slice(0,2);
+  const scoredDims = dims.filter(d => Number.isFinite(d.score));
+  const avg=Math.round(scoredDims.reduce((s,d)=>s+d.score,0)/scoredDims.length);
+  const top2=scoredDims.slice().sort((x,y)=>y.score-x.score).slice(0,2);
+  const low2=scoredDims.slice().sort((x,y)=>x.score-y.score).slice(0,2);
   const dateStr=new Date().toLocaleDateString('zh-CN');
 
   const def={
-    good:`${top2.map(d=>`${d.name}（${d.score}分）`).join('与')}表现突出，已超过 6 岁幼小衔接常模基准，是孩子步入小学后建立课堂自信的良好支点。`,
-    risk:`${low2.map(d=>`${d.name}（${d.score}分）`).join('与')}处于入学前重点提升区间。小学一年级单节课堂时长为 40 分钟，建议在开学前 6 个月有针对性地延长静坐专注时长并规范书写习惯。`,
+    good:`${top2.map(d=>`${d.name}（${d.score}分）`).join('与')}在本次六项评分中相对较高。可以回顾孩子完成这些任务时用过的方法，把熟悉的做法带到新的学习情境中。`,
+    risk:`${low2.map(d=>`${d.name}（${d.score}分）`).join('与')}在本次六项评分中相对较低。可以选一项孩子愿意再试的任务，观察换个时间或由大人示范后有什么变化。`,
     fam:`厚德外国语学校始终秉持“服务整个家庭，而不只是孩子”的育人理念。建议家长在未来半年统一家庭作息与教养规则，每日安排 15—20 分钟无电子屏幕的高质量亲子游戏，多用具体正向反馈替代催促比较。`,
-    m12:`每天安排 10 分钟专注力互动游戏（舒尔特方格、听指令画图）；固定 21:00—21:30 入睡；每日户外运动 40 分钟保护远视储备并及时纠正趴桌写画坐姿。`,
-    m34:`每日亲子指读绘本 15 分钟并引导复述故事情节；每周 2 次跳绳与拍球耐力打卡；利用超市购物算术与生活物品分类巩固逻辑推理。`,
+    m12:`选一种孩子喜欢的互动游戏，例如听指令画图。和孩子约定固定的睡前小习惯，第二天一起留意醒来后的精神状态。`,
+    m34:`每日亲子指读绘本 15 分钟并引导复述故事情节；和孩子轮流玩跳绳或拍球游戏，记录喜欢的玩法；利用超市购物算术与生活物品分类巩固逻辑推理。`,
     m56:`模拟小学 35 分钟安静任务与自主整理书包流程；预约厚德外校【6个月后二次成长复测】对比前后成长曲线，并参加“提前认识一年级班主任”校园体验活动。`
   };
   const E=Object.assign({},def,MEM_STATE.edits);
@@ -1027,7 +1316,7 @@ function viewReport(){
               <div style="font-size:10px;opacity:.82">HOUDE GROWTH OBSERVATORY · 幼小衔接学能与体适能定制报告</div>
             </div>
           </div>
-          <span style="font-size:11px;font-weight:700;background:rgba(255,255,255,.14);padding:4px 11px;border-radius:999px">评估日期：${dateStr}</span>
+          <span style="font-size:11px;font-weight:700;background:rgba(255,255,255,.14);padding:4px 11px;border-radius:999px">${stateBeforeDemo?'样例报告 · ':''}评估日期：${dateStr}</span>
         </div>
 
         <div class="rep-stu-row">
@@ -1036,36 +1325,36 @@ function viewReport(){
             <div>
               <div style="font-size:22px;font-weight:900;line-height:1.25">${esc(c.name)} · 私人定制成长档案</div>
               <div style="font-size:12.5px;opacity:.88;margin-top:4px">${esc(c.age)} ｜ ${esc(c.sex)} ${c.school?'｜ '+esc(c.school):''}</div>
-              <div style="display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;background:#FDE047;color:#7C2D12;font-size:11px;font-weight:900">综合入学准备度：${avg>=85?'领航之星':avg>=75?'潜力成长星':'重点护航星'}</div>
+              <div style="display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;background:#FDE047;color:#7C2D12;font-size:11px;font-weight:900">本次学能活动：${avg>=85?'领航之星':avg>=75?'潜力成长星':'重点护航星'}</div>
             </div>
           </div>
           <div class="rep-score-pill">
-            <div><div style="font-size:32px;font-weight:900;color:#FDE047;line-height:1">${avg}</div><div style="font-size:10.5px;opacity:.85;margin-top:2px">综合指数 / 100</div></div>
+            <div><div style="font-size:32px;font-weight:900;color:#FDE047;line-height:1">${avg}</div><div style="font-size:10.5px;opacity:.85;margin-top:2px">六项平均分 / 100</div></div>
             <div style="width:1px;height:36px;background:rgba(255,255,255,.2)"></div>
-            <div style="font-size:11px;line-height:1.55;opacity:.92">30 项系统化指标<br>七维常模对照</div>
+            <div style="font-size:11px;line-height:1.55;opacity:.92">六项活动评分<br>另附健康与体能观察</div>
           </div>
         </div>
       </div>
 
       <div class="rep-content">
         <section class="rep-sec">
-          <div class="rep-h"><span class="accent-bar"></span>一、七维学能与体适能综合画像</div>
+          <div class="rep-h">${sectionIcon('report')}一、学能表现与体能观察总览</div>
           <div class="rep-bento-2">
             <div class="rep-card" style="text-align:center">
-              ${radarSVG(dims)}
-              <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px">红色实线：${esc(c.name)} 实测表现 ｜ 蓝色虚线：6岁幼小衔接常模(78分)</div>
+              ${radarSVG(scoredDims)}
+              <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px">雷达图展示${esc(c.name)}本次六项活动评分。健康与体能记录详见下方。</div>
             </div>
             <div class="rep-card">
               ${dims.map(d=>`<div class="dim-bar-item">
-                <div class="dim-bar-top"><span>${d.name}</span><span style="color:${d.color}">${d.score} 分</span></div>
-                <div class="dim-track"><div class="dim-fill" style="width:${d.score}%;background:${d.color}"></div></div>
+                <div class="dim-bar-top"><span>${sectionIcon(d.k)}${d.name}</span><span style="color:${d.color}">${d.k === 'physical' ? fitnessStatus : d.score + ' 分'}</span></div>
+                ${d.k === 'physical' ? '' : `<div class="dim-track"><div class="dim-fill" style="width:${d.score}%;background:${d.color}"></div></div>`}
               </div>`).join('')}
             </div>
           </div>
         </section>
 
         ${c.enableBrainCo?`<section class="rep-sec">
-          <div class="rep-h"><span class="accent-bar"></span>二、BrainCo 强脑科技 · 非侵入式脑电专注力专项诊断（选配）</div>
+          <div class="rep-h">${sectionIcon('brainco')}二、BrainCo 强脑科技 · 非侵入式脑电专注力专项诊断（选配）</div>
           <div class="brainco-rep-card">
             <div>
               <span class="bento-tag tag-cyan">${IC.brain} 前额叶非侵入式 EEG 客观量化</span>
@@ -1082,18 +1371,10 @@ function viewReport(){
           </div>
         </section>`:''}
 
-        <section class="rep-sec">
-          <div class="rep-h"><span class="accent-bar"></span>${c.enableBrainCo?'三':'二'}、“三小”健康体态与基础运动能力筛查</div>
-          <div class="tri-health">
-            <div class="th-box ${a.vision==='正常清晰'?'ok':'warn'}"><div class="th-lbl">视力保护（小眼镜）</div><div class="th-val">${esc(a.vision)}</div></div>
-            <div class="th-box ${a.posture==='体态端正'?'ok':'warn'}"><div class="th-lbl">脊柱体态（小驼背）</div><div class="th-val">${esc(a.posture)}</div></div>
-            <div class="th-box ${a.weight==='标准匀称'?'ok':'warn'}"><div class="th-lbl">体重营养（小胖墩）</div><div class="th-val">${esc(a.weight)}</div></div>
-          </div>
-          <div style="margin-top:8px;font-size:12px;color:var(--muted)">体适能与作息记录：1 分钟跳绳 <strong>${a.rope}</strong> 个 ｜ 30 秒拍球 <strong>${a.ball}</strong> 个 ｜ 平衡表现：<strong>${esc(a.balance)}</strong> ｜ 常规入睡：<strong>${esc(a.sleep)}</strong></div>
-        </section>
+        ${healthReport(c,a)}
 
         <section class="rep-sec">
-          <div class="rep-h"><span class="accent-bar"></span>${c.enableBrainCo?'四':'三'}、核心优势、入学适应提醒与家庭沟通建议</div>
+          <div class="rep-h">${sectionIcon('family')}${c.enableBrainCo?'四':'三'}、核心优势、入学适应提醒与家庭沟通建议</div>
           ${(c.anxieties&&c.anxieties.length) ? `<div style="margin-bottom:14px">
             <div style="font-size:13.5px;font-weight:900;color:var(--crimson);margin-bottom:4px">针对家长建档勾选的核心关切 · 1 对 1 专项回应${c.anxietyNote?'（含家长补充：'+esc(c.anxietyNote)+'）':''}</div>
             <div class="anx-rep-list">
@@ -1111,7 +1392,7 @@ function viewReport(){
         </section>
 
         <section class="rep-sec">
-          <div class="rep-h"><span class="accent-bar"></span>${c.enableBrainCo?'五':'四'}、入学前 6 个月阶梯实操成长计划</div>
+          <div class="rep-h">${sectionIcon('plan')}${c.enableBrainCo?'五':'四'}、入学前 6 个月阶梯实操成长计划</div>
           <div class="plan-grid">
             <div class="plan-card"><span class="plan-phase">Month 1 - 2 · 筑基期</span><h4>专注力与体态规范</h4><p ${ea('m12')}>${esc(E.m12)}</p></div>
             <div class="plan-card"><span class="plan-phase">Month 3 - 4 · 强化期</span><h4>阅读识字与视听协调</h4><p ${ea('m34')}>${esc(E.m34)}</p></div>
@@ -1122,7 +1403,7 @@ function viewReport(){
         <section class="rep-sec" style="margin-bottom:8px">
           <div class="vip-bridge">
             <div style="flex:1;min-width:240px">
-              <div style="font-size:15px;font-weight:900;color:var(--crimson);margin-bottom:5px">厚德外校专属权益 · 6 个月后二次成长复测预约</div>
+              <div style="font-size:15px;font-weight:900;color:var(--crimson);margin-bottom:5px">${sectionIcon('plan')} 厚德外校专属权益 · 6 个月后二次成长复测预约</div>
               <div style="font-size:12.5px;color:var(--ink-2);line-height:1.7">每合作园所每班限额预约免费二次对比复测，直观查看 6 个月成长变化；同步优先受邀参与我校<strong>“提前认识一年级班主任”</strong>校园互动体验日，帮助孩子平稳过渡至小学生活。</div>
             </div>
             <div class="qr-box" style="width:82px;height:82px;flex:0 0 82px">${qrSVG('https://houde-fls.edu.cn/vip-retest?n='+encodeURIComponent(c.name),'#0F172A')}</div>
