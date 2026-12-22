@@ -46,10 +46,12 @@ header {justify-content:space-between;padding:clamp(20px,3.6vw,42px) 0 clamp(17p
 .year {font:italic 500 clamp(26px,3.3vw,45px)/1 Georgia,"Times New Roman",serif;color:var(--red);font-variant-numeric:lining-nums}
 h1,h2,p {margin:0}
 h1 {font:700 clamp(26px,3.2vw,42px)/1.06 var(--serif);letter-spacing:.07em;border-left:1px solid #ada796;padding-left:clamp(14px,1.6vw,24px)}
-.toolbar {gap:22px}
+.toolbar {gap:12px}
 .action,.mode {justify-content:center;gap:8px;font-size:15px;line-height:1.2;min-height:44px}
-.download {background:var(--red);color:white;padding:0 18px;border-radius:4px}
-.download:hover {background:#723021;color:white}
+.action {border-radius:4px;padding:0 17px;border:1px solid var(--rule)}
+.share,.copy {background:var(--red);color:white;border-color:var(--red)}
+.share:hover,.copy:hover {background:#723021;color:white}
+.download:hover,.native:hover {border-color:var(--red)}
 main {display:grid;grid-template-columns:minmax(0,2.12fr) minmax(324px,1fr);gap:clamp(30px,3.7vw,60px);align-items:start;margin:clamp(24px,3vw,42px) auto}
 .screen {position:sticky;top:18px;min-width:0}
 .viewport {position:relative;width:100%;aspect-ratio:16/9;background:#141310;overflow:hidden;border-radius:4px;box-shadow:0 5px 18px #30221c12;scroll-margin:12px}
@@ -87,6 +89,31 @@ footer a:hover {text-decoration-color:currentColor}
 #notice:empty {display:none}
 #fallback {color:var(--red);margin-top:12px;font-size:15px}
 #fallback a {text-decoration:underline}
+body:has(#sharing[open]) {overflow:hidden}
+#sharing {
+  color:var(--ink);background:var(--paper);width:min(92%,416px);border:0;
+  max-width:100%;max-height:90vh;max-height:90svh;overflow:auto;
+  border-radius:8px;box-shadow:0 16px 62px #100c0963;
+  padding:18px clamp(16px,5vw,26px) 22px;overscroll-behavior:contain;text-align:center
+}
+#sharing:not([open]) {display:none}
+#sharing::backdrop {background:#1d1915a8}
+#sharing.legacy {position:fixed;inset:0;z-index:10;margin:auto;height:fit-content;box-shadow:0 0 0 100vmax #1d1915a8}
+.dialog-head {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:11px}
+.dialog-head h2 {font-size:22px;letter-spacing:.02em}
+#dismiss {margin-right:-10px;display:grid;place-items:center;width:44px;height:44px;flex-shrink:0}
+.qr {margin:18px auto 14px}
+.qr img {display:block;width:clamp(140px,26vh,196px);height:auto;max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--rule);border-radius:4px}
+.qr figcaption {font-size:14px;color:var(--quiet);margin-top:8px}
+.qr a {margin-left:13px;color:var(--red);text-decoration:underline}
+#site {display:block;overflow-wrap:anywhere;font-size:14px;color:#3b372f;text-decoration:underline;text-decoration-color:#b6ad9a;user-select:all;-webkit-user-select:all}
+#site:hover {color:var(--red)}
+.share-actions {display:flex;gap:10px;margin-top:16px}
+.share-actions button {flex:1;padding:0 5px;min-height:44px}
+#send-video {margin:12px auto 0;min-height:44px;justify-content:center;font-size:15px;color:var(--red);width:100%}
+#send-video:disabled {opacity:.7;cursor:wait}
+#share-state {font-size:14px;color:var(--red);margin-top:10px}
+#share-state:empty {display:none}
 @media(min-width:901px) {
   main.vertical {grid-template-columns:minmax(0,1fr) minmax(375px,1.18fr);max-width:1040px;gap:clamp(40px,6vw,94px)}
   .vertical .screen {width:min(100%,42svh);justify-self:center;position:static}
@@ -106,9 +133,8 @@ footer a:hover {text-decoration-color:currentColor}
   .brand {gap:9px}
   .year {font-size:24px}
   h1 {font-size:24px;letter-spacing:.03em;padding-left:9px}
-  .toolbar {gap:10px}
-  .action {min-width:40px;min-height:40px;font-size:14px;gap:6px}
-  .download {padding:0 11px}
+  .toolbar {gap:7px}
+  .action {min-width:40px;min-height:40px;font-size:14px;gap:5px;padding:0 10px}
   .action svg {width:18px;height:18px}
   .long {display:none}
   main {margin:16px 0 26px}
@@ -123,13 +149,16 @@ footer a:hover {text-decoration-color:currentColor}
   .speaker strong {font-size:20px}
   footer {font-size:13px;padding-top:18px}
   .sources {gap:7px 15px}
-  .share {font-size:0;gap:0}
-  .share svg {height:20px;width:20px}
 }
 @media(max-width:355px) {
   .year,h1 {font-size:21px}
   .toolbar {gap:4px}
+  .toolbar .action {padding:0 7px}
   .sources span {width:100%}
+}
+@media(max-width:330px) {
+  .toolbar .action svg {display:none}
+  .brand {gap:7px}
 }
 @media(orientation:landscape) and (max-height:540px) {
   main:not(.vertical) .viewport {width:min(100%,155svh);margin:auto}
@@ -142,14 +171,14 @@ footer a:hover {text-decoration-color:currentColor}
   <header>
     <div class="brand"><span class="year">1919</span><h1>巴黎和会</h1></div>
     <div class="toolbar">
-      <button class="action share" id="share" aria-label="分享短片" title="分享短片" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>
-        分享
-      </button>
       <a class="action download" id="download" href="paris-1919.mp4" download aria-label="下载横屏视频">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
         <span>下载<span class="long">视频</span></span>
       </a>
+      <button class="action share" id="share" aria-haspopup="dialog" aria-controls="sharing" aria-label="分享短片" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>
+        分享
+      </button>
     </div>
   </header>
   <main>
@@ -210,6 +239,27 @@ footer a:hover {text-decoration-color:currentColor}
   </footer>
 </div>
 <div role="status" id="notice"></div>
+<dialog id="sharing" aria-labelledby="share-title" aria-modal="true">
+  <div class="dialog-head">
+    <h2 id="share-title">分享《巴黎和会》</h2>
+    <button id="dismiss" aria-label="关闭分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <figure class="qr">
+    <img src="share-qr.png" alt="扫码观看《巴黎和会》短片">
+    <figcaption>扫码观看短片<a download="巴黎和会-观看二维码.png" href="share-qr.png">保存二维码</a><a href="share-card.jpg" download="巴黎和会-分享海报.jpg" target="_blank" rel="noopener">保存海报</a></figcaption>
+  </figure>
+  <a id="site" target="_blank" rel="noopener" href="https://xiaoxiao430.github.io/paris-1919/">https://xiaoxiao430.github.io/paris-1919/</a>
+  <div class="share-actions">
+    <button class="action copy" id="copy" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg>复制链接
+    </button>
+    <button class="action native" id="send-link" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>分享链接
+    </button>
+  </div>
+  <button class="action native" id="send-video" hidden>分享视频文件</button>
+  <p id="share-state" role="status"></p>
+</dialog>
 <script>
 const el = s => document.querySelector(s);
 const film = el('#film'), watch = el('#watch'), fallback = el('#fallback');
@@ -264,8 +314,9 @@ function choose(tall) {
   requestedTime = time || null;
   watch.hidden = film.controls = Boolean(time || playing);
   film.preload = time ? 'metadata' : 'none';
-  film.poster = tall ? 'poster-mobile.jpg' : 'poster.jpg';
-  film.src = path;
+  film.poster = (tall ? 'poster-mobile.jpg' : 'poster.jpg') + (location.protocol === 'file:' ? '' : '?v=2');
+  film.src = location.protocol === 'file:' ? path : path + '?v=2';
+  el('#download').href = el('#fallback a').href = film.src;
   if (playing) start();
 }
 el('.modes').hidden = false;
@@ -277,19 +328,93 @@ for (const button of chapters) button.addEventListener('click', () => {
   const rect = film.getBoundingClientRect();
   if (rect.top < 0 || rect.bottom > innerHeight) el('.viewport').scrollIntoView({block:'center'});
 });
-el('#share').hidden = location.protocol === 'file:';
-el('#share').addEventListener('click', async () => {
-  const url = new URL('.', location.href).href;
-  if (navigator.share) {
-    try {
-      await navigator.share({title: document.title, url});
-      return;
-    } catch (err) { if (err.name === 'AbortError') return; }
+const share = el('#share'), dialog = el('#sharing'), statusText = el('#share-state');
+const site = el('#site'), url = site.href, sendVideo = el('#send-video');
+let prepared, pending;
+const shareFiles = (() => {
+  if (!navigator.canShare || !navigator.share || location.protocol === 'file:') return false;
+  try { return navigator.canShare({files:[new File(['0'], 'paris-1919.mp4', {type:'video/mp4'})]}); }
+  catch { return false; }
+})();
+share.hidden = false;
+el('#send-link').hidden = !navigator.share;
+sendVideo.hidden = !shareFiles;
+share.addEventListener('click', () => {
+  statusText.textContent = '';
+  sendVideo.textContent = selected ? '分享竖屏视频文件' : '分享横屏视频文件';
+  if (dialog.showModal) dialog.showModal();
+  else {
+    dialog.classList.add('legacy');
+    dialog.setAttribute('open','');
+    el('#copy').focus();
   }
+});
+function resetShare() {
+  pending?.abort();
+  pending = prepared = null;
+  sendVideo.disabled = false;
+  share.focus({preventScroll:true});
+}
+function closeShare() {
+  if (dialog.close) dialog.close();
+  else { dialog.removeAttribute('open'); resetShare(); }
+}
+el('#dismiss').addEventListener('click', closeShare);
+dialog.addEventListener('close', resetShare);
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeShare();
+});
+el('#copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(url);
-    notify('分享链接已复制');
-  } catch { prompt('复制短片链接', url); }
+    statusText.textContent = '链接已复制，可粘贴到聊天中。';
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(site);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    statusText.textContent = '请手动复制上方网址，或长按网址复制链接。';
+  }
+});
+el('#send-link').addEventListener('click', async () => {
+  statusText.textContent = '';
+  try { await navigator.share({title:document.title, url}); }
+  catch (err) { if (err.name !== 'AbortError') statusText.textContent = '无法调用系统分享，请复制链接。'; }
+});
+sendVideo.addEventListener('click', async () => {
+  if (!prepared) {
+    const request = new AbortController();
+    pending = request;
+    sendVideo.disabled = true;
+    sendVideo.textContent = '正在准备视频…';
+    try {
+      const response = await fetch(el('#download').href, {signal:request.signal});
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      if (pending !== request) return;
+      const file = new File([blob], selected ? '巴黎和会-竖屏.mp4' : '巴黎和会-横屏.mp4', {type:'video/mp4'});
+      if (!navigator.canShare({files:[file]})) throw new Error();
+      prepared = file;
+      sendVideo.textContent = '发送视频文件';
+    } catch (err) {
+      if (pending !== request) return;
+      sendVideo.textContent = '重新准备视频';
+      statusText.textContent = '无法直接发送视频，请用页面顶部的下载按钮保存后分享。';
+      return;
+    } finally {
+      if (pending === request) { pending = null; sendVideo.disabled = false; }
+    }
+    if (!navigator.userActivation?.isActive) {
+      statusText.textContent = '视频已准备好，请点“发送视频文件”。';
+      return;
+    }
+  }
+  statusText.textContent = '';
+  try { await navigator.share({files:[prepared]}); }
+  catch (err) { if (err.name !== 'AbortError') statusText.textContent = '请再试一次，或下载视频后分享。'; }
 });
 </script>
 </body>
